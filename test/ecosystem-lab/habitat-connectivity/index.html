@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>도로와 생태통로가 서식지 연결에 미치는 영향 알아보기 · 활동 보고서</title>
+  <script>
+    if (location.protocol !== 'file:') {
+      for (const weight of ['Regular', 'Bold']) {
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'font';
+        preload.type = 'font/woff2';
+        preload.crossOrigin = 'anonymous';
+        preload.href = '../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-' + weight + '.woff2';
+        document.head.append(preload);
+      }
+    }
+  </script>
+  <style>
+@font-face {
+  font-family: 'SJ Gyeonggi Batang';
+  src: url('../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SJ Gyeonggi Batang';
+  src: url('../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --paper: #0c0e12;
+  --surface: #171a20;
+  --sunk: #1e222b;
+  --ink: #e8eaee;
+  --body: #bcc2cd;
+  --faint: #a3aab8;
+  --line: #343943;
+  --sea: #7dd3c8;
+  --sea-soft: rgba(125, 211, 200, .12);
+  --coral: #ff9587;
+  --sans: 'SJ Gyeonggi Batang', Batang, serif;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); word-break: keep-all; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.36; }
+p, ol, ul { margin: .55rem 0 0; }
+dl { margin: .65rem 0 0; }
+dt { font-weight: 700; }
+dd { margin-inline-start: 1rem; color: var(--body); }
+dd + dt { margin-top: .35rem; }
+li + li { margin-top: .25rem; }
+ol, ul { padding-inline-start: 1.45rem; }
+figure { margin: 0; }
+figcaption { margin-top: .6rem; color: var(--body); font-size: .9rem; }
+a { color: var(--sea); }
+:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; }
+
+.sheet {
+  max-width: 1160px;
+  min-height: 100vh;
+  margin-inline: auto;
+  background: var(--surface);
+  border-inline: 1px solid var(--line);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1.2rem clamp(.9rem, 4vw, 2.5rem);
+  background: #101216;
+}
+.top img { display: block; object-fit: contain; flex-shrink: 0; }
+.top h1 { font-size: 1.42rem; }
+.subject { margin: 0 0 .14rem; color: var(--sea); font-size: .89rem; font-weight: 700; }
+.top .print-action { margin-inline-start: auto; }
+
+.activity-nav {
+  display: flex;
+  flex-wrap: wrap;
+  padding-inline: clamp(.5rem, 3vw, 2rem);
+  background: var(--sunk);
+  border-block: 1px solid var(--line);
+}
+.activity-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: .55rem clamp(.55rem, 2vw, 1.05rem);
+  color: var(--body);
+  text-decoration: none;
+  font-size: .95rem;
+  border-bottom: 2px solid transparent;
+}
+.activity-nav a:hover { color: var(--ink); background: var(--surface); }
+.activity-nav a[aria-current="page"] { border-color: var(--sea); background: var(--surface); color: var(--sea); }
+.activity-nav a:focus-visible { outline-offset: -4px; }
+
+main { padding: clamp(1.15rem, 4vw, 2.7rem) clamp(.9rem, 4vw, 2.5rem) 3rem; }
+.view { min-width: 0; }
+.overview-intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(1rem, 4vw, 3rem); align-items: center; }
+.overview-intro h2 { font-size: clamp(1.75rem, 3.55vw, 2.65rem); letter-spacing: -.045em; }
+.lead { max-width: 38rem; color: var(--body); margin-top: .85rem; }
+.lesson-path {
+  align-self: stretch;
+  padding: 1.15rem 1.35rem;
+  background: var(--sunk);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--sea);
+  border-radius: .6rem;
+}
+.lesson-path h3 { font-size: 1rem; }
+.lesson-path p { color: var(--body); font-size: .9rem; }
+.lesson-path ol { padding: 0; list-style: none; }
+.lesson-path li { display: grid; grid-template-columns: 5.2rem 1fr; color: var(--sea); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.lesson-path li span { color: var(--ink); }
+.overview-section { margin-top: 2.15rem; }
+.overview-section > h3 { margin-bottom: .85rem; font-size: 1.3rem; }
+.activity-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 9.35rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--sunk);
+  color: var(--ink);
+  text-decoration: none;
+}
+.activity-card:hover { border-color: var(--sea); }
+.card-kind, .card-link { color: var(--sea); font-size: .88rem; }
+.card-kind { margin-bottom: .32rem; }
+.activity-card h4 { font-size: 1.12rem; }
+.activity-card p { margin: .38rem 0 .62rem; color: var(--body); font-size: .92rem; }
+.card-link { margin-top: auto; font-weight: 700; }
+.card-link span { display: inline-block; margin-left: .25rem; }
+
+.activity-intro { margin-bottom: 1.35rem; }
+.activity-intro h2 { font-size: clamp(1.6rem, 4vw, 2.25rem); }
+.activity-intro p:not(.subject) { color: var(--body); }
+.panel { min-width: 0; padding: clamp(.85rem, 2.4vw, 1.3rem); border: 1px solid var(--line); border-radius: .65rem; background: var(--sunk); }
+.panel h3 { font-size: 1.15rem; }
+.panel p, .panel li { color: var(--body); }
+.panel + .panel, .panel + .panel-grid, .panel-grid + .panel, .panel-grid + .panel-grid { margin-top: .85rem; }
+.panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.panel-grid > .panel { margin-top: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: .55rem .7rem; align-items: center; margin-block: .75rem; }
+.controls output { color: var(--sea); font-weight: 700; }
+.status { color: var(--body); font-size: .92rem; }
+.status:empty { display: none; }
+.table-scroll { overflow: auto; margin-top: .7rem; }
+.small-screen-hint { display: none; font-size: .9rem; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; color: var(--ink); }
+th, td { padding: .55rem .7rem; border: 1px solid var(--line); text-align: left; vertical-align: middle; }
+thead th { background: var(--paper); color: var(--ink); }
+tbody th { color: var(--ink); font-weight: 700; }
+td { color: var(--body); }
+caption { margin-bottom: .4rem; text-align: left; color: var(--body); }
+.ideas-table th:first-child { width: 24%; }
+.ideas-table td:nth-child(2) { width: 31%; }
+.textbook-table th:first-child { width: 44%; }
+
+button, input, select, textarea { font: inherit; }
+button {
+  padding: .42rem .75rem;
+  min-height: 40px;
+  border: 1px solid var(--sea);
+  border-radius: .42rem;
+  background: var(--sea);
+  color: #0d211f;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.secondary, .print-action, button[aria-pressed="false"] { background: transparent; color: var(--ink); border-color: var(--line); }
+button[aria-pressed="true"] { background: var(--sea); color: #0d211f; border-color: var(--sea); }
+button:hover { filter: brightness(1.1); border-color: var(--sea); }
+button:disabled { opacity: .6; cursor: default; }
+input:not([type="range"]), textarea, select {
+  max-width: 100%;
+  padding: .34rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+input[type="range"] { width: min(100%, 13rem); min-height: 38px; accent-color: var(--sea); }
+input[aria-invalid="true"] { border-color: var(--coral); }
+textarea { width: 100%; resize: vertical; }
+summary { color: var(--sea); margin-top: .65rem; cursor: pointer; }
+meter.data-bar { width: min(9rem, 100%); accent-color: var(--sea); }
+
+.energy-controls label { display: flex; justify-content: space-between; gap: .65rem; }
+.energy-controls output { min-width: 3ch; }
+.energy-tiers { display: flex; flex-direction: column-reverse; list-style: none; align-items: center; gap: .34rem; padding: 0; margin-top: .9rem; }
+.energy-tiers li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .28rem .65rem;
+  width: calc(100% - var(--level) * 11%);
+  margin: 0;
+  padding: .44rem .64rem;
+  border: 1px solid color-mix(in srgb, var(--sea) 54%, var(--line));
+  border-radius: .3rem;
+  color: var(--ink);
+  background: var(--sea-soft);
+  font-size: .91rem;
+  font-variant-numeric: tabular-nums;
+}
+.energy-tiers strong { color: var(--sea); }
+
+@media (max-width: 720px) {
+  .sheet { border: 0; }
+  .overview-intro, .panel-grid { grid-template-columns: 1fr; }
+  .intro-break { display: none; }
+  .overview-section { margin-top: 1.6rem; }
+  .small-screen-hint { display: block; }
+}
+
+@media (max-width: 530px) {
+  .top { flex-wrap: wrap; gap: .5rem .65rem; }
+  .top img { width: 42px; height: 41px; }
+  .top h1 { font-size: 1.2rem; }
+  .top .print-action { margin-inline-start: auto; font-size: .8rem; padding: .28rem .48rem; }
+  .activity-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .activity-nav a { flex: none; padding-inline: .43rem; font-size: .8rem; }
+  .activity-cards { grid-template-columns: 1fr; }
+  .activity-card { min-height: 0; }
+  .ideas-table { min-width: 32rem; }
+  .textbook-table { min-width: 24rem; }
+}
+
+@media print {
+  @page { margin: 12mm; }
+  :root {
+    color-scheme: light;
+    --paper: #fff;
+    --surface: #fff;
+    --sunk: #fff;
+    --ink: #172321;
+    --body: #202e2c;
+    --faint: #354743;
+    --line: #87948f;
+    --sea: #07594e;
+    --sea-soft: #eff7f4;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .sheet { border: 0; min-height: 0; }
+  .top { padding: 0 0 .65rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .top img, .activity-nav, button, input[type="range"], .no-print { display: none !important; }
+  .small-screen-hint { display: none; }
+  :focus-visible { outline: none; }
+  main { padding: .85rem 0 0; }
+  .table-scroll { overflow: visible; }
+  .ideas-table, .textbook-table { min-width: 0; }
+  th, td { padding: .32rem .46rem; }
+  thead { display: table-header-group; }
+  tr, .activity-card, figure { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+  .overview-section { margin-top: 1rem; }
+  .panel { padding: .75rem; }
+  .activity-cards, .panel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .activity-card { min-height: 0; padding: .5rem .65rem; }
+  .card-link { display: none; }
+  #germination input[type="number"] { padding-block: .2rem; }
+  #germination [aria-labelledby="germination-interpretation"] { break-inside: avoid; }
+}
+
+/* Common activity report layout, following the SJ SCIENCE LAB report pages. */
+html{scroll-padding-top:62px}
+:root{font-size:17px;line-height:1.85}
+.sheet{max-width:1060px}
+.sheet>.top{flex-wrap:nowrap;align-items:flex-start}
+.top>div{min-width:0}
+.top .brand{display:flex;flex:0 0 52px}
+.top .brand img{width:100%;height:auto}
+.top h1{font-size:1.42rem}
+.top .subject{font-size:.89rem}
+.report-nav{display:flex;position:sticky;top:0;z-index:5;overflow-x:auto;scrollbar-width:thin;background:var(--sunk);border-block:1px solid var(--line)}
+.report-nav .tab{display:flex;align-items:center;justify-content:center;gap:.48rem;flex:1 0 auto;min-height:48px;padding:.55rem .9rem;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--body);white-space:nowrap;font-size:.92rem}
+.tab .n,.head .n{font-size:.76rem;color:var(--sea);font-variant-numeric:tabular-nums}
+.report-nav .tab[aria-selected=true]{border-bottom-color:var(--sea);background:var(--surface);color:var(--sea)}
+.report-nav .tab.done .n::after{content:' ✓'}
+.report-nav .tab:focus-visible{outline-offset:-3px}
+.wrap{min-height:60vh;padding:clamp(1.1rem,4vw,2.65rem) clamp(.9rem,4vw,2.6rem) 2.1rem}
+.head{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.65rem;font-size:1.53rem}
+.step .lead{max-width:unset;margin:0 0 1.35rem}
+.info-form .lbl{color:var(--sea);background:var(--sunk);width:1%;white-space:nowrap}
+.info-form td{padding:.22rem .55rem}
+.info-form input{width:100%;min-height:40px;border-color:transparent;background:transparent}
+.info-form input:focus{background:var(--sea-soft);outline-offset:-2px}
+.fixed-note{display:grid;grid-template-columns:5rem 1fr;gap:.5rem;padding:.8rem .95rem;background:var(--sunk);border:1px solid var(--line);border-radius:.5rem;margin-bottom:.65rem}
+.fixed-note b{color:var(--sea)}
+.fixed-note span{color:var(--body)}
+.procedure{margin-top:1.12rem}
+.procedure h3{font-size:1.15rem}
+.procedure + .status{margin-top:1rem}
+.theory-list li{padding-block:.45rem}
+.theory-list .blank{width:clamp(7rem,20vw,10rem);text-align:center;margin-inline:.24rem;border-color:var(--sea);min-height:40px;vertical-align:baseline}
+.theory-list .blank.correct{border-color:#4ade80;background:rgba(74,222,128,.13)}
+.theory-list .blank.incorrect{border-color:var(--coral);background:rgba(224,106,91,.13)}
+.status[data-kind=error]{color:var(--coral)}
+.status[data-kind=success]{color:var(--sea)}
+.answer{display:block;margin:0 0 .96rem}
+.answer label{display:block;margin-bottom:.35rem}
+.answer textarea{display:block;min-height:5.25rem}
+.record-panel{margin-top:1rem}
+.record-table:has(td:nth-child(4)){min-width:34rem}
+.record-table th,.record-table td{padding:.38rem .48rem}
+.record-table td input{width:100%;min-width:4.35rem}
+.record-table td input[type=number]{min-width:3.4rem}
+.record-table td:has(input){min-width:6rem}
+#activity .activity-intro h2{font-size:1.25rem}
+#activity .activity-intro{margin-bottom:.9rem}
+.bar{display:flex;gap:.55rem;align-items:center;justify-content:space-between;position:sticky;bottom:0;z-index:3;padding:.67rem clamp(.75rem,4vw,2.6rem);border-top:1px solid var(--line);background:#101216}
+.btn{border-radius:999px;border:1.5px solid #39404b;background:var(--surface);color:var(--ink);min-height:42px;padding:.35rem .95rem}
+.btn.solid{background:var(--sea);color:#0c0e12;border-color:var(--sea)}
+.btn.quiet{border-color:transparent;color:var(--faint)}
+.site-footer{padding:1rem;text-align:center;color:var(--faint);font-size:.78rem;border-top:1px solid var(--line)}
+.site-footer-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6rem}
+.site-footer-copy{grid-column:2;margin:0}
+.site-footer-links{justify-self:end;display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem}
+.yt-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.82rem}
+.yt-badge:hover{border-color:var(--sea)}
+.yt-badge .play{width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:7px solid var(--sea)}
+@media(max-width:700px){.site-footer-top{display:flex;flex-direction:column}.site-footer-copy{order:2}}
+.report-scroll{padding:.8rem 0;overflow-x:auto}
+#report{max-width:210mm;margin:auto;background:white;color:#141414;padding:17mm 14mm;font-size:11.5pt;line-height:1.65;--paper:#f2f4f5;--ink:#141414;--body:#272727;--line:#ccd0d2}
+#report .r-head{font-size:1.28em;text-align:center;margin:0 0 1.1rem}
+#report h3{margin:1.1rem 0 .42rem;font-size:1.05em;padding-top:.35rem;border-top:1px solid #9aa1a2}
+#report p{margin:.4rem 0}
+#report .r-hang{padding-left:1.55em;text-indent:-1.55em}
+#report .r-txt{background:#f6f7f7;padding:.35rem .5rem;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all}
+#report .r-info th{white-space:nowrap;width:1%;background:#f2f4f5}
+#report table{font-size:.83em;table-layout:fixed;overflow-wrap:anywhere;word-break:normal}
+#report table.r-info{table-layout:auto}
+#report th,#report td{padding:.22rem .31rem;color:#141414}
+#report .r-source{font-size:.8em;color:#404040}
+#report .r-answer{break-inside:avoid;page-break-inside:avoid}
+dialog{max-width:min(32rem,calc(100vw - 2rem));padding:1.25rem;border:1px solid var(--line);border-radius:.65rem;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:#040608b8}
+dialog .controls{justify-content:flex-end;margin-bottom:0}
+@media(max-width:700px){.info-form,.info-form tbody,.info-form tr,.info-form td{display:block;width:100%}.info-form .lbl{width:100%;border-bottom:0;padding-top:.42rem}.info-form td:not(.lbl){border-top:0}.report-nav .tab{padding-inline:.67rem;font-size:.85rem}.top .brand{flex-basis:44px}#report{padding:8mm 5mm}.fixed-note{grid-template-columns:4rem 1fr}}
+@media print{
+  :root{color-scheme:light}
+  .sheet,.wrap{margin:0;padding:0;max-width:none;min-height:0;background:white}
+  .sheet>.top,.report-nav,.bar,.site-footer,.step:not(#step-6),#step-6>.head,#step-6>.lead,#step-6>.controls,#pdf-note,dialog{display:none!important}
+  #step-6[hidden]{display:block!important}
+  .report-scroll{padding:0;overflow:visible}
+  #report{padding:0;max-width:none}
+  #report th,#report td{padding:.22rem .31rem}
+  #report tr{break-inside:avoid}
+}
+
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="top">
+      <a class="brand" href="../index.html" aria-label="생태계 탐구활동 목록"><img src="../../../assets/images/sj-science-logo.png" width="52" height="50" alt=""></a>
+      <div><p class="subject">통합과학 탐구활동 (생명과학)</p><h1>도로와 생태통로가 서식지 연결에 미치는 영향 알아보기</h1><p class="status" id="save-note" role="status"></p></div>
+    </header>
+    <nav class="report-nav" role="tablist" aria-label="탐구 보고서 작성 단계">
+      <button type="button" class="tab" id="tab-1" role="tab" aria-controls="step-1" aria-selected="true" tabindex="0"><span class="n" aria-hidden="true">01</span>정보입력</button>
+      <button type="button" class="tab" id="tab-2" role="tab" aria-controls="step-2" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">02</span>활동안내</button>
+      <button type="button" class="tab" id="tab-3" role="tab" aria-controls="step-3" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">03</span>이론적 배경</button>
+      <button type="button" class="tab" id="tab-4" role="tab" aria-controls="step-4" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">04</span>실험하기</button>
+      <button type="button" class="tab" id="tab-5" role="tab" aria-controls="step-5" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">05</span>결과 및 정리</button>
+      <button type="button" class="tab" id="tab-6" role="tab" aria-controls="step-6" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">06</span>보고서</button>
+    </nav>
+    <main class="wrap">
+    <section class="step" id="step-1" role="tabpanel" aria-labelledby="tab-1">
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">01</span>정보입력</h2>
+      <p class="lead">보고서에 표시할 학생 정보를 입력하세요.</p>
+      <table class="info-form"><tbody>
+        <tr><td class="lbl"><label for="f_class">반</label></td><td><input id="f_class" type="text" maxlength="20" data-save required></td><td class="lbl"><label for="f_id">학번</label></td><td><input id="f_id" type="text" maxlength="20" data-save required></td><td class="lbl"><label for="f_name">이름</label></td><td><input id="f_name" type="text" maxlength="30" data-save required></td></tr>
+        <tr><td class="lbl"><label for="f_date">일자</label></td><td><input id="f_date" type="date" data-save required></td><td class="lbl"><label for="f_place">장소</label></td><td colspan="3"><input id="f_place" type="text" maxlength="60" data-save></td></tr>
+      </tbody></table>
+    </section>
+    <section class="step" id="step-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">02</span>활동안내</h2>
+      <div class="fixed-note"><b>목표</b><span>같은 지도에서 도로와 생태통로만 바꾸고, 출발지에서 도달할 수 있는 서식지 수와 이동 거리를 비교합니다.</span></div>
+      <div class="fixed-note"><b>준비물</b><span>가로 세로 각 여섯 칸인 모눈 지도 3장, 연필, 색연필, 자</span></div>
+      <div class="panel procedure"><h3>모눈 지도에서 서식지 연결 확인하기</h3><ol><li>6×6 모눈 지도 세 장을 만듭니다. 위에서 아래로 행 A~F, 왼쪽에서 오른쪽으로 열 1~6을 표시합니다. 세 장 모두 출발지는 D2, 목표 서식지 여섯 곳은 A2·B5·C6·E1·E4·F5로 표시합니다.</li><li>조건 A에는 도로를 그리지 않습니다. 조건 B와 C에는 3열과 4열 사이 경계를 지도 위쪽 끝부터 아래쪽 끝까지 굵은 선으로 표시합니다. 조건 C에서만 A3과 A4 사이의 선을 지워 한 칸짜리 생태통로를 엽니다.</li><li>D2에서 출발해 경계를 공유하는 상하좌우 칸으로 한 번에 한 칸만 이동합니다. 대각선 이동과 지도 바깥 이동은 허용하지 않습니다. 도로 표시가 남은 경계를 넘을 수 없으며, 목표 서식지를 포함한 칸을 지나 다른 칸으로 이동할 수 있습니다.</li><li>각 조건에서 D2와 연결된 칸을 모두 한 색으로 칠하고, 칠해진 목표 서식지의 좌표와 개수를 기록합니다. B5에 도달할 수 있으면 가능한 경로 중 가장 짧은 경로의 이동 횟수를 적습니다. 출발 칸은 횟수에 넣지 않고, 생태통로를 건너면 한 번 이동한 것으로 셉니다.</li></ol></div>
+      <p class="status">교과서 연계　미래엔 통합과학2 80~81쪽 · 비상 통합과학2 70~71쪽</p>
+    </section>
+    <section class="step" id="step-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">03</span>이론적 배경</h2>
+      <p class="lead">초성 힌트를 참고해 빈칸을 채우고 확인하세요.</p>
+      <ol class="theory-list"><li>생물이 생활하면서 먹이, 물, 은신처 등을 얻는 공간을 <input class="blank" data-save required id="theory-0" maxlength="36" placeholder="ㅅㅅㅈ" aria-label="1번 빈칸, 힌트 ㅅㅅㅈ">라고 합니다.</li><li>도로 등이 연결되어 있던 서식지 사이의 이동을 막으면서 일어나는 현상을 <input class="blank" data-save required id="theory-1" maxlength="36" placeholder="ㅅㅅㅈ ㄷㅈ" aria-label="2번 빈칸, 힌트 ㅅㅅㅈ ㄷㅈ">이라고 합니다.</li><li>도로 등으로 나뉜 서식지 사이에 야생동물이 이동할 수 있도록 마련한 시설을 <input class="blank" data-save required id="theory-2" maxlength="36" placeholder="ㅅㅌㅌㄹ" aria-label="3번 빈칸, 힌트 ㅅㅌㅌㄹ">라고 합니다.</li></ol>
+      <div class="controls"><button class="btn solid" id="check-theory" type="button">빈칸 확인하기</button></div>
+      <p class="status" id="theory-note" role="status"></p>
+    </section>
+    <section class="step" id="step-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">04</span>실험하기</h2>
+      <p class="lead">모눈 지도에서 서식지 연결 확인하기</p><div id="activity"></div><section class="panel record-panel" aria-labelledby="record-title">
+        <h3 id="record-title">탐구 기록표</h3>
+        <p id="record-note">B5에 갈 수 없는 조건에서는 ‘도달 불가’로 기록하세요. 여러 경로로 같은 목표 서식지에 도달할 수 있어도 한 곳으로 셉니다.</p>
+        <p class="small-screen-hint">화면이 좁으면 표를 좌우로 밀어 보세요.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="탐구 기록표">
+          <table class="record-table" aria-describedby="record-note">
+            <thead><tr><th scope="col">조건</th><th scope="col">도달 가능한 목표 서식지 좌표</th><th scope="col">목표 서식지 수(곳)</th><th scope="col">B5 최단 이동 횟수</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A 도로 없음</th><td><input type="text" maxlength="180" id="record-0-1" data-save required aria-label="A 도로 없음 도달 가능한 목표 서식지 좌표"></td><td><input type="number" step="1" min="0" max="6" id="record-0-2" data-save required aria-label="A 도로 없음 목표 서식지 수(곳)"></td><td><input type="text" maxlength="180" id="record-0-3" data-save required aria-label="A 도로 없음 B5 최단 이동 횟수"></td></tr>
+              <tr><th scope="row">B 도로 있음</th><td><input type="text" maxlength="180" id="record-1-1" data-save required aria-label="B 도로 있음 도달 가능한 목표 서식지 좌표"></td><td><input type="number" step="1" min="0" max="6" id="record-1-2" data-save required aria-label="B 도로 있음 목표 서식지 수(곳)"></td><td><input type="text" maxlength="180" id="record-1-3" data-save required aria-label="B 도로 있음 B5 최단 이동 횟수"></td></tr>
+              <tr><th scope="row">C 도로와 생태통로 있음</th><td><input type="text" maxlength="180" id="record-2-1" data-save required aria-label="C 도로와 생태통로 있음 도달 가능한 목표 서식지 좌표"></td><td><input type="number" step="1" min="0" max="6" id="record-2-2" data-save required aria-label="C 도로와 생태통로 있음 목표 서식지 수(곳)"></td><td><input type="text" maxlength="180" id="record-2-3" data-save required aria-label="C 도로와 생태통로 있음 B5 최단 이동 횟수"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+    <section class="step" id="step-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">05</span>결과 및 정리</h2>
+      <p class="lead">관찰하거나 계산한 자료를 근거로 답을 작성하세요.</p>
+      <div class="answer"><label for="answer-reachable"><strong>1.</strong> 조건 A와 B의 결과에서 도로 건설 뒤 어느 목표 서식지에 도달할 수 없게 됐나요? 지도에서 도로와 해당 서식지의 위치를 근거로 쓰세요.</label><textarea id="answer-reachable" rows="3" maxlength="400" data-save required placeholder="좌표와 좌우 구역을 연결해 쓰세요."></textarea></div>
+      <div class="answer"><label for="answer-distance"><strong>2.</strong> 조건 A와 C에서 B5까지의 최단 이동 횟수를 비교하세요. 생태통로가 있을 때 서식지에 도달할 수 있는지와 이동 거리가 어떻게 달라지는지 설명하세요.</label><textarea id="answer-distance" rows="3" maxlength="400" data-save required placeholder="B5에 도달하는 두 경로의 칸 수와 생태통로 좌표를 근거로 쓰세요."></textarea></div>
+      <div class="answer"><label for="answer-extension"><strong>3.</strong> 통로를 A3과 A4 사이에서 다른 곳으로 옮긴다면 어느 위치를 먼저 시험하겠나요? 목표 서식지 하나를 골라 그 이유를 설명하세요.</label><textarea id="answer-extension" rows="3" maxlength="400" data-save required placeholder="목표 서식지의 위치, 출발지에서의 거리, 동물이 이용할 수 있는 조건을 생각해 보세요."></textarea></div>
+    </section>
+    <section class="step" id="step-6" role="tabpanel" aria-labelledby="tab-6" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">06</span>보고서</h2>
+      <p class="lead">미리보기를 확인하고 PDF로 저장하세요.</p>
+      <div class="controls"><button class="btn solid" id="pdf-btn" type="button">PDF로 저장</button><span class="status">인쇄 창에서 ‘PDF로 저장’을 선택하세요.</span></div>
+      <p class="status" id="pdf-note" role="status"></p>
+      <div class="report-scroll"><article id="report" aria-label="활동 보고서 미리보기"></article></div>
+    </section>
+    </main>
+    <div class="bar"><button class="btn" type="button" id="prev">이전</button><button class="btn quiet" type="button" id="reset">전체 초기화</button><button class="btn solid" type="button" id="next">다음</button></div>
+    <footer class="site-footer">
+      <div class="site-footer-top">
+        <p class="site-footer-copy">© 교사 이상준. All rights reserved.<br>오류제보/문의: cepheid@kakao.com</p>
+        <div class="site-footer-links">
+          <a class="yt-badge" href="https://www.youtube.com/@science_earth" target="_blank" rel="noopener"><span class="play"></span> 유튜브</a>
+          <a class="yt-badge" href="https://linktr.ee/earth_sj" target="_blank" rel="noopener"><span aria-hidden="true">🌍</span> Linktree</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <dialog id="activity-dialog" aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><ul id="dialog-lines"></ul><div class="controls"><button class="btn" id="dialog-close" type="button" autofocus>닫기</button><button class="btn solid" id="confirm-reset" type="button" hidden>초기화</button></div></dialog>
+  <noscript><p>활동지 입력과 보고서 작성 기능을 사용하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  <script id="activity-spec" type="application/json">{"slug":"habitat-connectivity","title":"도로와 생태통로가 서식지 연결에 미치는 영향 알아보기","goal":"같은 지도에서 도로와 생태통로만 바꾸고, 출발지에서 도달할 수 있는 서식지 수와 이동 거리를 비교합니다.","materials":"가로 세로 각 여섯 칸인 모눈 지도 3장, 연필, 색연필, 자","source":"미래엔 통합과학2 80~81쪽 · 비상 통합과학2 70~71쪽","directions":["6×6 모눈 지도 세 장을 만듭니다. 위에서 아래로 행 A~F, 왼쪽에서 오른쪽으로 열 1~6을 표시합니다. 세 장 모두 출발지는 D2, 목표 서식지 여섯 곳은 A2·B5·C6·E1·E4·F5로 표시합니다.","조건 A에는 도로를 그리지 않습니다. 조건 B와 C에는 3열과 4열 사이 경계를 지도 위쪽 끝부터 아래쪽 끝까지 굵은 선으로 표시합니다. 조건 C에서만 A3과 A4 사이의 선을 지워 한 칸짜리 생태통로를 엽니다.","D2에서 출발해 경계를 공유하는 상하좌우 칸으로 한 번에 한 칸만 이동합니다. 대각선 이동과 지도 바깥 이동은 허용하지 않습니다. 도로 표시가 남은 경계를 넘을 수 없으며, 목표 서식지를 포함한 칸을 지나 다른 칸으로 이동할 수 있습니다.","각 조건에서 D2와 연결된 칸을 모두 한 색으로 칠하고, 칠해진 목표 서식지의 좌표와 개수를 기록합니다. B5에 도달할 수 있으면 가능한 경로 중 가장 짧은 경로의 이동 횟수를 적습니다. 출발 칸은 횟수에 넣지 않고, 생태통로를 건너면 한 번 이동한 것으로 셉니다."],"theory":[{"before":"생물이 생활하면서 먹이, 물, 은신처 등을 얻는 공간을 ","after":"라고 합니다.","hint":"ㅅㅅㅈ","answers":["서식지"]},{"before":"도로 등이 연결되어 있던 서식지 사이의 이동을 막으면서 일어나는 현상을 ","after":"이라고 합니다.","hint":"ㅅㅅㅈ ㄷㅈ","answers":["서식지 단절","서식지의 단절"]},{"before":"도로 등으로 나뉜 서식지 사이에 야생동물이 이동할 수 있도록 마련한 시설을 ","after":"라고 합니다.","hint":"ㅅㅌㅌㄹ","answers":["생태통로","야생동물 이동통로"]}],"protocolTitle":"모눈 지도에서 서식지 연결 확인하기","record":{"headings":["조건","도달 가능한 목표 서식지 좌표","목표 서식지 수(곳)","B5 최단 이동 횟수"],"rows":[["A 도로 없음",null,null,null],["B 도로 있음",null,null,null],["C 도로와 생태통로 있음",null,null,null]],"note":"B5에 갈 수 없는 조건에서는 ‘도달 불가’로 기록하세요. 여러 경로로 같은 목표 서식지에 도달할 수 있어도 한 곳으로 셉니다."},"analysis":[{"id":"reachable","label":"조건 A와 B의 결과에서 도로 건설 뒤 어느 목표 서식지에 도달할 수 없게 됐나요? 지도에서 도로와 해당 서식지의 위치를 근거로 쓰세요.","placeholder":"좌표와 좌우 구역을 연결해 쓰세요."},{"id":"distance","label":"조건 A와 C에서 B5까지의 최단 이동 횟수를 비교하세요. 생태통로가 있을 때 서식지에 도달할 수 있는지와 이동 거리가 어떻게 달라지는지 설명하세요.","placeholder":"B5에 도달하는 두 경로의 칸 수와 생태통로 좌표를 근거로 쓰세요."},{"id":"extension","label":"통로를 A3과 A4 사이에서 다른 곳으로 옮긴다면 어느 위치를 먼저 시험하겠나요? 목표 서식지 하나를 골라 그 이유를 설명하세요.","placeholder":"목표 서식지의 위치, 출발지에서의 거리, 동물이 이용할 수 있는 조건을 생각해 보세요."}],"kind":"지도 모형","numeric":[2]}</script>
+  <script>
+function renderActivity(container) {
+  const rows = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const columns = [1, 2, 3, 4, 5, 6];
+  const start = 'D2';
+  const targets = new Set(['A2', 'B5', 'C6', 'E1', 'E4', 'F5']);
+  const conditions = [
+    { id: 'A', label: 'A 도로 없음', instruction: '모든 칸에서 상하좌우로 이동할 수 있습니다.' },
+    { id: 'B', label: 'B 도로 있음', instruction: '3열과 4열 사이의 굵은 도로 표시를 건널 수 없습니다.' },
+    { id: 'C', label: 'C 생태통로 있음', instruction: '도로를 건널 수 있는 곳은 A3과 A4 사이의 생태통로 한 곳입니다.' },
+  ];
+  const marks = new Map(conditions.map(({ id }) => [id, new Set([start])]));
+  const startRoute = () => ({ route: [start], visited: new Set([start]), bestToB5: Infinity });
+  const explorations = new Map(conditions.map(({ id }) => [id, startRoute()]));
+  const directions = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+  let current = conditions[0];
+
+  container.insertAdjacentHTML('beforeend', `
+    <section class="panel habitat-model" aria-labelledby="habitat-title">
+      <style>
+        .habitat-model { --habitat-road: #ff9e85; --habitat-target: #e1c4fa; }
+        .habitat-model fieldset { border: 0; padding: 0; margin: .75rem 0 .4rem; }
+        .habitat-model legend { font-weight: 700; }
+        .habitat-model fieldset label { display: inline-flex; min-height: 42px; align-items: center; margin: .2rem .45rem .2rem 0; padding: .25rem .58rem; gap: .33rem; border: 1px solid var(--line); border-radius: .4rem; cursor: pointer; }
+        .habitat-model fieldset label:has(input:checked) { color: var(--sea); border-color: var(--sea); background: var(--sea-soft); }
+        .habitat-model fieldset input { margin: 0; accent-color: var(--sea); }
+        .habitat-model .habitat-legend { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin-top: .5rem; font-size: .88rem; }
+        .habitat-model .habitat-legend span:nth-child(1) { color: var(--sea); }
+        .habitat-model .habitat-legend span:nth-child(2) { color: var(--habitat-target); }
+        .habitat-model .habitat-legend span:nth-child(3) { color: var(--habitat-road); }
+        .habitat-model .habitat-map { display: grid; grid-template-columns: minmax(1.25rem,.5fr) repeat(6,minmax(0,1fr)); max-width: 26rem; margin: .65rem 0 .85rem; }
+        .habitat-model .habitat-coordinate { display: grid; place-items: center; color: var(--body); font-size: .85rem; font-weight: 700; }
+        .habitat-model .habitat-cell { position: relative; z-index: 0; min-width: 0; min-height: 40px; padding: .2rem 0; border: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); font-size: clamp(.72rem,2.6vw,.95rem); font-variant-numeric: tabular-nums; line-height: 1; }
+        .habitat-model .habitat-cell:hover { background: var(--sea-soft); }
+        .habitat-model .habitat-cell[aria-pressed=true], .habitat-model .habitat-cell.is-visited { color: #0d211f; background: var(--sea); border-color: #42746d; }
+        .habitat-model .habitat-cell[aria-disabled=true] { cursor: default; }
+        .habitat-model .habitat-cell:focus-visible { z-index: 2; outline: 2px solid var(--ink); outline-offset: -4px; }
+        .habitat-model .habitat-cell[data-target]::before { content: ''; position: absolute; width: .33rem; height: .33rem; top: .23rem; left: .23rem; border-radius: 50%; background: var(--habitat-target); }
+        .habitat-model .habitat-cell[data-target][aria-pressed=true]::before, .habitat-model .habitat-cell[data-target].is-visited::before { background: #542165; }
+        .habitat-model .habitat-cell.is-route { box-shadow:inset 0 0 0 2px #5275a8; }
+        .habitat-model .habitat-cell.is-current { box-shadow:inset 0 0 0 3px #294675; font-weight:700; }
+        .habitat-model .habitat-cell.has-road { z-index: 1; }
+        .habitat-model .habitat-cell.has-road::after { content: ''; position: absolute; top: -1px; bottom: -1px; right: -.14rem; width: .28rem; background: var(--habitat-road); pointer-events: none; }
+        .habitat-model .habitat-cell.has-crossing::after { content: ''; position: absolute; top: calc(50% - .5rem); right: -.2rem; width: .4rem; height: 1rem; border-block: 2px solid var(--habitat-road); background: var(--paper); pointer-events: none; }
+        .habitat-model .habitat-route { background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .75rem;font-size:.89rem;overflow-wrap:anywhere;word-break:normal; }
+        .habitat-model .habitat-route span { display:block; }
+        .habitat-model .habitat-direction { min-width:2.55rem;padding-inline:.4rem; }
+        .habitat-model .habitat-mode { display:grid;gap:.2rem; }
+      </style>
+      <h3 id="habitat-title">도로와 생태통로 탐색 지도</h3>
+      <div class="controls habitat-mode">
+        <label for="habitat-mode">지도 사용 방법</label>
+        <select id="habitat-mode"><option value="explore">경로 탐색</option><option value="mark">도달할 수 있는 칸 표시</option></select>
+      </div>
+      <p id="habitat-help"></p>
+      <fieldset class="habitat-conditions">
+        <legend>지도 조건</legend>
+        ${conditions.map(({ id, label }, index) => `<label><input type="radio" name="habitat-condition" value="${id}"${index === 0 ? ' checked' : ''}> ${label}</label>`).join('')}
+      </fieldset>
+      <p class="status" role="status" data-habitat-instruction></p>
+      <div class="habitat-legend" aria-label="지도 범례"><span data-habitat-mark-legend>■ 방문한 칸</span><span>● 목표 서식지</span><span>┃ 통과할 수 없는 도로</span></div>
+      <div class="habitat-map" role="group" aria-label="6행 6열 서식지 지도" aria-describedby="habitat-help">
+        <span aria-hidden="true"></span>
+        ${columns.map(column => `<span class="habitat-coordinate" aria-hidden="true">${column}</span>`).join('')}
+        ${rows.map((row, rowIndex) => `<span class="habitat-coordinate" aria-hidden="true">${row}</span>${columns.map((column, columnIndex) => {
+          const coordinate = `${row}${column}`;
+          const isStart = coordinate === start;
+          const isTarget = targets.has(coordinate);
+          const label = `${coordinate}${isStart ? ' 출발지' : isTarget ? ' 목표 서식지' : ''}`;
+          return `<button class="habitat-cell" type="button" data-cell="${coordinate}" data-row="${rowIndex}" data-column="${columnIndex}"${isTarget ? ' data-target' : ''} aria-label="${label}" aria-pressed="${isStart}"${isStart ? ' aria-disabled="true"' : ' tabindex="-1"'}>${isStart ? '출발' : coordinate}</button>`;
+        }).join('')}`).join('')}
+      </div>
+      <div data-habitat-explore>
+        <div class="controls" role="group" aria-label="이동 방향 선택">
+          <button type="button" class="btn habitat-direction" aria-label="위로 이동" data-habitat-move="ArrowUp">↑</button>
+          <button type="button" class="btn habitat-direction" aria-label="아래로 이동" data-habitat-move="ArrowDown">↓</button>
+          <button type="button" class="btn habitat-direction" aria-label="왼쪽으로 이동" data-habitat-move="ArrowLeft">←</button>
+          <button type="button" class="btn habitat-direction" aria-label="오른쪽으로 이동" data-habitat-move="ArrowRight">→</button>
+          <button type="button" class="btn" data-habitat-restart>D2에서 새 경로</button>
+        </div>
+        <div class="habitat-route" aria-live="polite"><strong data-habitat-position></strong><span data-habitat-path></span><span data-habitat-observed></span></div>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn solid" data-habitat-verify>탐색 결과 확인하기</button>
+        <button type="button" class="btn" data-habitat-copy>확인한 결과를 빈 기록칸에 옮기기</button>
+        <button type="button" class="btn quiet habitat-clear">이 조건의 지도만 초기화</button>
+      </div>
+      <p class="status" data-habitat-feedback role="status"></p>
+      <p>각 조건의 지도는 현재 페이지에 따로 남습니다. 새 경로를 시작해도 이전에 방문한 칸과 B5에 도달한 가장 짧은 기록은 남습니다.</p>
+    </section>`);
+
+  const section = container.querySelector('.habitat-model');
+  const map = section.querySelector('.habitat-map');
+  const cells = [...map.querySelectorAll('button')];
+  const instruction = section.querySelector('[data-habitat-instruction]');
+  const mode = section.querySelector('#habitat-mode');
+  const help = section.querySelector('#habitat-help');
+  const pathPanel = section.querySelector('[data-habitat-explore]');
+  const verify = section.querySelector('[data-habitat-verify]');
+  const copy = section.querySelector('[data-habitat-copy]');
+  const feedback = section.querySelector('[data-habitat-feedback]');
+  let exploring = mode.value === 'explore';
+
+  function isNeighbor(from, to) {
+    const rowDelta = Math.abs(rows.indexOf(from[0]) - rows.indexOf(to[0]));
+    const columnDelta = Math.abs(Number(from[1]) - Number(to[1]));
+    return rowDelta + columnDelta === 1;
+  }
+
+  function canMove(from, to) {
+    if (!isNeighbor(from, to)) return false;
+    const crossesRoad = [from[1], to[1]].includes('3') && [from[1], to[1]].includes('4');
+    return current.id === 'A' || !crossesRoad || (current.id === 'C' && from[0] === 'A');
+  }
+
+  function adjacent(from, [rowOffset, columnOffset]) {
+    const row = rows[rows.indexOf(from[0]) + rowOffset];
+    const column = columns[columns.indexOf(Number(from[1])) + columnOffset];
+    return row && column ? `${row}${column}` : null;
+  }
+
+  function actualDistances() {
+    const queue = [start];
+    const distances = new Map([[start, 0]]);
+    for (const from of queue) {
+      for (const direction of Object.values(directions)) {
+        const to = adjacent(from, direction);
+        if (!to || distances.has(to) || !canMove(from, to)) continue;
+        distances.set(to, distances.get(from) + 1);
+        queue.push(to);
+      }
+    }
+    return distances;
+  }
+
+  function observedTargets(visited) {
+    return [...targets].filter(target => visited.has(target));
+  }
+
+  function takeStep(to, moveFocus = false) {
+    const state = explorations.get(current.id);
+    const from = state.route.at(-1);
+    if (!to || !canMove(from, to)) {
+      feedback.textContent = !to ? '지도 바깥으로는 이동할 수 없습니다.'
+        : isNeighbor(from, to)
+          ? `${from}과 ${to} 사이의 도로를 건널 수 없습니다.` : '현재 칸의 상하좌우로 한 칸씩 이동하세요.';
+      return;
+    }
+    state.route.push(to);
+    state.visited.add(to);
+    if (to === 'B5') state.bestToB5 = Math.min(state.bestToB5, state.route.length - 1);
+    feedback.textContent = '';
+    updateMap();
+    if (moveFocus) map.querySelector(`[data-cell="${to}"]`).focus();
+  }
+
+  function updateMap() {
+    const exploration = explorations.get(current.id);
+    const displayed = exploring ? exploration.visited : marks.get(current.id);
+    const route = exploring ? new Set(exploration.route) : new Set();
+    const position = exploring ? exploration.route.at(-1) : null;
+    for (const cell of cells) {
+      const boundary = cell.dataset.column === '2';
+      const crossing = current.id === 'C' && cell.dataset.cell === 'A3';
+      const coordinate = cell.dataset.cell;
+      cell.classList.toggle('has-road', current.id !== 'A' && boundary && !crossing);
+      cell.classList.toggle('has-crossing', crossing);
+      cell.classList.toggle('is-route', route.has(coordinate));
+      cell.classList.toggle('is-current', position === coordinate);
+      cell.classList.toggle('is-visited', exploring && displayed.has(coordinate));
+      if (exploring) {
+        cell.removeAttribute('aria-pressed');
+        cell.removeAttribute('aria-disabled');
+      } else {
+        cell.setAttribute('aria-pressed', String(displayed.has(coordinate)));
+        if (coordinate === start) cell.setAttribute('aria-disabled', 'true');
+      }
+      const place = coordinate === start ? ' 출발지' : targets.has(coordinate) ? ' 목표 서식지' : '';
+      const description = exploring ? `${displayed.has(coordinate) ? ' 방문함' : ''}${position === coordinate ? ' 현재 위치' : ''}` : '';
+      cell.setAttribute('aria-label', `${coordinate}${place}${description}`);
+    }
+    instruction.textContent = current.instruction;
+    help.textContent = exploring ? 'D2에서 시작합니다. 바로 옆 칸을 누르거나 방향 버튼을 사용하세요. 지도에 초점이 있을 때에는 키보드 방향키로 이동할 수 있습니다.'
+      : 'D2에 연결되어 있다고 판단한 칸을 눌러 표시하세요. 키보드 방향키로 칸을 고르고 스페이스바로 표시를 바꿀 수 있습니다.';
+    section.querySelector('[data-habitat-mark-legend]').textContent = exploring ? '■ 방문한 칸' : '■ 이동 가능 표시';
+    pathPanel.hidden = !exploring;
+    copy.hidden = !exploring;
+    verify.textContent = exploring ? '탐색 결과 확인하기' : '표시한 칸 확인하기';
+    section.querySelector('[data-habitat-position]').textContent = `현재 칸 ${position ?? start} · 이동 ${exploration.route.length - 1}회`;
+    section.querySelector('[data-habitat-path]').textContent = `경로 ${exploration.route.length > 12 ? '… → ' : ''}${exploration.route.slice(-12).join(' → ')}`;
+    const found = observedTargets(exploration.visited);
+    const shortest = Number.isFinite(exploration.bestToB5) ? `B5에 도달한 가장 짧은 경로 ${exploration.bestToB5}회` : 'B5 미도달';
+    section.querySelector('[data-habitat-observed]').textContent = `방문한 목표 서식지 ${found.length}곳${found.length ? ` (${found.join(', ')})` : ''} · ${shortest}`;
+  }
+
+  section.querySelector('.habitat-conditions').addEventListener('change', event => {
+    current = conditions.find(condition => condition.id === event.target.value);
+    feedback.textContent = '';
+    updateMap();
+  });
+  mode.addEventListener('change', () => {
+    exploring = mode.value === 'explore';
+    feedback.textContent = '';
+    updateMap();
+  });
+  section.querySelector('.habitat-clear').addEventListener('click', () => {
+    if (exploring) explorations.set(current.id, startRoute());
+    else marks.set(current.id, new Set([start]));
+    updateMap();
+    feedback.textContent = '이 조건의 지도 표시를 초기화했습니다.';
+  });
+  section.querySelector('[data-habitat-restart]').addEventListener('click', () => {
+    explorations.get(current.id).route = [start];
+    feedback.textContent = 'D2에서 새 경로를 시작합니다.';
+    updateMap();
+  });
+  for (const button of section.querySelectorAll('[data-habitat-move]')) {
+    button.addEventListener('click', () => takeStep(adjacent(explorations.get(current.id).route.at(-1), directions[button.dataset.habitatMove])));
+  }
+
+  function inspectExploration() {
+    const exploration = explorations.get(current.id);
+    const distances = actualDistances();
+    const reached = observedTargets(exploration.visited);
+    const missing = [...targets].filter(target => distances.has(target) && !exploration.visited.has(target)).length;
+    const routeVerified = exploration.bestToB5 === distances.get('B5');
+    const fullyExplored = exploration.visited.size === distances.size;
+    const distanceRecord = routeVerified ? exploration.bestToB5 : fullyExplored && !distances.has('B5') ? '도달 불가' : null;
+    return { reached, missing, distanceRecord };
+  }
+
+  verify.addEventListener('click', () => {
+    if (!exploring) {
+      const reachable = actualDistances();
+      const selected = marks.get(current.id);
+      const missed = [...reachable.keys()].filter(coordinate => !selected.has(coordinate)).length;
+      const beyond = [...selected].filter(coordinate => !reachable.has(coordinate)).length;
+      feedback.textContent = missed || beyond ? `아직 표시하지 않은 이동 가능 칸 ${missed}개 · 도달할 수 없는데 표시한 칸 ${beyond}개` : '이 조건에서 D2와 연결되는 칸을 모두 올바르게 표시했습니다.';
+      return;
+    }
+    const result = inspectExploration();
+    const targetsText = result.missing ? `도달할 수 있는 목표 서식지가 ${result.missing}곳 남았습니다.` : '도달할 수 있는 목표 서식지를 모두 방문했습니다.';
+    const routeText = result.distanceRecord === '도달 불가' ? '연결된 칸을 모두 확인했습니다. B5는 도달할 수 없습니다.'
+      : result.distanceRecord !== null ? `찾은 B5 경로 ${result.distanceRecord}회는 최단 거리입니다.`
+        : 'B5로 가는 더 짧은 경로가 있는지 찾아보세요. B5에 닿을 수 없다면 이동 가능한 칸을 모두 확인하세요.';
+    feedback.textContent = `${targetsText} ${routeText}`;
+  });
+
+  copy.addEventListener('click', () => {
+    const { reached, missing, distanceRecord } = inspectExploration();
+    const values = [missing ? null : reached.join(', '), missing ? null : reached.length, distanceRecord];
+    let added = 0;
+    let kept = 0;
+    for (const [index, value] of values.entries()) {
+      if (value === null) continue;
+      const input = document.getElementById(`record-${conditions.indexOf(current)}-${index + 1}`);
+      if (input.value !== '' || input.validity.badInput) {
+        kept++;
+        continue;
+      }
+      input.value = value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      added++;
+    }
+    feedback.textContent = `확인한 값 ${added}개를 옮겼고, 기존 기록 ${kept}개를 유지했습니다.${values.includes(null) ? ' 아직 확인하지 못한 값은 직접 탐색한 뒤 옮기세요.' : ''}`;
+  });
+
+  map.addEventListener('focusin', event => {
+    const cell = event.target.closest('.habitat-cell');
+    if (!cell) return;
+    for (const item of cells) item.tabIndex = item === cell ? 0 : -1;
+  });
+  map.addEventListener('click', event => {
+    const cell = event.target.closest('.habitat-cell');
+    if (!cell) return;
+    if (exploring) {
+      takeStep(cell.dataset.cell);
+      return;
+    }
+    if (cell.dataset.cell === start) return;
+    const marked = marks.get(current.id);
+    const coordinate = cell.dataset.cell;
+    if (marked.has(coordinate)) marked.delete(coordinate);
+    else marked.add(coordinate);
+    cell.setAttribute('aria-pressed', String(marked.has(coordinate)));
+  });
+
+  map.addEventListener('keydown', event => {
+    const cell = event.target.closest('.habitat-cell');
+    const offset = directions[event.key];
+    if (!cell || !offset) return;
+    event.preventDefault();
+    if (exploring) {
+      takeStep(adjacent(explorations.get(current.id).route.at(-1), offset), true);
+      return;
+    }
+    const nextRow = Number(cell.dataset.row) + offset[0];
+    const nextColumn = Number(cell.dataset.column) + offset[1];
+    if (nextRow < 0 || nextRow >= rows.length || nextColumn < 0 || nextColumn >= columns.length) return;
+    cells[nextRow * columns.length + nextColumn].focus();
+  });
+
+  container.addEventListener('activity-reset', () => {
+    for (const condition of conditions) {
+      marks.set(condition.id, new Set([start]));
+      explorations.set(condition.id, startRoute());
+    }
+    feedback.textContent = '';
+    updateMap();
+  });
+  updateMap();
+}
+
+'use strict';
+
+const spec = JSON.parse(document.getElementById('activity-spec').textContent);
+const byId = id => document.getElementById(id);
+const tabs = [...document.querySelectorAll('.tab')];
+const panels = tabs.map(tab => byId(tab.getAttribute('aria-controls')));
+const dialog = byId('activity-dialog');
+const status = byId('save-note');
+const report = byId('report');
+const saveKey = `sj-ecosystem-report:${spec.slug}:v1`;
+const theoryFields = [...document.querySelectorAll('.blank')];
+let step = 0;
+let attempts = 0;
+let theoryPassed = false;
+let clearAfterDialog = [];
+
+if (typeof renderActivity === 'function') renderActivity(byId('activity'));
+
+const germinationFields = [...document.querySelectorAll('#activity [data-day][data-container]')];
+for (const field of germinationFields) {
+  field.id = `cup-${field.dataset.day}-${field.dataset.container}`;
+  field.setAttribute('data-save', '');
+  field.required = true;
+}
+
+const fields = [...document.querySelectorAll('[data-save]')];
+const recordFields = [...document.querySelectorAll('#step-4 [data-save]')];
+const hasValue = field => field.value.trim() !== '' && field.validity.valid && field.getAttribute('aria-invalid') !== 'true';
+
+function showNote(target, message, kind = '') {
+  target.textContent = message;
+  target.dataset.kind = kind;
+}
+
+function restore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(saveKey) || 'null');
+    for (const field of fields) {
+      const value = saved?.[field.id];
+      if (typeof value !== 'string') continue;
+      field.value = field.maxLength > 0 ? value.slice(0, field.maxLength) : value;
+    }
+    if (saved) showNote(status, '이 브라우저에 저장한 기록을 불러왔습니다.');
+    if (!saved && germinationFields.length) {
+      const prior = JSON.parse(localStorage.getItem('sj-science-lab:ecosystem:germination:v1') || 'null');
+      if (Array.isArray(prior?.counts)) {
+        for (const [index, field] of germinationFields.entries()) field.value = prior.counts[index] ?? '';
+        const priorConclusion = byId('germination-extra');
+        if (typeof prior.conclusion === 'string') priorConclusion.value = prior.conclusion.slice(0, priorConclusion.maxLength);
+        persist();
+        showNote(status, '이전 발아 실험에서 저장한 기록을 불러왔습니다.');
+      }
+    }
+  } catch {
+    showNote(status, '이 브라우저에서 이전 입력을 불러올 수 없습니다.', 'error');
+  }
+  refreshActivity();
+}
+
+function persist() {
+  try {
+    localStorage.setItem(saveKey, JSON.stringify(Object.fromEntries(fields.map(field => [field.id, field.value]))));
+    showNote(status, '입력 내용이 이 브라우저에 저장되었습니다.');
+  } catch {
+    showNote(status, '이 브라우저에서 기록을 저장할 수 없습니다. 작성한 보고서를 PDF로 보관해 주세요.', 'error');
+  }
+}
+
+function refreshActivity() {
+  if (germinationFields.length) byId('activity').dispatchEvent(new Event('germination-recompute'));
+}
+
+function checks() {
+  return [
+    ['정보입력의 필수 항목을 입력해 주세요.', [...panels[0].querySelectorAll('[required]')].every(hasValue)],
+    ['', true],
+    ['이론적 배경에서 빈칸 확인을 마쳐 주세요.', theoryPassed],
+    ['실험 기록표의 모든 항목을 확인해 주세요.', recordFields.length > 0 && recordFields.every(hasValue)],
+    ['결과 및 정리의 질문에 답해 주세요.', [...panels[4].querySelectorAll('textarea[required]')].every(hasValue)],
+  ];
+}
+
+function updateProgress() {
+  const completion = checks();
+  tabs.forEach((tab, index) => tab.classList.toggle('done', index !== 1 && Boolean(completion[index]?.[1])));
+}
+
+function goTo(index, focus = true) {
+  step = Math.max(0, Math.min(index, panels.length - 1));
+  for (const [position, tab] of tabs.entries()) {
+    const active = position === step;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    panels[position].hidden = !active;
+  }
+  byId('prev').disabled = step === 0;
+  byId('next').disabled = step === panels.length - 1;
+  if (step === panels.length - 1) buildReport();
+  if (focus) {
+    panels[step].querySelector('.head').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+
+function showDialog(title, lines, reset = false) {
+  byId('dialog-title').textContent = title;
+  byId('dialog-lines').replaceChildren(...lines.map(line => element('li', line)));
+  byId('confirm-reset').hidden = !reset;
+  byId('dialog-close').textContent = reset ? '취소' : '닫기';
+  dialog.showModal();
+}
+
+function normalize(value) {
+  return value.normalize('NFKC').toLowerCase().trim().replace(/[\s·ㆍ]/g, '');
+}
+
+function checkTheory() {
+  const note = byId('theory-note');
+  if (!theoryFields.every(hasValue)) {
+    showNote(note, '모든 빈칸을 채운 뒤 확인해 주세요.', 'error');
+    return;
+  }
+
+  const wrong = [];
+  for (const [index, field] of theoryFields.entries()) {
+    const correct = spec.theory[index].answers.some(answer => normalize(answer) === normalize(field.value));
+    field.classList.toggle('correct', correct);
+    field.classList.toggle('incorrect', !correct);
+    if (!correct) wrong.push(index);
+  }
+  theoryPassed = wrong.length === 0;
+  updateProgress();
+  if (theoryPassed) {
+    attempts = 0;
+    showNote(note, '모든 빈칸을 맞혔습니다.', 'success');
+    return;
+  }
+
+  attempts++;
+  showNote(note, `${wrong.length}개를 다시 확인해 주세요.`, 'error');
+  if (attempts >= 2) {
+    attempts = 0;
+    clearAfterDialog = wrong.map(index => theoryFields[index]);
+    showDialog('틀린 빈칸의 정답', wrong.map(index => `${index + 1}번 ${spec.theory[index].answers[0]}`));
+  }
+}
+
+function element(tag, text = '', className = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function fieldText(field) {
+  return (field.value.trim() || '(미입력)').replace(/\S{18,}/g, word => word.replace(/(.{16})/g, '$1\u200b'));
+}
+
+function table(headings, rows, className = '') {
+  const result = element('table', '', className);
+  if (headings) {
+    const headingRow = result.createTHead().insertRow();
+    for (const heading of headings) {
+      const header = element('th', heading);
+      header.scope = 'col';
+      headingRow.append(header);
+    }
+  }
+  const body = result.createTBody();
+  for (const [label, ...values] of rows) {
+    const row = body.insertRow();
+    const header = element('th', label);
+    header.scope = 'row';
+    row.append(header, ...values.map(value => element('td', value)));
+  }
+  return result;
+}
+
+function reportRecord() {
+  if (spec.record) {
+    const block = document.createDocumentFragment();
+    block.append(table(spec.record.headings, spec.record.rows.map((row, rowIndex) => row.map((cell, index) =>
+      cell === null ? fieldText(byId(`record-${rowIndex}-${index}`)) : cell))), element('p', spec.record.note, 'r-source'));
+    return block;
+  }
+
+  const labels = ['0%', '0.5%', '1.0%'];
+  const headings = ['관찰일', ...labels.flatMap(label => [1, 2, 3].map(number => `${label} ${number}번`))];
+  const rows = Array.from({ length: 5 }, (_, index) => [
+    `${index + 1}일`, ...germinationFields.slice(index * 9, (index + 1) * 9).map(fieldText),
+  ]);
+  const lastDay = germinationFields.slice(-9);
+  const means = labels.map((label, index) => {
+    const measured = lastDay.slice(index * 3, (index + 1) * 3).filter(hasValue);
+    const mean = measured.length ? `${(measured.reduce((sum, field) => sum + field.valueAsNumber, 0) / measured.length * 10).toFixed(1)}%` : '(미입력)';
+    return `${label} ${mean} (${measured.length}/3개 용기)`;
+  });
+  const block = document.createDocumentFragment();
+  block.append(table(headings, rows), element('p', `5일차 평균 발아율　${means.join('　·　')}`));
+  return block;
+}
+
+function buildReport() {
+  const letter = ['가', '나', '다'];
+  const place = byId('f_place');
+  const information = [
+    ['반 / 학번 / 이름', ['class', 'id', 'name'].map(key => fieldText(byId(`f_${key}`))).join(' / ')],
+    ['일자', fieldText(byId('f_date'))],
+    ...(place.value.trim() ? [['장소', fieldText(place)]] : []),
+    ['목표', spec.goal],
+    ['준비물', spec.materials],
+  ];
+  report.replaceChildren(
+    element('h2', `${spec.title} 활동 보고서`, 'r-head'),
+    table(null, information, 'r-info'),
+    element('h3', '1. 이론적 배경'),
+    ...spec.theory.map((item, index) => element('p', `${letter[index]}. ${item.before}${fieldText(theoryFields[index])}${item.after}`, 'r-hang')),
+    element('h3', '2. 실험하기'),
+    reportRecord(),
+    element('h3', '3. 결과 및 정리'),
+    ...spec.analysis.map((item, index) => {
+      const section = element('section', '', 'r-answer');
+      section.append(element('p', `${letter[index]}. ${item.label}`, 'r-hang'), element('p', fieldText(byId(`answer-${item.id}`)), 'r-txt'));
+      return section;
+    }),
+    element('p', `교과서 연계　${spec.source}`, 'r-source'),
+  );
+  const extra = byId('germination-extra');
+  if (extra?.value.trim()) {
+    const notes = element('section', '', 'r-answer');
+    notes.append(element('p', '추가 관찰 및 메모'), element('p', fieldText(extra), 'r-txt'));
+    report.lastElementChild.before(notes);
+  }
+}
+
+tabs.forEach((tab, index) => tab.addEventListener('click', () => goTo(index)));
+document.querySelector('.report-nav').addEventListener('keydown', event => {
+  const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!offset && !['Home', 'End'].includes(event.key)) return;
+  event.preventDefault();
+  goTo(offset ? (step + offset + tabs.length) % tabs.length : event.key === 'Home' ? 0 : tabs.length - 1, false);
+  tabs[step].focus();
+});
+byId('prev').addEventListener('click', () => goTo(step - 1));
+byId('next').addEventListener('click', () => goTo(step + 1));
+byId('check-theory').addEventListener('click', checkTheory);
+byId('reset').addEventListener('click', () => showDialog('활동지를 초기화할까요?', ['이 활동에 이 브라우저로 입력한 내용이 지워집니다.'], true));
+byId('dialog-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => {
+  if (!clearAfterDialog.length) return;
+  for (const field of clearAfterDialog) {
+    field.value = '';
+    field.classList.remove('incorrect');
+  }
+  clearAfterDialog[0].focus();
+  clearAfterDialog = [];
+  persist();
+});
+byId('confirm-reset').addEventListener('click', () => {
+  for (const field of fields) {
+    field.value = '';
+    field.classList.remove('correct', 'incorrect');
+  }
+  theoryPassed = false;
+  attempts = 0;
+  const activity = byId('activity');
+  activity.querySelectorAll('input[type=radio]').forEach(radio => { radio.checked = radio.defaultChecked; });
+  activity.querySelectorAll('select').forEach(field => { field.selectedIndex = Math.max(0, [...field.options].findIndex(option => option.defaultSelected)); });
+  activity.querySelectorAll('select, input[type=radio]:checked').forEach(field => field.dispatchEvent(new Event('change', { bubbles: true })));
+  activity.querySelectorAll('input[type=range]').forEach(field => {
+    field.value = field.defaultValue;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  activity.dispatchEvent(new Event('activity-reset'));
+  showNote(byId('theory-note'), '');
+  showNote(byId('pdf-note'), '');
+  refreshActivity();
+  persist();
+  updateProgress();
+  dialog.close();
+  goTo(0);
+});
+document.addEventListener('input', event => {
+  const {target} = event;
+  if (!target.matches('[data-save]')) return;
+  if (target.classList.contains('blank')) {
+    theoryPassed = false;
+    target.classList.remove('correct', 'incorrect');
+    showNote(byId('theory-note'), '수정한 답을 다시 확인해 주세요.');
+  }
+  persist();
+  updateProgress();
+});
+
+byId('pdf-btn').addEventListener('click', async () => {
+  const missing = checks().filter(([, done]) => !done).map(([message]) => message);
+  if (missing.length) {
+    showDialog('보고서에 필요한 입력', missing);
+    return;
+  }
+  const button = byId('pdf-btn');
+  button.disabled = true;
+  try {
+    const font = '"SJ Gyeonggi Batang"';
+    if (document.fonts) {
+      await Promise.all([document.fonts.load(`400 16px ${font}`), document.fonts.load(`700 16px ${font}`), document.fonts.ready]);
+    }
+    buildReport();
+    window.print();
+  } catch {
+    showNote(byId('pdf-note'), '보고서 글꼴을 불러오지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.', 'error');
+  } finally {
+    button.disabled = false;
+  }
+});
+window.addEventListener('beforeprint', buildReport);
+
+restore();
+updateProgress();
+goTo(0, false);
+
+  </script>
+</body>
+</html>

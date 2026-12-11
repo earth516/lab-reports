@@ -21,7 +21,7 @@
     │   │   ├── sedimentary-rocks/
     │   │   │   └── index.html                    ← "퇴적암 관찰하기" 활동 보고서
     │   │   ├── sedimentary-structures/
-    │   │   │   └── index.html                    ← "퇴적 구조 실험실" (3D 형성 과정 · 지층 상하 판별)
+    │   │   │   └── index.html                    ← "퇴적 구조 시뮬레이션" (3D 형성 과정 · 지층 상하 판별)
     │   │   └── geo-section-lab/                  ← "지질 단면도 시뮬레이션" (보고서 아님 - 정보입력/PDF 없는 단순 시뮬레이션 도구)
     │   │       ├── index.html
     │   │       └── examples.js
@@ -78,7 +78,7 @@ PDF와 지질 단면도 PNG는 글꼴이 로드된 뒤 생성한다. 2026-10-27 
 「예제 → ④ 옆으로 누운 습곡」 또는 습곡 도구의 같은 이름 설정을 사용하고, 작업 기록에서 진폭·파장·눕는 정도를 바꿀 수 있다.
 지층이 겹쳐 그려지지 않도록 역변환이 가능한 좌표 모형을 사용하며, 힘·압력·변형 시간을 수치로 재현하는 물리 모형은 아니다.
 
-퇴적 구조 실험실은 `reports/earth-science/geology/sedimentary-structures/index.html`에 두고 메인의 지구과학 → 지질에서 연결한다.
+퇴적 구조 시뮬레이션은 `reports/earth-science/geology/sedimentary-structures/index.html`에 두고 메인의 지구과학 → 지질에서 연결한다.
 사층리·점이층리·연흔·건열의 원본 시뮬레이션 기능을 유지하며, 공통 글꼴과 로고를 참조한다.
 Three.js와 OrbitControls는 기존 CDN에서 불러오므로 인터넷 연결이 필요하다.
 

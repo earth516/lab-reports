@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>가뭄을 겪은 땅의 식생 회복 모의실험하기 · 활동 보고서</title>
+  <script>
+    if (location.protocol !== 'file:') {
+      for (const weight of ['Regular', 'Bold']) {
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'font';
+        preload.type = 'font/woff2';
+        preload.crossOrigin = 'anonymous';
+        preload.href = '../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-' + weight + '.woff2';
+        document.head.append(preload);
+      }
+    }
+  </script>
+  <style>
+@font-face {
+  font-family: 'SJ Gyeonggi Batang';
+  src: url('../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SJ Gyeonggi Batang';
+  src: url('../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --paper: #0c0e12;
+  --surface: #171a20;
+  --sunk: #1e222b;
+  --ink: #e8eaee;
+  --body: #bcc2cd;
+  --faint: #a3aab8;
+  --line: #343943;
+  --sea: #7dd3c8;
+  --sea-soft: rgba(125, 211, 200, .12);
+  --coral: #ff9587;
+  --sans: 'SJ Gyeonggi Batang', Batang, serif;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); word-break: keep-all; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.36; }
+p, ol, ul { margin: .55rem 0 0; }
+dl { margin: .65rem 0 0; }
+dt { font-weight: 700; }
+dd { margin-inline-start: 1rem; color: var(--body); }
+dd + dt { margin-top: .35rem; }
+li + li { margin-top: .25rem; }
+ol, ul { padding-inline-start: 1.45rem; }
+figure { margin: 0; }
+figcaption { margin-top: .6rem; color: var(--body); font-size: .9rem; }
+a { color: var(--sea); }
+:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; }
+
+.sheet {
+  max-width: 1160px;
+  min-height: 100vh;
+  margin-inline: auto;
+  background: var(--surface);
+  border-inline: 1px solid var(--line);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1.2rem clamp(.9rem, 4vw, 2.5rem);
+  background: #101216;
+}
+.top img { display: block; object-fit: contain; flex-shrink: 0; }
+.top h1 { font-size: 1.42rem; }
+.subject { margin: 0 0 .14rem; color: var(--sea); font-size: .89rem; font-weight: 700; }
+.top .print-action { margin-inline-start: auto; }
+
+.activity-nav {
+  display: flex;
+  flex-wrap: wrap;
+  padding-inline: clamp(.5rem, 3vw, 2rem);
+  background: var(--sunk);
+  border-block: 1px solid var(--line);
+}
+.activity-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: .55rem clamp(.55rem, 2vw, 1.05rem);
+  color: var(--body);
+  text-decoration: none;
+  font-size: .95rem;
+  border-bottom: 2px solid transparent;
+}
+.activity-nav a:hover { color: var(--ink); background: var(--surface); }
+.activity-nav a[aria-current="page"] { border-color: var(--sea); background: var(--surface); color: var(--sea); }
+.activity-nav a:focus-visible { outline-offset: -4px; }
+
+main { padding: clamp(1.15rem, 4vw, 2.7rem) clamp(.9rem, 4vw, 2.5rem) 3rem; }
+.view { min-width: 0; }
+.overview-intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(1rem, 4vw, 3rem); align-items: center; }
+.overview-intro h2 { font-size: clamp(1.75rem, 3.55vw, 2.65rem); letter-spacing: -.045em; }
+.lead { max-width: 38rem; color: var(--body); margin-top: .85rem; }
+.lesson-path {
+  align-self: stretch;
+  padding: 1.15rem 1.35rem;
+  background: var(--sunk);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--sea);
+  border-radius: .6rem;
+}
+.lesson-path h3 { font-size: 1rem; }
+.lesson-path p { color: var(--body); font-size: .9rem; }
+.lesson-path ol { padding: 0; list-style: none; }
+.lesson-path li { display: grid; grid-template-columns: 5.2rem 1fr; color: var(--sea); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.lesson-path li span { color: var(--ink); }
+.overview-section { margin-top: 2.15rem; }
+.overview-section > h3 { margin-bottom: .85rem; font-size: 1.3rem; }
+.activity-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 9.35rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--sunk);
+  color: var(--ink);
+  text-decoration: none;
+}
+.activity-card:hover { border-color: var(--sea); }
+.card-kind, .card-link { color: var(--sea); font-size: .88rem; }
+.card-kind { margin-bottom: .32rem; }
+.activity-card h4 { font-size: 1.12rem; }
+.activity-card p { margin: .38rem 0 .62rem; color: var(--body); font-size: .92rem; }
+.card-link { margin-top: auto; font-weight: 700; }
+.card-link span { display: inline-block; margin-left: .25rem; }
+
+.activity-intro { margin-bottom: 1.35rem; }
+.activity-intro h2 { font-size: clamp(1.6rem, 4vw, 2.25rem); }
+.activity-intro p:not(.subject) { color: var(--body); }
+.panel { min-width: 0; padding: clamp(.85rem, 2.4vw, 1.3rem); border: 1px solid var(--line); border-radius: .65rem; background: var(--sunk); }
+.panel h3 { font-size: 1.15rem; }
+.panel p, .panel li { color: var(--body); }
+.panel + .panel, .panel + .panel-grid, .panel-grid + .panel, .panel-grid + .panel-grid { margin-top: .85rem; }
+.panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.panel-grid > .panel { margin-top: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: .55rem .7rem; align-items: center; margin-block: .75rem; }
+.controls output { color: var(--sea); font-weight: 700; }
+.status { color: var(--body); font-size: .92rem; }
+.status:empty { display: none; }
+.table-scroll { overflow: auto; margin-top: .7rem; }
+.small-screen-hint { display: none; font-size: .9rem; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; color: var(--ink); }
+th, td { padding: .55rem .7rem; border: 1px solid var(--line); text-align: left; vertical-align: middle; }
+thead th { background: var(--paper); color: var(--ink); }
+tbody th { color: var(--ink); font-weight: 700; }
+td { color: var(--body); }
+caption { margin-bottom: .4rem; text-align: left; color: var(--body); }
+.ideas-table th:first-child { width: 24%; }
+.ideas-table td:nth-child(2) { width: 31%; }
+.textbook-table th:first-child { width: 44%; }
+
+button, input, select, textarea { font: inherit; }
+button {
+  padding: .42rem .75rem;
+  min-height: 40px;
+  border: 1px solid var(--sea);
+  border-radius: .42rem;
+  background: var(--sea);
+  color: #0d211f;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.secondary, .print-action, button[aria-pressed="false"] { background: transparent; color: var(--ink); border-color: var(--line); }
+button[aria-pressed="true"] { background: var(--sea); color: #0d211f; border-color: var(--sea); }
+button:hover { filter: brightness(1.1); border-color: var(--sea); }
+button:disabled { opacity: .6; cursor: default; }
+input:not([type="range"]), textarea, select {
+  max-width: 100%;
+  padding: .34rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+input[type="range"] { width: min(100%, 13rem); min-height: 38px; accent-color: var(--sea); }
+input[aria-invalid="true"] { border-color: var(--coral); }
+textarea { width: 100%; resize: vertical; }
+summary { color: var(--sea); margin-top: .65rem; cursor: pointer; }
+meter.data-bar { width: min(9rem, 100%); accent-color: var(--sea); }
+
+.energy-controls label { display: flex; justify-content: space-between; gap: .65rem; }
+.energy-controls output { min-width: 3ch; }
+.energy-tiers { display: flex; flex-direction: column-reverse; list-style: none; align-items: center; gap: .34rem; padding: 0; margin-top: .9rem; }
+.energy-tiers li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .28rem .65rem;
+  width: calc(100% - var(--level) * 11%);
+  margin: 0;
+  padding: .44rem .64rem;
+  border: 1px solid color-mix(in srgb, var(--sea) 54%, var(--line));
+  border-radius: .3rem;
+  color: var(--ink);
+  background: var(--sea-soft);
+  font-size: .91rem;
+  font-variant-numeric: tabular-nums;
+}
+.energy-tiers strong { color: var(--sea); }
+
+@media (max-width: 720px) {
+  .sheet { border: 0; }
+  .overview-intro, .panel-grid { grid-template-columns: 1fr; }
+  .intro-break { display: none; }
+  .overview-section { margin-top: 1.6rem; }
+  .small-screen-hint { display: block; }
+}
+
+@media (max-width: 530px) {
+  .top { flex-wrap: wrap; gap: .5rem .65rem; }
+  .top img { width: 42px; height: 41px; }
+  .top h1 { font-size: 1.2rem; }
+  .top .print-action { margin-inline-start: auto; font-size: .8rem; padding: .28rem .48rem; }
+  .activity-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .activity-nav a { flex: none; padding-inline: .43rem; font-size: .8rem; }
+  .activity-cards { grid-template-columns: 1fr; }
+  .activity-card { min-height: 0; }
+  .ideas-table { min-width: 32rem; }
+  .textbook-table { min-width: 24rem; }
+}
+
+@media print {
+  @page { margin: 12mm; }
+  :root {
+    color-scheme: light;
+    --paper: #fff;
+    --surface: #fff;
+    --sunk: #fff;
+    --ink: #172321;
+    --body: #202e2c;
+    --faint: #354743;
+    --line: #87948f;
+    --sea: #07594e;
+    --sea-soft: #eff7f4;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .sheet { border: 0; min-height: 0; }
+  .top { padding: 0 0 .65rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .top img, .activity-nav, button, input[type="range"], .no-print { display: none !important; }
+  .small-screen-hint { display: none; }
+  :focus-visible { outline: none; }
+  main { padding: .85rem 0 0; }
+  .table-scroll { overflow: visible; }
+  .ideas-table, .textbook-table { min-width: 0; }
+  th, td { padding: .32rem .46rem; }
+  thead { display: table-header-group; }
+  tr, .activity-card, figure { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+  .overview-section { margin-top: 1rem; }
+  .panel { padding: .75rem; }
+  .activity-cards, .panel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .activity-card { min-height: 0; padding: .5rem .65rem; }
+  .card-link { display: none; }
+  #germination input[type="number"] { padding-block: .2rem; }
+  #germination [aria-labelledby="germination-interpretation"] { break-inside: avoid; }
+}
+
+/* Common activity report layout, following the SJ SCIENCE LAB report pages. */
+html{scroll-padding-top:62px}
+:root{font-size:17px;line-height:1.85}
+.sheet{max-width:1060px}
+.sheet>.top{flex-wrap:nowrap;align-items:flex-start}
+.top>div{min-width:0}
+.top .brand{display:flex;flex:0 0 52px}
+.top .brand img{width:100%;height:auto}
+.top h1{font-size:1.42rem}
+.top .subject{font-size:.89rem}
+.report-nav{display:flex;position:sticky;top:0;z-index:5;overflow-x:auto;scrollbar-width:thin;background:var(--sunk);border-block:1px solid var(--line)}
+.report-nav .tab{display:flex;align-items:center;justify-content:center;gap:.48rem;flex:1 0 auto;min-height:48px;padding:.55rem .9rem;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--body);white-space:nowrap;font-size:.92rem}
+.tab .n,.head .n{font-size:.76rem;color:var(--sea);font-variant-numeric:tabular-nums}
+.report-nav .tab[aria-selected=true]{border-bottom-color:var(--sea);background:var(--surface);color:var(--sea)}
+.report-nav .tab.done .n::after{content:' ✓'}
+.report-nav .tab:focus-visible{outline-offset:-3px}
+.wrap{min-height:60vh;padding:clamp(1.1rem,4vw,2.65rem) clamp(.9rem,4vw,2.6rem) 2.1rem}
+.head{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.65rem;font-size:1.53rem}
+.step .lead{max-width:unset;margin:0 0 1.35rem}
+.info-form .lbl{color:var(--sea);background:var(--sunk);width:1%;white-space:nowrap}
+.info-form td{padding:.22rem .55rem}
+.info-form input{width:100%;min-height:40px;border-color:transparent;background:transparent}
+.info-form input:focus{background:var(--sea-soft);outline-offset:-2px}
+.fixed-note{display:grid;grid-template-columns:5rem 1fr;gap:.5rem;padding:.8rem .95rem;background:var(--sunk);border:1px solid var(--line);border-radius:.5rem;margin-bottom:.65rem}
+.fixed-note b{color:var(--sea)}
+.fixed-note span{color:var(--body)}
+.procedure{margin-top:1.12rem}
+.procedure h3{font-size:1.15rem}
+.procedure + .status{margin-top:1rem}
+.theory-list li{padding-block:.45rem}
+.theory-list .blank{width:clamp(7rem,20vw,10rem);text-align:center;margin-inline:.24rem;border-color:var(--sea);min-height:40px;vertical-align:baseline}
+.theory-list .blank.correct{border-color:#4ade80;background:rgba(74,222,128,.13)}
+.theory-list .blank.incorrect{border-color:var(--coral);background:rgba(224,106,91,.13)}
+.status[data-kind=error]{color:var(--coral)}
+.status[data-kind=success]{color:var(--sea)}
+.answer{display:block;margin:0 0 .96rem}
+.answer label{display:block;margin-bottom:.35rem}
+.answer textarea{display:block;min-height:5.25rem}
+.record-panel{margin-top:1rem}
+.sd-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.sd-round{color:var(--sea);font-weight:700;min-width:7ch}
+.sd-timeline{display:flex;flex-wrap:wrap;gap:.38rem;margin:.45rem 0 .7rem;padding:0;list-style:none}
+.sd-timeline li{padding:.15rem .37rem;border:1px solid var(--line);border-radius:.35rem;font-size:.8rem}
+.sd-timeline li[aria-current=step]{border-color:var(--sea);color:var(--sea);font-weight:700}
+.sd-maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.65rem;margin:.65rem 0}
+.sd-map{width:min(100%,19rem);margin:auto;table-layout:fixed}
+.sd-map caption{text-align:left;color:var(--ink);font-weight:700;margin-bottom:.35rem}
+.sd-map th,.sd-map td{padding:.12rem;text-align:center}
+.sd-map th:first-child{width:2rem}
+.sd-map button{display:block;width:100%;min-height:38px;margin:0;padding:0;border:1px solid transparent;border-radius:.25rem;background:var(--paper);color:var(--faint);font-size:1rem;line-height:1}
+.sd-map button[data-state=plant]{background:var(--sea-soft);color:var(--sea)}
+.sd-map button[data-state=new]{background:#294339;color:#a9eb9f}
+.sd-map button[data-state=lost]{background:#442d2d;color:#ffaaa0}
+.sd-map button[aria-pressed=true]{border-color:var(--ink)}
+.sd-map button:focus-visible{outline-offset:-3px}
+.sd-legend{display:flex;flex-wrap:wrap;gap:.2rem 1rem;margin:.5rem 0;font-size:.86rem}
+.sd-legend b{color:var(--sea)}
+.sd-legend .sd-new{color:#a9eb9f}
+.sd-legend .sd-lost{color:#ffaaa0}
+.sd-detail{padding:.65rem .8rem;border:1px solid var(--line);border-radius:.4rem;background:var(--paper);margin:.65rem 0}
+.record-table:has(td:nth-child(4)){min-width:34rem}
+.record-table th,.record-table td{padding:.38rem .48rem}
+.record-table td input{width:100%;min-width:4.35rem}
+.record-table td input[type=number]{min-width:3.4rem}
+.record-table td:has(input){min-width:6rem}
+#activity .activity-intro h2{font-size:1.25rem}
+#activity .activity-intro{margin-bottom:.9rem}
+.bar{display:flex;gap:.55rem;align-items:center;justify-content:space-between;position:sticky;bottom:0;z-index:3;padding:.67rem clamp(.75rem,4vw,2.6rem);border-top:1px solid var(--line);background:#101216}
+.btn{border-radius:999px;border:1.5px solid #39404b;background:var(--surface);color:var(--ink);min-height:42px;padding:.35rem .95rem}
+.btn.solid{background:var(--sea);color:#0c0e12;border-color:var(--sea)}
+.btn.quiet{border-color:transparent;color:var(--faint)}
+.site-footer{padding:1rem;text-align:center;color:var(--faint);font-size:.78rem;border-top:1px solid var(--line)}
+.site-footer-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6rem}
+.site-footer-copy{grid-column:2;margin:0}
+.site-footer-links{justify-self:end;display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem}
+.yt-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.82rem}
+.yt-badge:hover{border-color:var(--sea)}
+.yt-badge .play{width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:7px solid var(--sea)}
+@media(max-width:700px){.site-footer-top{display:flex;flex-direction:column}.site-footer-copy{order:2}}
+.report-scroll{padding:.8rem 0;overflow-x:auto}
+#report{max-width:210mm;margin:auto;background:white;color:#141414;padding:17mm 14mm;font-size:11.5pt;line-height:1.65;--paper:#f2f4f5;--ink:#141414;--body:#272727;--line:#ccd0d2}
+#report .r-head{font-size:1.28em;text-align:center;margin:0 0 1.1rem}
+#report h3{margin:1.1rem 0 .42rem;font-size:1.05em;padding-top:.35rem;border-top:1px solid #9aa1a2}
+#report p{margin:.4rem 0}
+#report .r-hang{padding-left:1.55em;text-indent:-1.55em}
+#report .r-txt{background:#f6f7f7;padding:.35rem .5rem;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all}
+#report .r-info th{white-space:nowrap;width:1%;background:#f2f4f5}
+#report table{font-size:.83em;table-layout:fixed;overflow-wrap:anywhere;word-break:normal}
+#report table.r-info{table-layout:auto}
+#report th,#report td{padding:.22rem .31rem;color:#141414}
+#report .r-source{font-size:.8em;color:#404040}
+#report .r-answer{break-inside:avoid;page-break-inside:avoid}
+dialog{max-width:min(32rem,calc(100vw - 2rem));padding:1.25rem;border:1px solid var(--line);border-radius:.65rem;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:#040608b8}
+dialog .controls{justify-content:flex-end;margin-bottom:0}
+@media(max-width:700px){.info-form,.info-form tbody,.info-form tr,.info-form td{display:block;width:100%}.info-form .lbl{width:100%;border-bottom:0;padding-top:.42rem}.info-form td:not(.lbl){border-top:0}.report-nav .tab{padding-inline:.67rem;font-size:.85rem}.top .brand{flex-basis:44px}#report{padding:8mm 5mm}.fixed-note{grid-template-columns:4rem 1fr}}
+@media print{
+  :root{color-scheme:light}
+  .sheet,.wrap{margin:0;padding:0;max-width:none;min-height:0;background:white}
+  .sheet>.top,.report-nav,.bar,.site-footer,.step:not(#step-6),#step-6>.head,#step-6>.lead,#step-6>.controls,#pdf-note,dialog{display:none!important}
+  #step-6[hidden]{display:block!important}
+  .report-scroll{padding:0;overflow:visible}
+  #report{padding:0;max-width:none}
+  #report th,#report td{padding:.22rem .31rem}
+  #report tr{break-inside:avoid}
+}
+
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="top">
+      <a class="brand" href="../index.html" aria-label="생태계 탐구활동 목록"><img src="../../../assets/images/sj-science-logo.png" width="52" height="50" alt=""></a>
+      <div><p class="subject">통합과학 탐구활동 (생명과학)</p><h1>가뭄을 겪은 땅의 식생 회복 모의실험하기</h1><p class="status" id="save-note" role="status"></p></div>
+    </header>
+    <nav class="report-nav" role="tablist" aria-label="탐구 보고서 작성 단계">
+      <button type="button" class="tab" id="tab-1" role="tab" aria-controls="step-1" aria-selected="true" tabindex="0"><span class="n" aria-hidden="true">01</span>정보입력</button>
+      <button type="button" class="tab" id="tab-2" role="tab" aria-controls="step-2" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">02</span>활동안내</button>
+      <button type="button" class="tab" id="tab-3" role="tab" aria-controls="step-3" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">03</span>이론적 배경</button>
+      <button type="button" class="tab" id="tab-4" role="tab" aria-controls="step-4" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">04</span>실험하기</button>
+      <button type="button" class="tab" id="tab-5" role="tab" aria-controls="step-5" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">05</span>결과 및 정리</button>
+      <button type="button" class="tab" id="tab-6" role="tab" aria-controls="step-6" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">06</span>보고서</button>
+    </nav>
+    <main class="wrap">
+    <section class="step" id="step-1" role="tabpanel" aria-labelledby="tab-1">
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">01</span>정보입력</h2>
+      <p class="lead">보고서에 표시할 학생 정보를 입력하세요.</p>
+      <table class="info-form"><tbody>
+        <tr><td class="lbl"><label for="f_class">반</label></td><td><input id="f_class" type="text" maxlength="20" data-save required></td><td class="lbl"><label for="f_id">학번</label></td><td><input id="f_id" type="text" maxlength="20" data-save required></td><td class="lbl"><label for="f_name">이름</label></td><td><input id="f_name" type="text" maxlength="30" data-save required></td></tr>
+        <tr><td class="lbl"><label for="f_date">일자</label></td><td><input id="f_date" type="date" data-save required></td><td class="lbl"><label for="f_place">장소</label></td><td colspan="3"><input id="f_place" type="text" maxlength="60" data-save></td></tr>
+      </tbody></table>
+    </section>
+    <section class="step" id="step-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">02</span>활동안내</h2>
+      <div class="fixed-note"><b>목표</b><span>초기에 식생이 덮은 면적과 강수 조건은 같게 두고, 식생의 배치에 따른 건조기 생존과 강수 회복 뒤 식생 피복도를 비교합니다.</span></div>
+      <div class="fixed-note"><b>준비물</b><span>5×5 모눈판 2장, 회차별 기록용 모눈종이, 지우개, 색연필 또는 종이 토큰</span></div>
+      <div class="panel procedure"><h3>가뭄 전후의 식생 칸 세기</h3><ol><li>모눈판 2장에 초기 배치를 옮기세요. ■는 식생, □는 빈 땅입니다. 슬래시마다 행을 바꾸고 다섯 행을 위에서 아래로 그립니다. A의 초기 배치는 □□□□□ / □■■■□ / □■□■□ / □■■■□ / □□□□□입니다. B의 초기 배치는 ■■□□■ / ■■□□□ / ■■□□□ / □□□□□ / □□□□■입니다.</li><li>두 모눈판에 강수 점수 1인 건조기 2회, 강수 점수 2인 강수 회복기 2회를 차례로 적용하세요. 각 칸의 수분 점수는 그 회차의 강수 점수로 시작합니다. 변을 맞댄 상·하·좌·우 이웃 중 직전 회차에 식생이 있는 칸이 2개 이상이면 수분 점수에 1을 더합니다.</li><li>직전 회차에 식생이 있던 칸은 수분 점수가 2 이상이면 유지하고, 2 미만이면 빈 땅으로 바꿉니다. 직전 회차에 빈 땅이던 칸은 수분 점수가 3 이상이면 식생이 자란 것으로 표시합니다. 가장자리 밖이나 대각선에 있는 칸은 이웃에 포함하지 않습니다.</li><li>한 회차의 모든 칸은 직전 회차 그림을 기준으로 계산해 새 모눈에 한꺼번에 표시하세요. 매 회차 A와 B의 식생 칸 수를 세고, 전체 25칸에 대한 비율을 계산하세요.</li></ol></div>
+      <p class="status">교과서 연계　미래엔 통합과학2 82~92쪽, 비상 통합과학2 72~79쪽의 지구 환경 변화</p>
+    </section>
+    <section class="step" id="step-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">03</span>이론적 배경</h2>
+      <p class="lead">초성 힌트를 참고해 빈칸을 채우고 확인하세요.</p>
+      <ol class="theory-list"><li>기후 변동이나 인간 활동 등으로 건조한 지역의 토지가 황폐해지는 현상을 <input class="blank" data-save required id="theory-0" maxlength="36" placeholder="ㅅㅁㅎ" aria-label="1번 빈칸, 힌트 ㅅㅁㅎ">라고 합니다.</li><li>강수량이 오랫동안 평소보다 적어 물 부족이 나타나는 현상을 <input class="blank" data-save required id="theory-1" maxlength="36" placeholder="ㄱㅁ" aria-label="2번 빈칸, 힌트 ㄱㅁ">이라고 합니다.</li><li>전체 25칸 가운데 식생이 덮인 칸의 비율을 이 모형의 <input class="blank" data-save required id="theory-2" maxlength="36" placeholder="ㅅㅅ ㅍㅂㄷ" aria-label="3번 빈칸, 힌트 ㅅㅅ ㅍㅂㄷ">로 기록합니다.</li></ol>
+      <div class="controls"><button class="btn solid" id="check-theory" type="button">빈칸 확인하기</button></div>
+      <p class="status" id="theory-note" role="status"></p>
+    </section>
+    <section class="step" id="step-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">04</span>실험하기</h2>
+      <p class="lead">가뭄 전후의 식생 칸 세기</p><figure style="padding:.8rem .85rem;border:1px solid var(--line);border-radius:.5rem;background:var(--sunk);margin:.8rem 0">
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem 1.4rem">
+<table style="flex:0 1 12rem;width:12rem;table-layout:fixed;font-size:.88rem">
+  <caption style="text-align:center;font-weight:700">모눈 A</caption>
+  <thead><tr><th scope="col" style="padding:.22rem;text-align:center" aria-label="행과 열">↘</th><th scope="col" style="padding:.22rem;text-align:center" aria-label="1열">1</th><th scope="col" style="padding:.22rem;text-align:center" aria-label="2열">2</th><th scope="col" style="padding:.22rem;text-align:center" aria-label="3열">3</th><th scope="col" style="padding:.22rem;text-align:center" aria-label="4열">4</th><th scope="col" style="padding:.22rem;text-align:center" aria-label="5열">5</th></tr></thead>
+  <tbody><tr><th scope="row" style="padding:.22rem;text-align:center" aria-label="1행">1</th><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td></tr><tr><th scope="row" style="padding:.22rem;text-align:center" aria-label="2행">2</th><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td></tr><tr><th scope="row" style="padding:.22rem;text-align:center" aria-label="3행">3</th><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td></tr><tr><th scope="row" style="padding:.22rem;text-align:center" aria-label="4행">4</th><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td></tr><tr><th scope="row" style="padding:.22rem;text-align:center" aria-label="5행">5</th><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td></tr></tbody>
+</table>
+<table style="flex:0 1 12rem;width:12rem;table-layout:fixed;font-size:.88rem">
+  <caption style="text-align:center;font-weight:700">모눈 B</caption>
+  <thead><tr><th scope="col" style="padding:.22rem;text-align:center" aria-label="행과 열">↘</th><th scope="col" style="padding:.22rem;text-align:center" aria-label="1열">1</th><th scope="col" style="padding:.22rem;text-align:center" aria-label="2열">2</th><th scope="col" style="padding:.22rem;text-align:center" aria-label="3열">3</th><th scope="col" style="padding:.22rem;text-align:center" aria-label="4열">4</th><th scope="col" style="padding:.22rem;text-align:center" aria-label="5열">5</th></tr></thead>
+  <tbody><tr><th scope="row" style="padding:.22rem;text-align:center" aria-label="1행">1</th><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td></tr><tr><th scope="row" style="padding:.22rem;text-align:center" aria-label="2행">2</th><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td></tr><tr><th scope="row" style="padding:.22rem;text-align:center" aria-label="3행">3</th><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td></tr><tr><th scope="row" style="padding:.22rem;text-align:center" aria-label="4행">4</th><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td></tr><tr><th scope="row" style="padding:.22rem;text-align:center" aria-label="5행">5</th><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center" aria-label="빈 땅">□</td><td style="padding:.22rem;text-align:center;color:var(--sea);background:var(--sea-soft)" aria-label="식생">■</td></tr></tbody>
+</table>
+</div>
+<figcaption style="text-align:center">초기 배치 · ■ 식생 · □ 빈 땅</figcaption>
+</figure><div id="activity"></div><section class="panel record-panel" aria-labelledby="record-title">
+        <h3 id="record-title">탐구 기록표</h3>
+        <p id="record-note">피복도(%) = 식생이 덮인 칸 수 ÷ 25 × 100. 수분 점수와 식생의 생존 기준은 가정한 값입니다. 이 모형에서 식생의 배치 효과는 이웃 식생이 수분 유지에 보탬이 된다는 규칙에서 나옵니다.</p>
+        <p class="small-screen-hint">화면이 좁으면 표를 좌우로 밀어 보세요.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="탐구 기록표">
+          <table class="record-table" aria-describedby="record-note">
+            <thead><tr><th scope="col">상태</th><th scope="col">강수 점수</th><th scope="col">A 식생 칸 수</th><th scope="col">A 피복도(%)</th><th scope="col">B 식생 칸 수</th><th scope="col">B 피복도(%)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0회차 · 초기</th><td>—</td><td>8</td><td><input type="number" step="any" min="0" max="100" id="record-0-3" data-save required aria-label="0회차 · 초기 A 피복도(%)"></td><td>8</td><td><input type="number" step="any" min="0" max="100" id="record-0-5" data-save required aria-label="0회차 · 초기 B 피복도(%)"></td></tr>
+              <tr><th scope="row">1회차 · 건조기</th><td>1</td><td><input type="number" step="1" min="0" max="25" id="record-1-2" data-save required aria-label="1회차 · 건조기 A 식생 칸 수"></td><td><input type="number" step="any" min="0" max="100" id="record-1-3" data-save required aria-label="1회차 · 건조기 A 피복도(%)"></td><td><input type="number" step="1" min="0" max="25" id="record-1-4" data-save required aria-label="1회차 · 건조기 B 식생 칸 수"></td><td><input type="number" step="any" min="0" max="100" id="record-1-5" data-save required aria-label="1회차 · 건조기 B 피복도(%)"></td></tr>
+              <tr><th scope="row">2회차 · 건조기</th><td>1</td><td><input type="number" step="1" min="0" max="25" id="record-2-2" data-save required aria-label="2회차 · 건조기 A 식생 칸 수"></td><td><input type="number" step="any" min="0" max="100" id="record-2-3" data-save required aria-label="2회차 · 건조기 A 피복도(%)"></td><td><input type="number" step="1" min="0" max="25" id="record-2-4" data-save required aria-label="2회차 · 건조기 B 식생 칸 수"></td><td><input type="number" step="any" min="0" max="100" id="record-2-5" data-save required aria-label="2회차 · 건조기 B 피복도(%)"></td></tr>
+              <tr><th scope="row">3회차 · 강수 회복</th><td>2</td><td><input type="number" step="1" min="0" max="25" id="record-3-2" data-save required aria-label="3회차 · 강수 회복 A 식생 칸 수"></td><td><input type="number" step="any" min="0" max="100" id="record-3-3" data-save required aria-label="3회차 · 강수 회복 A 피복도(%)"></td><td><input type="number" step="1" min="0" max="25" id="record-3-4" data-save required aria-label="3회차 · 강수 회복 B 식생 칸 수"></td><td><input type="number" step="any" min="0" max="100" id="record-3-5" data-save required aria-label="3회차 · 강수 회복 B 피복도(%)"></td></tr>
+              <tr><th scope="row">4회차 · 강수 회복</th><td>2</td><td><input type="number" step="1" min="0" max="25" id="record-4-2" data-save required aria-label="4회차 · 강수 회복 A 식생 칸 수"></td><td><input type="number" step="any" min="0" max="100" id="record-4-3" data-save required aria-label="4회차 · 강수 회복 A 피복도(%)"></td><td><input type="number" step="1" min="0" max="25" id="record-4-4" data-save required aria-label="4회차 · 강수 회복 B 식생 칸 수"></td><td><input type="number" step="any" min="0" max="100" id="record-4-5" data-save required aria-label="4회차 · 강수 회복 B 피복도(%)"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+    <section class="step" id="step-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">05</span>결과 및 정리</h2>
+      <p class="lead">관찰하거나 계산한 자료를 근거로 답을 작성하세요.</p>
+      <div class="answer"><label for="answer-dry-phase"><strong>1.</strong> 건조기 전후 A와 B의 식생 칸 수를 비교하고, 두 모눈에서 결과가 달라진 이유를 이웃 칸의 조건으로 설명하세요.</label><textarea id="answer-dry-phase" rows="3" maxlength="400" data-save required placeholder="어떤 초기 위치의 식생이 남거나 사라졌는지 살펴보세요."></textarea></div>
+      <div class="answer"><label for="answer-recovery"><strong>2.</strong> 강수가 회복된 뒤 어느 칸에서 식생이 새로 자랐나요? 두 모눈의 최종 피복도를 비교해 설명하세요.</label><textarea id="answer-recovery" rows="3" maxlength="400" data-save required placeholder="새로 자란 빈 칸의 이웃 조건과 마지막 회차 수치를 근거로 쓰세요."></textarea></div>
+      <div class="answer"><label for="answer-next-test"><strong>3.</strong> 실제 건조 지역의 식생 회복에는 토양, 씨앗 공급, 방목 등도 영향을 줄 수 있습니다. 한 요인을 골라 모형에 추가할 규칙을 제안하세요.</label><textarea id="answer-next-test" rows="3" maxlength="400" data-save required placeholder="새 규칙을 적용할 조건과, 기존 결과와 비교할 값을 써 보세요."></textarea></div>
+    </section>
+    <section class="step" id="step-6" role="tabpanel" aria-labelledby="tab-6" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">06</span>보고서</h2>
+      <p class="lead">미리보기를 확인하고 PDF로 저장하세요.</p>
+      <div class="controls"><button class="btn solid" id="pdf-btn" type="button">PDF로 저장</button><span class="status">인쇄 창에서 ‘PDF로 저장’을 선택하세요.</span></div>
+      <p class="status" id="pdf-note" role="status"></p>
+      <div class="report-scroll"><article id="report" aria-label="활동 보고서 미리보기"></article></div>
+    </section>
+    </main>
+    <div class="bar"><button class="btn" type="button" id="prev">이전</button><button class="btn quiet" type="button" id="reset">전체 초기화</button><button class="btn solid" type="button" id="next">다음</button></div>
+    <footer class="site-footer">
+      <div class="site-footer-top">
+        <p class="site-footer-copy">© 교사 이상준. All rights reserved.<br>오류제보/문의: cepheid@kakao.com</p>
+        <div class="site-footer-links">
+          <a class="yt-badge" href="https://www.youtube.com/@science_earth" target="_blank" rel="noopener"><span class="play"></span> 유튜브</a>
+          <a class="yt-badge" href="https://linktr.ee/earth_sj" target="_blank" rel="noopener"><span aria-hidden="true">🌍</span> Linktree</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <dialog id="activity-dialog" aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><ul id="dialog-lines"></ul><div class="controls"><button class="btn" id="dialog-close" type="button" autofocus>닫기</button><button class="btn solid" id="confirm-reset" type="button" hidden>초기화</button></div></dialog>
+  <noscript><p>활동지 입력과 보고서 작성 기능을 사용하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  <script id="activity-spec" type="application/json">{"slug":"desertification-plant-cover","title":"가뭄을 겪은 땅의 식생 회복 모의실험하기","goal":"초기에 식생이 덮은 면적과 강수 조건은 같게 두고, 식생의 배치에 따른 건조기 생존과 강수 회복 뒤 식생 피복도를 비교합니다.","materials":"5×5 모눈판 2장, 회차별 기록용 모눈종이, 지우개, 색연필 또는 종이 토큰","source":"미래엔 통합과학2 82~92쪽, 비상 통합과학2 72~79쪽의 지구 환경 변화","directions":["모눈판 2장에 초기 배치를 옮기세요. ■는 식생, □는 빈 땅입니다. 슬래시마다 행을 바꾸고 다섯 행을 위에서 아래로 그립니다. A의 초기 배치는 □□□□□ / □■■■□ / □■□■□ / □■■■□ / □□□□□입니다. B의 초기 배치는 ■■□□■ / ■■□□□ / ■■□□□ / □□□□□ / □□□□■입니다.","두 모눈판에 강수 점수 1인 건조기 2회, 강수 점수 2인 강수 회복기 2회를 차례로 적용하세요. 각 칸의 수분 점수는 그 회차의 강수 점수로 시작합니다. 변을 맞댄 상·하·좌·우 이웃 중 직전 회차에 식생이 있는 칸이 2개 이상이면 수분 점수에 1을 더합니다.","직전 회차에 식생이 있던 칸은 수분 점수가 2 이상이면 유지하고, 2 미만이면 빈 땅으로 바꿉니다. 직전 회차에 빈 땅이던 칸은 수분 점수가 3 이상이면 식생이 자란 것으로 표시합니다. 가장자리 밖이나 대각선에 있는 칸은 이웃에 포함하지 않습니다.","한 회차의 모든 칸은 직전 회차 그림을 기준으로 계산해 새 모눈에 한꺼번에 표시하세요. 매 회차 A와 B의 식생 칸 수를 세고, 전체 25칸에 대한 비율을 계산하세요."],"theory":[{"before":"기후 변동이나 인간 활동 등으로 건조한 지역의 토지가 황폐해지는 현상을 ","after":"라고 합니다.","hint":"ㅅㅁㅎ","answers":["사막화"]},{"before":"강수량이 오랫동안 평소보다 적어 물 부족이 나타나는 현상을 ","after":"이라고 합니다.","hint":"ㄱㅁ","answers":["가뭄"]},{"before":"전체 25칸 가운데 식생이 덮인 칸의 비율을 이 모형의 ","after":"로 기록합니다.","hint":"ㅅㅅ ㅍㅂㄷ","answers":["식생 피복도","피복도","식생 피복률"]}],"protocolTitle":"가뭄 전후의 식생 칸 세기","record":{"headings":["상태","강수 점수","A 식생 칸 수","A 피복도(%)","B 식생 칸 수","B 피복도(%)"],"rows":[["0회차 · 초기","—","8",null,"8",null],["1회차 · 건조기","1",null,null,null,null],["2회차 · 건조기","1",null,null,null,null],["3회차 · 강수 회복","2",null,null,null,null],["4회차 · 강수 회복","2",null,null,null,null]],"note":"피복도(%) = 식생이 덮인 칸 수 ÷ 25 × 100. 수분 점수와 식생의 생존 기준은 가정한 값입니다. 이 모형에서 식생의 배치 효과는 이웃 식생이 수분 유지에 보탬이 된다는 규칙에서 나옵니다."},"analysis":[{"id":"dry-phase","label":"건조기 전후 A와 B의 식생 칸 수를 비교하고, 두 모눈에서 결과가 달라진 이유를 이웃 칸의 조건으로 설명하세요.","placeholder":"어떤 초기 위치의 식생이 남거나 사라졌는지 살펴보세요."},{"id":"recovery","label":"강수가 회복된 뒤 어느 칸에서 식생이 새로 자랐나요? 두 모눈의 최종 피복도를 비교해 설명하세요.","placeholder":"새로 자란 빈 칸의 이웃 조건과 마지막 회차 수치를 근거로 쓰세요."},{"id":"next-test","label":"실제 건조 지역의 식생 회복에는 토양, 씨앗 공급, 방목 등도 영향을 줄 수 있습니다. 한 요인을 골라 모형에 추가할 규칙을 제안하세요.","placeholder":"새 규칙을 적용할 조건과, 기존 결과와 비교할 값을 써 보세요."}],"kind":"격자 모형","numeric":[2,3,4,5]}</script>
+  <script>
+function renderActivity(container) {
+  const original = container.previousElementSibling;
+  const initial = [...original.querySelectorAll('tbody')].map(table =>
+    [...table.rows].map(row => [...row.querySelectorAll('td')].map(cell => cell.getAttribute('aria-label') === '식생'))
+  );
+  const size = initial[0].length;
+  const cells = size * size;
+  const rains = [1, 1, 2, 2];
+  const stages = ['초기', '건조기', '건조기', '강수 회복', '강수 회복'];
+  const plantOffsets = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+  const indices = Array.from({ length: size }, (_, index) => index);
+  const names = ['A', 'B'];
+  let round = 0;
+  let currentMap = 0;
+  const positions = [{ row: 1, col: 1 }, { row: 1, col: 1 }];
+
+  function countNeighbors(grid, row, col) {
+    return plantOffsets.filter(([dr, dc]) => grid[row + dr]?.[col + dc]).length;
+  }
+
+  function moistureAt(grid, rain, row, col) {
+    return rain + Number(countNeighbors(grid, row, col) >= 2);
+  }
+
+  const snapshots = [initial];
+  for (const rain of rains) {
+    snapshots.push(snapshots.at(-1).map(grid => grid.map((row, r) => row.map((planted, c) =>
+      moistureAt(grid, rain, r, c) >= (planted ? 2 : 3)
+    ))));
+  }
+
+  container.innerHTML = `
+    <section class="panel" aria-labelledby="sd-title">
+      <h3 id="sd-title">두 모눈의 식생 변화 관찰하기</h3>
+      <p>두 모눈은 식생 칸 수가 같고 배치가 다릅니다. 건조기와 강수 회복기를 한 회차씩 진행하고, 색과 기호가 바뀐 칸을 눌러 그 이유를 확인하세요.</p>
+      <div class="sd-controls">
+        <button class="btn" id="sd-prev" type="button">이전 회차</button><button class="btn solid" id="sd-next" type="button">다음 회차</button>
+        <output class="sd-round" id="sd-active-round"></output>
+        <button class="btn quiet" id="sd-reset" type="button">처음부터</button>
+      </div>
+      <ol class="sd-timeline" aria-label="강수 시나리오">${stages.map((stage, index) => `<li>${index}회차 ${stage}</li>`).join('')}</ol>
+      <div class="sd-maps">
+        ${names.map((name, map) => `<table class="sd-map">
+          <caption>모눈 ${name} <span data-sd-stat="${map}"></span></caption>
+          <thead><tr><th scope="col" aria-label="행과 열">↘</th>${indices.map(col => `<th scope="col" aria-label="${col + 1}열">${col + 1}</th>`).join('')}</tr></thead>
+          <tbody>${indices.map(row => `<tr><th scope="row" aria-label="${row + 1}행">${row + 1}</th>${indices.map(col => `<td><button type="button" data-sd-map="${map}" data-row="${row}" data-col="${col}" aria-pressed="false" tabindex="-1"></button></td>`).join('')}</tr>`).join('')}</tbody>
+        </table>`).join('')}
+      </div>
+      <p class="sd-legend"><span><b aria-hidden="true">■</b> 식생</span><span><b class="sd-new" aria-hidden="true">✚</b> 새로 자람</span><span><b class="sd-lost" aria-hidden="true">×</b> 사라짐</span><span><b aria-hidden="true">·</b> 빈 땅</span></p>
+      <p class="sd-detail" id="sd-detail" role="status"></p>
+      <p class="status" id="sd-condition" role="status"></p>
+      <div class="controls"><button class="btn solid" id="sd-capture" type="button">이 회차의 값 기록하기</button></div>
+      <p class="status" id="sd-capture-note" role="status"></p>
+    </section>`;
+  original.remove();
+
+  const el = id => container.querySelector(`#sd-${id}`);
+  const mapButtons = [...container.querySelectorAll('button[data-sd-map]')];
+  const captions = [...container.querySelectorAll('[data-sd-stat]')];
+  const timeline = [...container.querySelectorAll('.sd-timeline li')];
+  const stateLabels = { plant: '식생', new: '새로 자란 식생', lost: '식생 사라짐', empty: '빈 땅' };
+  const markers = { plant: '■', new: '✚', lost: '×', empty: '·' };
+  const move = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+
+  function countPlants(grid) {
+    return grid.flat().filter(Boolean).length;
+  }
+
+  function cellState(map, row, col) {
+    const hasPlant = snapshots[round][map][row][col];
+    const hadPlant = snapshots[round - 1]?.[map][row][col];
+    if (hasPlant) return hadPlant === false ? 'new' : 'plant';
+    return hadPlant ? 'lost' : 'empty';
+  }
+
+  function update() {
+    el('prev').disabled = round === 0;
+    el('next').disabled = round === rains.length;
+    el('reset').disabled = round === 0;
+    el('active-round').value = `${round} / ${rains.length}회차`;
+    timeline.forEach((item, index) => {
+      if (round === index) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    });
+    for (const [map, grid] of snapshots[round].entries()) {
+      const count = countPlants(grid);
+      captions[map].textContent = `· ${count}칸 (${count * 100 / cells}%)`;
+    }
+    for (const button of mapButtons) {
+      const map = Number(button.dataset.sdMap);
+      const row = Number(button.dataset.row);
+      const col = Number(button.dataset.col);
+      const selectedPosition = positions[map].row === row && positions[map].col === col;
+      const state = cellState(map, row, col);
+      button.tabIndex = selectedPosition ? 0 : -1;
+      button.dataset.state = state;
+      button.textContent = markers[state];
+      button.setAttribute('aria-pressed', String(currentMap === map && selectedPosition));
+      button.setAttribute('aria-label', `모눈 ${names[map]} ${row + 1}행 ${col + 1}열, ${stateLabels[state]}`);
+    }
+    const { row, col } = positions[currentMap];
+    const location = `모눈 ${names[currentMap]} ${row + 1}행 ${col + 1}열`;
+    const state = cellState(currentMap, row, col);
+    if (round === 0) {
+      el('detail').textContent = `${location} · 초기 ${stateLabels[state]}`;
+      el('condition').textContent = '아직 강수 조건을 적용하지 않았습니다. 첫 건조기에서 어떤 칸이 살아남을지 예상해 보세요.';
+    } else {
+      const before = snapshots[round - 1][currentMap];
+      const rain = rains[round - 1];
+      el('detail').textContent = `${location} · 직전 이웃 식생 ${countNeighbors(before, row, col)}칸 · 수분 점수 ${moistureAt(before, rain, row, col)} · ${stateLabels[state]}`;
+      el('condition').textContent = `${round}회차 ${stages[round]} · 강수 점수 ${rain} · 직전 회차의 배치를 기준으로 모든 칸을 동시에 계산했습니다.`;
+    }
+  }
+
+  function selectRound(next) {
+    round = next;
+    el('capture-note').textContent = '';
+    update();
+  }
+
+  for (const button of mapButtons) {
+    const map = Number(button.dataset.sdMap);
+    const row = Number(button.dataset.row);
+    const col = Number(button.dataset.col);
+    button.addEventListener('click', () => {
+      currentMap = map;
+      positions[map] = { row, col };
+      update();
+    });
+    button.addEventListener('keydown', event => {
+      const direction = move[event.key];
+      if (!direction) return;
+      event.preventDefault();
+      const nextRow = Math.max(0, Math.min(size - 1, row + direction[0]));
+      const nextCol = Math.max(0, Math.min(size - 1, col + direction[1]));
+      const next = mapButtons[map * cells + nextRow * size + nextCol];
+      next.click();
+      next.focus();
+    });
+  }
+  el('prev').addEventListener('click', () => selectRound(round - 1));
+  el('next').addEventListener('click', () => selectRound(round + 1));
+  el('reset').addEventListener('click', () => selectRound(0));
+  el('capture').addEventListener('click', () => {
+    let filled = 0;
+    for (const [map, grid] of snapshots[round].entries()) {
+      const count = countPlants(grid);
+      for (const [index, value] of [count, count * 100 / cells].entries()) {
+        const input = document.getElementById(`record-${round}-${2 + map * 2 + index}`);
+        if (!input || input.value !== '') continue;
+        input.value = String(value);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        filled += 1;
+      }
+    }
+    el('capture-note').textContent = filled ? `${round}회차의 기록표 빈칸 ${filled}개를 채웠습니다.` : `${round}회차의 기존 기록값을 유지했습니다.`;
+  });
+  document.getElementById('confirm-reset').addEventListener('click', () => {
+    currentMap = 0;
+    positions[0] = { row: 1, col: 1 };
+    positions[1] = { row: 1, col: 1 };
+    selectRound(0);
+  });
+  update();
+}
+  </script>
+  <script>
+
+'use strict';
+
+const spec = JSON.parse(document.getElementById('activity-spec').textContent);
+const byId = id => document.getElementById(id);
+const tabs = [...document.querySelectorAll('.tab')];
+const panels = tabs.map(tab => byId(tab.getAttribute('aria-controls')));
+const dialog = byId('activity-dialog');
+const status = byId('save-note');
+const report = byId('report');
+const saveKey = `sj-ecosystem-report:${spec.slug}:v1`;
+const theoryFields = [...document.querySelectorAll('.blank')];
+let step = 0;
+let attempts = 0;
+let theoryPassed = false;
+let clearAfterDialog = [];
+
+if (typeof renderActivity === 'function') renderActivity(byId('activity'));
+
+const germinationFields = [...document.querySelectorAll('#activity [data-day][data-container]')];
+for (const field of germinationFields) {
+  field.id = `cup-${field.dataset.day}-${field.dataset.container}`;
+  field.setAttribute('data-save', '');
+  field.required = true;
+}
+
+const fields = [...document.querySelectorAll('[data-save]')];
+const recordFields = [...document.querySelectorAll('#step-4 [data-save]')];
+const hasValue = field => field.value.trim() !== '' && field.validity.valid && field.getAttribute('aria-invalid') !== 'true';
+
+function showNote(target, message, kind = '') {
+  target.textContent = message;
+  target.dataset.kind = kind;
+}
+
+function restore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(saveKey) || 'null');
+    for (const field of fields) {
+      const value = saved?.[field.id];
+      if (typeof value !== 'string') continue;
+      field.value = field.maxLength > 0 ? value.slice(0, field.maxLength) : value;
+    }
+    if (saved) showNote(status, '이 브라우저에 저장한 기록을 불러왔습니다.');
+    if (!saved && germinationFields.length) {
+      const prior = JSON.parse(localStorage.getItem('sj-science-lab:ecosystem:germination:v1') || 'null');
+      if (Array.isArray(prior?.counts)) {
+        for (const [index, field] of germinationFields.entries()) field.value = prior.counts[index] ?? '';
+        const priorConclusion = byId('germination-extra');
+        if (typeof prior.conclusion === 'string') priorConclusion.value = prior.conclusion.slice(0, priorConclusion.maxLength);
+        persist();
+        showNote(status, '이전 발아 실험에서 저장한 기록을 불러왔습니다.');
+      }
+    }
+  } catch {
+    showNote(status, '이 브라우저에서 이전 입력을 불러올 수 없습니다.', 'error');
+  }
+  refreshActivity();
+}
+
+function persist() {
+  try {
+    localStorage.setItem(saveKey, JSON.stringify(Object.fromEntries(fields.map(field => [field.id, field.value]))));
+    showNote(status, '입력 내용이 이 브라우저에 저장되었습니다.');
+  } catch {
+    showNote(status, '이 브라우저에서 기록을 저장할 수 없습니다. 작성한 보고서를 PDF로 보관해 주세요.', 'error');
+  }
+}
+
+function refreshActivity() {
+  if (germinationFields.length) byId('activity').dispatchEvent(new Event('germination-recompute'));
+}
+
+function checks() {
+  return [
+    ['정보입력의 필수 항목을 입력해 주세요.', [...panels[0].querySelectorAll('[required]')].every(hasValue)],
+    ['', true],
+    ['이론적 배경에서 빈칸 확인을 마쳐 주세요.', theoryPassed],
+    ['실험 기록표의 모든 항목을 확인해 주세요.', recordFields.length > 0 && recordFields.every(hasValue)],
+    ['결과 및 정리의 질문에 답해 주세요.', [...panels[4].querySelectorAll('textarea[required]')].every(hasValue)],
+  ];
+}
+
+function updateProgress() {
+  const completion = checks();
+  tabs.forEach((tab, index) => tab.classList.toggle('done', index !== 1 && Boolean(completion[index]?.[1])));
+}
+
+function goTo(index, focus = true) {
+  step = Math.max(0, Math.min(index, panels.length - 1));
+  for (const [position, tab] of tabs.entries()) {
+    const active = position === step;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    panels[position].hidden = !active;
+  }
+  byId('prev').disabled = step === 0;
+  byId('next').disabled = step === panels.length - 1;
+  if (step === panels.length - 1) buildReport();
+  if (focus) {
+    panels[step].querySelector('.head').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+
+function showDialog(title, lines, reset = false) {
+  byId('dialog-title').textContent = title;
+  byId('dialog-lines').replaceChildren(...lines.map(line => element('li', line)));
+  byId('confirm-reset').hidden = !reset;
+  byId('dialog-close').textContent = reset ? '취소' : '닫기';
+  dialog.showModal();
+}
+
+function normalize(value) {
+  return value.normalize('NFKC').toLowerCase().trim().replace(/[\s·ㆍ]/g, '');
+}
+
+function checkTheory() {
+  const note = byId('theory-note');
+  if (!theoryFields.every(hasValue)) {
+    showNote(note, '모든 빈칸을 채운 뒤 확인해 주세요.', 'error');
+    return;
+  }
+
+  const wrong = [];
+  for (const [index, field] of theoryFields.entries()) {
+    const correct = spec.theory[index].answers.some(answer => normalize(answer) === normalize(field.value));
+    field.classList.toggle('correct', correct);
+    field.classList.toggle('incorrect', !correct);
+    if (!correct) wrong.push(index);
+  }
+  theoryPassed = wrong.length === 0;
+  updateProgress();
+  if (theoryPassed) {
+    attempts = 0;
+    showNote(note, '모든 빈칸을 맞혔습니다.', 'success');
+    return;
+  }
+
+  attempts++;
+  showNote(note, `${wrong.length}개를 다시 확인해 주세요.`, 'error');
+  if (attempts >= 2) {
+    attempts = 0;
+    clearAfterDialog = wrong.map(index => theoryFields[index]);
+    showDialog('틀린 빈칸의 정답', wrong.map(index => `${index + 1}번 ${spec.theory[index].answers[0]}`));
+  }
+}
+
+function element(tag, text = '', className = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function fieldText(field) {
+  return (field.value.trim() || '(미입력)').replace(/\S{18,}/g, word => word.replace(/(.{16})/g, '$1\u200b'));
+}
+
+function table(headings, rows, className = '') {
+  const result = element('table', '', className);
+  if (headings) {
+    const headingRow = result.createTHead().insertRow();
+    for (const heading of headings) {
+      const header = element('th', heading);
+      header.scope = 'col';
+      headingRow.append(header);
+    }
+  }
+  const body = result.createTBody();
+  for (const [label, ...values] of rows) {
+    const row = body.insertRow();
+    const header = element('th', label);
+    header.scope = 'row';
+    row.append(header, ...values.map(value => element('td', value)));
+  }
+  return result;
+}
+
+function reportRecord() {
+  if (spec.record) {
+    const block = document.createDocumentFragment();
+    block.append(table(spec.record.headings, spec.record.rows.map((row, rowIndex) => row.map((cell, index) =>
+      cell === null ? fieldText(byId(`record-${rowIndex}-${index}`)) : cell))), element('p', spec.record.note, 'r-source'));
+    return block;
+  }
+
+  const labels = ['0%', '0.5%', '1.0%'];
+  const headings = ['관찰일', ...labels.flatMap(label => [1, 2, 3].map(number => `${label} ${number}번`))];
+  const rows = Array.from({ length: 5 }, (_, index) => [
+    `${index + 1}일`, ...germinationFields.slice(index * 9, (index + 1) * 9).map(fieldText),
+  ]);
+  const lastDay = germinationFields.slice(-9);
+  const means = labels.map((label, index) => {
+    const measured = lastDay.slice(index * 3, (index + 1) * 3).filter(hasValue);
+    const mean = measured.length ? `${(measured.reduce((sum, field) => sum + field.valueAsNumber, 0) / measured.length * 10).toFixed(1)}%` : '(미입력)';
+    return `${label} ${mean} (${measured.length}/3개 용기)`;
+  });
+  const block = document.createDocumentFragment();
+  block.append(table(headings, rows), element('p', `5일차 평균 발아율　${means.join('　·　')}`));
+  return block;
+}
+
+function buildReport() {
+  const letter = ['가', '나', '다'];
+  const place = byId('f_place');
+  const information = [
+    ['반 / 학번 / 이름', ['class', 'id', 'name'].map(key => fieldText(byId(`f_${key}`))).join(' / ')],
+    ['일자', fieldText(byId('f_date'))],
+    ...(place.value.trim() ? [['장소', fieldText(place)]] : []),
+    ['목표', spec.goal],
+    ['준비물', spec.materials],
+  ];
+  report.replaceChildren(
+    element('h2', `${spec.title} 활동 보고서`, 'r-head'),
+    table(null, information, 'r-info'),
+    element('h3', '1. 이론적 배경'),
+    ...spec.theory.map((item, index) => element('p', `${letter[index]}. ${item.before}${fieldText(theoryFields[index])}${item.after}`, 'r-hang')),
+    element('h3', '2. 실험하기'),
+    reportRecord(),
+    element('h3', '3. 결과 및 정리'),
+    ...spec.analysis.map((item, index) => {
+      const section = element('section', '', 'r-answer');
+      section.append(element('p', `${letter[index]}. ${item.label}`, 'r-hang'), element('p', fieldText(byId(`answer-${item.id}`)), 'r-txt'));
+      return section;
+    }),
+    element('p', `교과서 연계　${spec.source}`, 'r-source'),
+  );
+  const extra = byId('germination-extra');
+  if (extra?.value.trim()) {
+    const notes = element('section', '', 'r-answer');
+    notes.append(element('p', '추가 관찰 및 메모'), element('p', fieldText(extra), 'r-txt'));
+    report.lastElementChild.before(notes);
+  }
+}
+
+tabs.forEach((tab, index) => tab.addEventListener('click', () => goTo(index)));
+document.querySelector('.report-nav').addEventListener('keydown', event => {
+  const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!offset && !['Home', 'End'].includes(event.key)) return;
+  event.preventDefault();
+  goTo(offset ? (step + offset + tabs.length) % tabs.length : event.key === 'Home' ? 0 : tabs.length - 1, false);
+  tabs[step].focus();
+});
+byId('prev').addEventListener('click', () => goTo(step - 1));
+byId('next').addEventListener('click', () => goTo(step + 1));
+byId('check-theory').addEventListener('click', checkTheory);
+byId('reset').addEventListener('click', () => showDialog('활동지를 초기화할까요?', ['이 활동에 이 브라우저로 입력한 내용이 지워집니다.'], true));
+byId('dialog-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => {
+  if (!clearAfterDialog.length) return;
+  for (const field of clearAfterDialog) {
+    field.value = '';
+    field.classList.remove('incorrect');
+  }
+  clearAfterDialog[0].focus();
+  clearAfterDialog = [];
+  persist();
+});
+byId('confirm-reset').addEventListener('click', () => {
+  for (const field of fields) {
+    field.value = '';
+    field.classList.remove('correct', 'incorrect');
+  }
+  theoryPassed = false;
+  attempts = 0;
+  const activity = byId('activity');
+  activity.querySelectorAll('input[type=radio]').forEach(radio => { radio.checked = radio.defaultChecked; });
+  activity.querySelectorAll('select').forEach(field => { field.selectedIndex = Math.max(0, [...field.options].findIndex(option => option.defaultSelected)); });
+  activity.querySelectorAll('select, input[type=radio]:checked').forEach(field => field.dispatchEvent(new Event('change', { bubbles: true })));
+  activity.querySelectorAll('input[type=range]').forEach(field => {
+    field.value = field.defaultValue;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  activity.dispatchEvent(new Event('activity-reset'));
+  showNote(byId('theory-note'), '');
+  showNote(byId('pdf-note'), '');
+  refreshActivity();
+  persist();
+  updateProgress();
+  dialog.close();
+  goTo(0);
+});
+document.addEventListener('input', event => {
+  const {target} = event;
+  if (!target.matches('[data-save]')) return;
+  if (target.classList.contains('blank')) {
+    theoryPassed = false;
+    target.classList.remove('correct', 'incorrect');
+    showNote(byId('theory-note'), '수정한 답을 다시 확인해 주세요.');
+  }
+  persist();
+  updateProgress();
+});
+
+byId('pdf-btn').addEventListener('click', async () => {
+  const missing = checks().filter(([, done]) => !done).map(([message]) => message);
+  if (missing.length) {
+    showDialog('보고서에 필요한 입력', missing);
+    return;
+  }
+  const button = byId('pdf-btn');
+  button.disabled = true;
+  try {
+    const font = '"SJ Gyeonggi Batang"';
+    if (document.fonts) {
+      await Promise.all([document.fonts.load(`400 16px ${font}`), document.fonts.load(`700 16px ${font}`), document.fonts.ready]);
+    }
+    buildReport();
+    window.print();
+  } catch {
+    showNote(byId('pdf-note'), '보고서 글꼴을 불러오지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.', 'error');
+  } finally {
+    button.disabled = false;
+  }
+});
+window.addEventListener('beforeprint', buildReport);
+
+restore();
+updateProgress();
+goTo(0, false);
+
+  </script>
+</body>
+</html>

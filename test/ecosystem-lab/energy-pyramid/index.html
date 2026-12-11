@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>영양 단계에 따른 에너지양 비교하기 · 활동 보고서</title>
+  <script>
+    if (location.protocol !== 'file:') {
+      for (const weight of ['Regular', 'Bold']) {
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'font';
+        preload.type = 'font/woff2';
+        preload.crossOrigin = 'anonymous';
+        preload.href = '../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-' + weight + '.woff2';
+        document.head.append(preload);
+      }
+    }
+  </script>
+  <style>
+@font-face {
+  font-family: 'SJ Gyeonggi Batang';
+  src: url('../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SJ Gyeonggi Batang';
+  src: url('../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --paper: #0c0e12;
+  --surface: #171a20;
+  --sunk: #1e222b;
+  --ink: #e8eaee;
+  --body: #bcc2cd;
+  --faint: #a3aab8;
+  --line: #343943;
+  --sea: #7dd3c8;
+  --sea-soft: rgba(125, 211, 200, .12);
+  --coral: #ff9587;
+  --sans: 'SJ Gyeonggi Batang', Batang, serif;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); word-break: keep-all; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.36; }
+p, ol, ul { margin: .55rem 0 0; }
+dl { margin: .65rem 0 0; }
+dt { font-weight: 700; }
+dd { margin-inline-start: 1rem; color: var(--body); }
+dd + dt { margin-top: .35rem; }
+li + li { margin-top: .25rem; }
+ol, ul { padding-inline-start: 1.45rem; }
+figure { margin: 0; }
+figcaption { margin-top: .6rem; color: var(--body); font-size: .9rem; }
+a { color: var(--sea); }
+:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; }
+
+.sheet {
+  max-width: 1160px;
+  min-height: 100vh;
+  margin-inline: auto;
+  background: var(--surface);
+  border-inline: 1px solid var(--line);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1.2rem clamp(.9rem, 4vw, 2.5rem);
+  background: #101216;
+}
+.top img { display: block; object-fit: contain; flex-shrink: 0; }
+.top h1 { font-size: 1.42rem; }
+.subject { margin: 0 0 .14rem; color: var(--sea); font-size: .89rem; font-weight: 700; }
+.top .print-action { margin-inline-start: auto; }
+
+.activity-nav {
+  display: flex;
+  flex-wrap: wrap;
+  padding-inline: clamp(.5rem, 3vw, 2rem);
+  background: var(--sunk);
+  border-block: 1px solid var(--line);
+}
+.activity-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: .55rem clamp(.55rem, 2vw, 1.05rem);
+  color: var(--body);
+  text-decoration: none;
+  font-size: .95rem;
+  border-bottom: 2px solid transparent;
+}
+.activity-nav a:hover { color: var(--ink); background: var(--surface); }
+.activity-nav a[aria-current="page"] { border-color: var(--sea); background: var(--surface); color: var(--sea); }
+.activity-nav a:focus-visible { outline-offset: -4px; }
+
+main { padding: clamp(1.15rem, 4vw, 2.7rem) clamp(.9rem, 4vw, 2.5rem) 3rem; }
+.view { min-width: 0; }
+.overview-intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(1rem, 4vw, 3rem); align-items: center; }
+.overview-intro h2 { font-size: clamp(1.75rem, 3.55vw, 2.65rem); letter-spacing: -.045em; }
+.lead { max-width: 38rem; color: var(--body); margin-top: .85rem; }
+.lesson-path {
+  align-self: stretch;
+  padding: 1.15rem 1.35rem;
+  background: var(--sunk);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--sea);
+  border-radius: .6rem;
+}
+.lesson-path h3 { font-size: 1rem; }
+.lesson-path p { color: var(--body); font-size: .9rem; }
+.lesson-path ol { padding: 0; list-style: none; }
+.lesson-path li { display: grid; grid-template-columns: 5.2rem 1fr; color: var(--sea); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.lesson-path li span { color: var(--ink); }
+.overview-section { margin-top: 2.15rem; }
+.overview-section > h3 { margin-bottom: .85rem; font-size: 1.3rem; }
+.activity-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 9.35rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--sunk);
+  color: var(--ink);
+  text-decoration: none;
+}
+.activity-card:hover { border-color: var(--sea); }
+.card-kind, .card-link { color: var(--sea); font-size: .88rem; }
+.card-kind { margin-bottom: .32rem; }
+.activity-card h4 { font-size: 1.12rem; }
+.activity-card p { margin: .38rem 0 .62rem; color: var(--body); font-size: .92rem; }
+.card-link { margin-top: auto; font-weight: 700; }
+.card-link span { display: inline-block; margin-left: .25rem; }
+
+.activity-intro { margin-bottom: 1.35rem; }
+.activity-intro h2 { font-size: clamp(1.6rem, 4vw, 2.25rem); }
+.activity-intro p:not(.subject) { color: var(--body); }
+.panel { min-width: 0; padding: clamp(.85rem, 2.4vw, 1.3rem); border: 1px solid var(--line); border-radius: .65rem; background: var(--sunk); }
+.panel h3 { font-size: 1.15rem; }
+.panel p, .panel li { color: var(--body); }
+.panel + .panel, .panel + .panel-grid, .panel-grid + .panel, .panel-grid + .panel-grid { margin-top: .85rem; }
+.panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.panel-grid > .panel { margin-top: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: .55rem .7rem; align-items: center; margin-block: .75rem; }
+.controls output { color: var(--sea); font-weight: 700; }
+.status { color: var(--body); font-size: .92rem; }
+.status:empty { display: none; }
+.table-scroll { overflow: auto; margin-top: .7rem; }
+.small-screen-hint { display: none; font-size: .9rem; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; color: var(--ink); }
+th, td { padding: .55rem .7rem; border: 1px solid var(--line); text-align: left; vertical-align: middle; }
+thead th { background: var(--paper); color: var(--ink); }
+tbody th { color: var(--ink); font-weight: 700; }
+td { color: var(--body); }
+caption { margin-bottom: .4rem; text-align: left; color: var(--body); }
+.ideas-table th:first-child { width: 24%; }
+.ideas-table td:nth-child(2) { width: 31%; }
+.textbook-table th:first-child { width: 44%; }
+
+button, input, select, textarea { font: inherit; }
+button {
+  padding: .42rem .75rem;
+  min-height: 40px;
+  border: 1px solid var(--sea);
+  border-radius: .42rem;
+  background: var(--sea);
+  color: #0d211f;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.secondary, .print-action, button[aria-pressed="false"] { background: transparent; color: var(--ink); border-color: var(--line); }
+button[aria-pressed="true"] { background: var(--sea); color: #0d211f; border-color: var(--sea); }
+button:hover { filter: brightness(1.1); border-color: var(--sea); }
+button:disabled { opacity: .6; cursor: default; }
+input:not([type="range"]), textarea, select {
+  max-width: 100%;
+  padding: .34rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+input[type="range"] { width: min(100%, 13rem); min-height: 38px; accent-color: var(--sea); }
+input[aria-invalid="true"] { border-color: var(--coral); }
+textarea { width: 100%; resize: vertical; }
+summary { color: var(--sea); margin-top: .65rem; cursor: pointer; }
+meter.data-bar { width: min(9rem, 100%); accent-color: var(--sea); }
+
+.energy-controls label { display: flex; justify-content: space-between; gap: .65rem; }
+.energy-controls output { min-width: 3ch; }
+.energy-tiers { display: flex; flex-direction: column-reverse; list-style: none; align-items: center; gap: .34rem; padding: 0; margin-top: .9rem; }
+.energy-tiers li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .28rem .65rem;
+  width: calc(100% - var(--level) * 11%);
+  margin: 0;
+  padding: .44rem .64rem;
+  border: 1px solid color-mix(in srgb, var(--sea) 54%, var(--line));
+  border-radius: .3rem;
+  color: var(--ink);
+  background: var(--sea-soft);
+  font-size: .91rem;
+  font-variant-numeric: tabular-nums;
+}
+.energy-tiers strong { color: var(--sea); }
+
+@media (max-width: 720px) {
+  .sheet { border: 0; }
+  .overview-intro, .panel-grid { grid-template-columns: 1fr; }
+  .intro-break { display: none; }
+  .overview-section { margin-top: 1.6rem; }
+  .small-screen-hint { display: block; }
+}
+
+@media (max-width: 530px) {
+  .top { flex-wrap: wrap; gap: .5rem .65rem; }
+  .top img { width: 42px; height: 41px; }
+  .top h1 { font-size: 1.2rem; }
+  .top .print-action { margin-inline-start: auto; font-size: .8rem; padding: .28rem .48rem; }
+  .activity-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .activity-nav a { flex: none; padding-inline: .43rem; font-size: .8rem; }
+  .activity-cards { grid-template-columns: 1fr; }
+  .activity-card { min-height: 0; }
+  .ideas-table { min-width: 32rem; }
+  .textbook-table { min-width: 24rem; }
+}
+
+@media print {
+  @page { margin: 12mm; }
+  :root {
+    color-scheme: light;
+    --paper: #fff;
+    --surface: #fff;
+    --sunk: #fff;
+    --ink: #172321;
+    --body: #202e2c;
+    --faint: #354743;
+    --line: #87948f;
+    --sea: #07594e;
+    --sea-soft: #eff7f4;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .sheet { border: 0; min-height: 0; }
+  .top { padding: 0 0 .65rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .top img, .activity-nav, button, input[type="range"], .no-print { display: none !important; }
+  .small-screen-hint { display: none; }
+  :focus-visible { outline: none; }
+  main { padding: .85rem 0 0; }
+  .table-scroll { overflow: visible; }
+  .ideas-table, .textbook-table { min-width: 0; }
+  th, td { padding: .32rem .46rem; }
+  thead { display: table-header-group; }
+  tr, .activity-card, figure { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+  .overview-section { margin-top: 1rem; }
+  .panel { padding: .75rem; }
+  .activity-cards, .panel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .activity-card { min-height: 0; padding: .5rem .65rem; }
+  .card-link { display: none; }
+  #germination input[type="number"] { padding-block: .2rem; }
+  #germination [aria-labelledby="germination-interpretation"] { break-inside: avoid; }
+}
+
+/* Common activity report layout, following the SJ SCIENCE LAB report pages. */
+html{scroll-padding-top:62px}
+:root{font-size:17px;line-height:1.85}
+.sheet{max-width:1060px}
+.sheet>.top{flex-wrap:nowrap;align-items:flex-start}
+.top>div{min-width:0}
+.top .brand{display:flex;flex:0 0 52px}
+.top .brand img{width:100%;height:auto}
+.top h1{font-size:1.42rem}
+.top .subject{font-size:.89rem}
+.report-nav{display:flex;position:sticky;top:0;z-index:5;overflow-x:auto;scrollbar-width:thin;background:var(--sunk);border-block:1px solid var(--line)}
+.report-nav .tab{display:flex;align-items:center;justify-content:center;gap:.48rem;flex:1 0 auto;min-height:48px;padding:.55rem .9rem;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--body);white-space:nowrap;font-size:.92rem}
+.tab .n,.head .n{font-size:.76rem;color:var(--sea);font-variant-numeric:tabular-nums}
+.report-nav .tab[aria-selected=true]{border-bottom-color:var(--sea);background:var(--surface);color:var(--sea)}
+.report-nav .tab.done .n::after{content:' ✓'}
+.report-nav .tab:focus-visible{outline-offset:-3px}
+.wrap{min-height:60vh;padding:clamp(1.1rem,4vw,2.65rem) clamp(.9rem,4vw,2.6rem) 2.1rem}
+.head{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.65rem;font-size:1.53rem}
+.step .lead{max-width:unset;margin:0 0 1.35rem}
+.info-form .lbl{color:var(--sea);background:var(--sunk);width:1%;white-space:nowrap}
+.info-form td{padding:.22rem .55rem}
+.info-form input{width:100%;min-height:40px;border-color:transparent;background:transparent}
+.info-form input:focus{background:var(--sea-soft);outline-offset:-2px}
+.fixed-note{display:grid;grid-template-columns:5rem 1fr;gap:.5rem;padding:.8rem .95rem;background:var(--sunk);border:1px solid var(--line);border-radius:.5rem;margin-bottom:.65rem}
+.fixed-note b{color:var(--sea)}
+.fixed-note span{color:var(--body)}
+.procedure{margin-top:1.12rem}
+.procedure h3{font-size:1.15rem}
+.procedure + .status{margin-top:1rem}
+.theory-list li{padding-block:.45rem}
+.theory-list .blank{width:clamp(7rem,20vw,10rem);text-align:center;margin-inline:.24rem;border-color:var(--sea);min-height:40px;vertical-align:baseline}
+.theory-list .blank.correct{border-color:#4ade80;background:rgba(74,222,128,.13)}
+.theory-list .blank.incorrect{border-color:var(--coral);background:rgba(224,106,91,.13)}
+.status[data-kind=error]{color:var(--coral)}
+.status[data-kind=success]{color:var(--sea)}
+.answer{display:block;margin:0 0 .96rem}
+.answer label{display:block;margin-bottom:.35rem}
+.answer textarea{display:block;min-height:5.25rem}
+.record-panel{margin-top:1rem}
+.record-table:has(td:nth-child(4)){min-width:34rem}
+.record-table th,.record-table td{padding:.38rem .48rem}
+.record-table td input{width:100%;min-width:4.35rem}
+.record-table td input[type=number]{min-width:3.4rem}
+.record-table td:has(input){min-width:6rem}
+#activity .activity-intro h2{font-size:1.25rem}
+#activity .activity-intro{margin-bottom:.9rem}
+.bar{display:flex;gap:.55rem;align-items:center;justify-content:space-between;position:sticky;bottom:0;z-index:3;padding:.67rem clamp(.75rem,4vw,2.6rem);border-top:1px solid var(--line);background:#101216}
+.btn{border-radius:999px;border:1.5px solid #39404b;background:var(--surface);color:var(--ink);min-height:42px;padding:.35rem .95rem}
+.btn.solid{background:var(--sea);color:#0c0e12;border-color:var(--sea)}
+.btn.quiet{border-color:transparent;color:var(--faint)}
+.site-footer{padding:1rem;text-align:center;color:var(--faint);font-size:.78rem;border-top:1px solid var(--line)}
+.site-footer-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6rem}
+.site-footer-copy{grid-column:2;margin:0}
+.site-footer-links{justify-self:end;display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem}
+.yt-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.82rem}
+.yt-badge:hover{border-color:var(--sea)}
+.yt-badge .play{width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:7px solid var(--sea)}
+@media(max-width:700px){.site-footer-top{display:flex;flex-direction:column}.site-footer-copy{order:2}}
+.report-scroll{padding:.8rem 0;overflow-x:auto}
+#report{max-width:210mm;margin:auto;background:white;color:#141414;padding:17mm 14mm;font-size:11.5pt;line-height:1.65;--paper:#f2f4f5;--ink:#141414;--body:#272727;--line:#ccd0d2}
+#report .r-head{font-size:1.28em;text-align:center;margin:0 0 1.1rem}
+#report h3{margin:1.1rem 0 .42rem;font-size:1.05em;padding-top:.35rem;border-top:1px solid #9aa1a2}
+#report p{margin:.4rem 0}
+#report .r-hang{padding-left:1.55em;text-indent:-1.55em}
+#report .r-txt{background:#f6f7f7;padding:.35rem .5rem;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all}
+#report .r-info th{white-space:nowrap;width:1%;background:#f2f4f5}
+#report table{font-size:.83em;table-layout:fixed;overflow-wrap:anywhere;word-break:normal}
+#report table.r-info{table-layout:auto}
+#report th,#report td{padding:.22rem .31rem;color:#141414}
+#report .r-source{font-size:.8em;color:#404040}
+#report .r-answer{break-inside:avoid;page-break-inside:avoid}
+dialog{max-width:min(32rem,calc(100vw - 2rem));padding:1.25rem;border:1px solid var(--line);border-radius:.65rem;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:#040608b8}
+dialog .controls{justify-content:flex-end;margin-bottom:0}
+@media(max-width:700px){.info-form,.info-form tbody,.info-form tr,.info-form td{display:block;width:100%}.info-form .lbl{width:100%;border-bottom:0;padding-top:.42rem}.info-form td:not(.lbl){border-top:0}.report-nav .tab{padding-inline:.67rem;font-size:.85rem}.top .brand{flex-basis:44px}#report{padding:8mm 5mm}.fixed-note{grid-template-columns:4rem 1fr}}
+@media print{
+  :root{color-scheme:light}
+  .sheet,.wrap{margin:0;padding:0;max-width:none;min-height:0;background:white}
+  .sheet>.top,.report-nav,.bar,.site-footer,.step:not(#step-6),#step-6>.head,#step-6>.lead,#step-6>.controls,#pdf-note,dialog{display:none!important}
+  #step-6[hidden]{display:block!important}
+  .report-scroll{padding:0;overflow:visible}
+  #report{padding:0;max-width:none}
+  #report th,#report td{padding:.22rem .31rem}
+  #report tr{break-inside:avoid}
+}
+
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="top">
+      <a class="brand" href="../index.html" aria-label="생태계 탐구활동 목록"><img src="../../../assets/images/sj-science-logo.png" width="52" height="50" alt=""></a>
+      <div><p class="subject">통합과학 탐구활동 (생명과학)</p><h1>영양 단계에 따른 에너지양 비교하기</h1><p class="status" id="save-note" role="status"></p></div>
+    </header>
+    <nav class="report-nav" role="tablist" aria-label="탐구 보고서 작성 단계">
+      <button type="button" class="tab" id="tab-1" role="tab" aria-controls="step-1" aria-selected="true" tabindex="0"><span class="n" aria-hidden="true">01</span>정보입력</button>
+      <button type="button" class="tab" id="tab-2" role="tab" aria-controls="step-2" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">02</span>활동안내</button>
+      <button type="button" class="tab" id="tab-3" role="tab" aria-controls="step-3" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">03</span>이론적 배경</button>
+      <button type="button" class="tab" id="tab-4" role="tab" aria-controls="step-4" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">04</span>실험하기</button>
+      <button type="button" class="tab" id="tab-5" role="tab" aria-controls="step-5" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">05</span>결과 및 정리</button>
+      <button type="button" class="tab" id="tab-6" role="tab" aria-controls="step-6" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">06</span>보고서</button>
+    </nav>
+    <main class="wrap">
+    <section class="step" id="step-1" role="tabpanel" aria-labelledby="tab-1">
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">01</span>정보입력</h2>
+      <p class="lead">보고서에 표시할 학생 정보를 입력하세요.</p>
+      <table class="info-form"><tbody>
+        <tr><td class="lbl"><label for="f_class">반</label></td><td><input id="f_class" type="text" maxlength="20" data-save required></td><td class="lbl"><label for="f_id">학번</label></td><td><input id="f_id" type="text" maxlength="20" data-save required></td><td class="lbl"><label for="f_name">이름</label></td><td><input id="f_name" type="text" maxlength="30" data-save required></td></tr>
+        <tr><td class="lbl"><label for="f_date">일자</label></td><td><input id="f_date" type="date" data-save required></td><td class="lbl"><label for="f_place">장소</label></td><td colspan="3"><input id="f_place" type="text" maxlength="60" data-save></td></tr>
+      </tbody></table>
+    </section>
+    <section class="step" id="step-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">02</span>활동안내</h2>
+      <div class="fixed-note"><b>목표</b><span>한 영양 단계에서 다음 단계로 전달되는 에너지양을 구하고, 전달률이 소비자가 얻는 에너지양에 미치는 영향을 설명합니다.</span></div>
+      <div class="fixed-note"><b>준비물</b><span>웹페이지, 계산기(선택)</span></div>
+      <div class="panel procedure"><h3>전달률을 바꾸어 에너지양 비교하기</h3><ol><li>모형에서 출발점인 생산자의 에너지양은 10,000 kJ/m²/년입니다. 바꾸는 조건은 한 단계당 전달률입니다.</li><li>전달률을 10%로 맞추고 생산자부터 3차 소비자까지의 에너지양을 기록하세요.</li><li>전달률을 20%로 바꾼 뒤, 같은 단계에서 두 조건의 에너지양을 비교하세요.</li></ol></div>
+      <p class="status">교과서 연계　미래엔 통합과학2 76~77쪽 · 비상 통합과학2 66~67쪽</p>
+    </section>
+    <section class="step" id="step-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">03</span>이론적 배경</h2>
+      <p class="lead">초성 힌트를 참고해 빈칸을 채우고 확인하세요.</p>
+      <ol class="theory-list"><li>먹고 먹히는 관계에서 생산자·1차 소비자 등 에너지 이동의 각 단계를 <input class="blank" data-save required id="theory-0" maxlength="36" placeholder="ㅇㅇ ㄷㄱ" aria-label="1번 빈칸, 힌트 ㅇㅇ ㄷㄱ">라고 합니다.</li><li>풀처럼 유기물을 스스로 만드는 생물은 <input class="blank" data-save required id="theory-1" maxlength="36" placeholder="ㅅㅅㅈ" aria-label="2번 빈칸, 힌트 ㅅㅅㅈ">입니다.</li><li>생물이 얻은 에너지 중 일부는 생명활동 과정에서 <input class="blank" data-save required id="theory-2" maxlength="36" placeholder="ㅇ" aria-label="3번 빈칸, 힌트 ㅇ">로 방출됩니다.</li></ol>
+      <div class="controls"><button class="btn solid" id="check-theory" type="button">빈칸 확인하기</button></div>
+      <p class="status" id="theory-note" role="status"></p>
+    </section>
+    <section class="step" id="step-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">04</span>실험하기</h2>
+      <div id="activity"></div><section class="panel record-panel" aria-labelledby="record-title">
+        <h3 id="record-title">탐구 기록표</h3>
+        <p id="record-note">전달률을 각각 적용한 뒤 모형의 값을 기록하세요.</p>
+        <p class="small-screen-hint">화면이 좁으면 표를 좌우로 밀어 보세요.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="탐구 기록표">
+          <table class="record-table" aria-describedby="record-note">
+            <thead><tr><th scope="col">영양 단계</th><th scope="col">전달률 10% (kJ/m²/년)</th><th scope="col">전달률 20% (kJ/m²/년)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">생산자</th><td><input type="number" step="any" min="0" id="record-0-1" data-save required aria-label="생산자 전달률 10% (kJ/m²/년)"></td><td><input type="number" step="any" min="0" id="record-0-2" data-save required aria-label="생산자 전달률 20% (kJ/m²/년)"></td></tr>
+              <tr><th scope="row">1차 소비자</th><td><input type="number" step="any" min="0" id="record-1-1" data-save required aria-label="1차 소비자 전달률 10% (kJ/m²/년)"></td><td><input type="number" step="any" min="0" id="record-1-2" data-save required aria-label="1차 소비자 전달률 20% (kJ/m²/년)"></td></tr>
+              <tr><th scope="row">2차 소비자</th><td><input type="number" step="any" min="0" id="record-2-1" data-save required aria-label="2차 소비자 전달률 10% (kJ/m²/년)"></td><td><input type="number" step="any" min="0" id="record-2-2" data-save required aria-label="2차 소비자 전달률 20% (kJ/m²/년)"></td></tr>
+              <tr><th scope="row">3차 소비자</th><td><input type="number" step="any" min="0" id="record-3-1" data-save required aria-label="3차 소비자 전달률 10% (kJ/m²/년)"></td><td><input type="number" step="any" min="0" id="record-3-2" data-save required aria-label="3차 소비자 전달률 20% (kJ/m²/년)"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+    <section class="step" id="step-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">05</span>결과 및 정리</h2>
+      <p class="lead">관찰하거나 계산한 자료를 근거로 답을 작성하세요.</p>
+      <div class="answer"><label for="answer-change"><strong>1.</strong> 전달률이 10%와 20%일 때 3차 소비자가 얻는 에너지양은 각각 얼마인가요? 뒤의 값은 앞의 값의 몇 배인가요?</label><textarea id="answer-change" rows="3" maxlength="400" data-save required placeholder="두 에너지양과 비를 쓰세요."></textarea></div>
+      <div class="answer"><label for="answer-steps"><strong>2.</strong> 전달률은 두 배가 되었지만 3차 소비자가 얻는 에너지양은 왜 두 배보다 많이 늘었나요?</label><textarea id="answer-steps" rows="3" maxlength="400" data-save required placeholder="생산자부터 3차 소비자까지 전달되는 횟수를 근거로 설명하세요."></textarea></div>
+      <div class="answer"><label for="answer-rest"><strong>3.</strong> 다음 영양 단계로 전달되지 않은 에너지는 어떻게 되나요?</label><textarea id="answer-rest" rows="3" maxlength="400" data-save required placeholder="생명활동, 열, 분해자와 관련지어 설명하세요."></textarea></div>
+    </section>
+    <section class="step" id="step-6" role="tabpanel" aria-labelledby="tab-6" hidden>
+      <h2 class="head" tabindex="-1"><span class="n" aria-hidden="true">06</span>보고서</h2>
+      <p class="lead">미리보기를 확인하고 PDF로 저장하세요.</p>
+      <div class="controls"><button class="btn solid" id="pdf-btn" type="button">PDF로 저장</button><span class="status">인쇄 창에서 ‘PDF로 저장’을 선택하세요.</span></div>
+      <p class="status" id="pdf-note" role="status"></p>
+      <div class="report-scroll"><article id="report" aria-label="활동 보고서 미리보기"></article></div>
+    </section>
+    </main>
+    <div class="bar"><button class="btn" type="button" id="prev">이전</button><button class="btn quiet" type="button" id="reset">전체 초기화</button><button class="btn solid" type="button" id="next">다음</button></div>
+    <footer class="site-footer">
+      <div class="site-footer-top">
+        <p class="site-footer-copy">© 교사 이상준. All rights reserved.<br>오류제보/문의: cepheid@kakao.com</p>
+        <div class="site-footer-links">
+          <a class="yt-badge" href="https://www.youtube.com/@science_earth" target="_blank" rel="noopener"><span class="play"></span> 유튜브</a>
+          <a class="yt-badge" href="https://linktr.ee/earth_sj" target="_blank" rel="noopener"><span aria-hidden="true">🌍</span> Linktree</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <dialog id="activity-dialog" aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><ul id="dialog-lines"></ul><div class="controls"><button class="btn" id="dialog-close" type="button" autofocus>닫기</button><button class="btn solid" id="confirm-reset" type="button" hidden>초기화</button></div></dialog>
+  <noscript><p>활동지 입력과 보고서 작성 기능을 사용하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  <script id="activity-spec" type="application/json">{"slug":"energy-pyramid","title":"영양 단계에 따른 에너지양 비교하기","kind":"화면 모형","goal":"한 영양 단계에서 다음 단계로 전달되는 에너지양을 구하고, 전달률이 소비자가 얻는 에너지양에 미치는 영향을 설명합니다.","materials":"웹페이지, 계산기(선택)","source":"미래엔 통합과학2 76~77쪽 · 비상 통합과학2 66~67쪽","directions":["모형에서 출발점인 생산자의 에너지양은 10,000 kJ/m²/년입니다. 바꾸는 조건은 한 단계당 전달률입니다.","전달률을 10%로 맞추고 생산자부터 3차 소비자까지의 에너지양을 기록하세요.","전달률을 20%로 바꾼 뒤, 같은 단계에서 두 조건의 에너지양을 비교하세요."],"theory":[{"before":"먹고 먹히는 관계에서 생산자·1차 소비자 등 에너지 이동의 각 단계를 ","after":"라고 합니다.","hint":"ㅇㅇ ㄷㄱ","answers":["영양 단계"]},{"before":"풀처럼 유기물을 스스로 만드는 생물은 ","after":"입니다.","hint":"ㅅㅅㅈ","answers":["생산자"]},{"before":"생물이 얻은 에너지 중 일부는 생명활동 과정에서 ","after":"로 방출됩니다.","hint":"ㅇ","answers":["열"]}],"protocolTitle":"전달률을 바꾸어 에너지양 비교하기","record":{"headings":["영양 단계","전달률 10% (kJ/m²/년)","전달률 20% (kJ/m²/년)"],"rows":[["생산자",null,null],["1차 소비자",null,null],["2차 소비자",null,null],["3차 소비자",null,null]],"note":"전달률을 각각 적용한 뒤 모형의 값을 기록하세요."},"numeric":[1,2],"analysis":[{"id":"change","label":"전달률이 10%와 20%일 때 3차 소비자가 얻는 에너지양은 각각 얼마인가요? 뒤의 값은 앞의 값의 몇 배인가요?","placeholder":"두 에너지양과 비를 쓰세요."},{"id":"steps","label":"전달률은 두 배가 되었지만 3차 소비자가 얻는 에너지양은 왜 두 배보다 많이 늘었나요?","placeholder":"생산자부터 3차 소비자까지 전달되는 횟수를 근거로 설명하세요."},{"id":"rest","label":"다음 영양 단계로 전달되지 않은 에너지는 어떻게 되나요?","placeholder":"생명활동, 열, 분해자와 관련지어 설명하세요."}]}</script>
+  <script>
+'use strict';
+
+function renderActivity(container) {
+  const number = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
+  const percent = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 4 });
+  const initialEnergy = 10000;
+  const stages = ['생산자', '1차 소비자', '2차 소비자', '3차 소비자'];
+  const transitions = stages.slice(0, -1).map((from, index) => `${from} → ${stages[index + 1]}`);
+
+  container.innerHTML = `
+    <style>
+      #activity .energy-setup { margin-block: .9rem 1.15rem; }
+      #activity .energy-setup label, #activity .energy-rates label { display: block; }
+      #activity .energy-setup select { margin-top: .25rem; }
+      #activity .energy-rates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .7rem 1.1rem; }
+      #activity .energy-rates output { margin-inline-start: .3rem; color: var(--sea); }
+      #activity .energy-flows { margin: 1rem 0; }
+      #activity .energy-flow-list { list-style: none; padding: 0; margin: .6rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; }
+      #activity .energy-flow { display: grid; gap: .36rem; width: 100%; height: 100%; padding: .65rem .8rem; text-align: start; background: var(--paper); }
+      #activity .energy-flow[aria-pressed="true"] { border-color: var(--sea); }
+      #activity .energy-flow-heading { color: var(--ink); font-weight: 700; }
+      #activity .energy-flow-text { font-size: .86rem; color: var(--body); }
+      #activity .energy-flow-bar { display: block; height: .52rem; background: var(--sunk); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+      #activity .energy-flow-fill { display: block; width: var(--transfer); height: 100%; background: var(--sea); }
+      #activity .energy-flow-detail { padding: .6rem .8rem; background: var(--sunk); border-radius: .55rem; }
+    </style>
+    <div class="activity-intro">
+      <p class="subject">모형 탐구 · 15~20분</p>
+      <h2>상위 영양 단계까지 가는 에너지</h2>
+      <p>생산자의 에너지양을 고정한 뒤 전달률을 바꿔 각 영양 단계에 도달하는 에너지양을 비교해 보세요.</p>
+    </div>
+    <div class="panel">
+      <h3>전달률 바꾸기</h3>
+      <p>생산자의 에너지양은 10,000 kJ/m²/년입니다. 같은 전달률로 10%와 20%를 비교한 뒤, 단계마다 전달률을 따로 바꿔 보세요.</p>
+      <div class="energy-setup">
+        <label for="energy-mode">전달률 설정 방식</label>
+        <select id="energy-mode">
+          <option value="uniform">모든 단계에 같은 전달률</option>
+          <option value="individual">단계별로 다른 전달률</option>
+        </select>
+      </div>
+      <div class="controls energy-controls" id="energy-uniform">
+        <label for="energy-rate">한 단계당 전달률 <output id="energy-rate-output" for="energy-rate">10%</output></label>
+        <input id="energy-rate" type="range" min="5" max="30" step="1" value="10">
+      </div>
+      <div class="energy-rates" id="energy-individual" hidden>
+        ${transitions.map((label, index) => `<div>
+          <label for="energy-rate-${index}">${label} <output for="energy-rate-${index}">10%</output></label>
+          <input id="energy-rate-${index}" type="range" min="5" max="30" value="10" step="1">
+        </div>`).join('')}
+      </div>
+      <div class="controls">
+        <button type="button" class="secondary" data-energy-rate="10">10% 적용</button>
+        <button type="button" class="secondary" data-energy-rate="20">20% 적용</button>
+      </div>
+    </div>
+    <section class="panel energy-flows" aria-labelledby="energy-flow-title">
+      <h3 id="energy-flow-title">단계 사이로 이동하는 에너지</h3>
+      <p>막대의 민트색은 다음 단계로 전달된 비율입니다. 구간을 선택해 전달된 양과 그 단계에 머물거나 다른 경로로 이동한 양을 비교하세요.</p>
+      <ol class="energy-flow-list">
+        ${transitions.map((label, index) => `<li><button type="button" class="energy-flow" data-energy-flow="${index}" aria-pressed="${index === 0}" aria-controls="energy-flow-detail">
+          <strong class="energy-flow-heading">${label}</strong>
+          <span class="energy-flow-bar" aria-hidden="true"><span class="energy-flow-fill"></span></span>
+          <span class="energy-flow-text"></span>
+        </button></li>`).join('')}
+      </ol>
+      <p class="energy-flow-detail" id="energy-flow-detail"></p>
+    </section>
+    <div class="panel-grid energy-results">
+      <figure class="panel energy-figure">
+        <h3>에너지 피라미드</h3>
+        <ol class="energy-tiers" aria-label="생산자에서 3차 소비자까지 영양 단계">
+          ${stages.map((stage, index) => `<li style="--level:${index}"><span>${stage}</span><strong data-energy-tier="${index}"></strong></li>`).join('')}
+        </ol>
+        <figcaption>단위는 kJ/m²/년입니다. 도형의 폭은 영양 단계의 순서를 나타냅니다.</figcaption>
+      </figure>
+      <section class="panel" aria-labelledby="energy-data-title">
+        <h3 id="energy-data-title">영양 단계별 에너지양</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">영양 단계</th><th scope="col">kJ/m²/년</th><th scope="col">생산자 대비</th></tr></thead>
+            <tbody>${stages.map((stage, index) => `<tr><th scope="row">${stage}</th><td data-energy-amount="${index}"></td><td data-energy-share="${index}"></td></tr>`).join('')}</tbody>
+          </table>
+        </div>
+        <p id="energy-status" class="status" aria-live="polite"></p>
+        <div class="controls">
+          <button type="button" class="btn" id="energy-copy" aria-describedby="energy-copy-help">이 값을 기록표에 옮기기</button>
+        </div>
+        <p class="status" id="energy-copy-help"></p>
+        <p class="status" id="energy-copy-status" role="status"></p>
+      </section>
+    </div>
+    <div class="panel"><section>
+        <h3>에너지는 어디로 갈까?</h3>
+        <p>생물이 얻은 에너지의 일부는 생명활동에 쓰이고 열로 방출됩니다. 먹히지 않거나 배출된 유기물에 남은 에너지는 분해자로 이어질 수 있습니다.</p>
+        <p>실제 전달률은 생태계와 영양 단계에 따라 달라집니다. 여기서는 내가 정한 전달률을 적용해 각 단계의 에너지양을 계산합니다.</p>
+      </section>
+    </div>`;
+
+  const rate = container.querySelector('#energy-rate');
+  const mode = container.querySelector('#energy-mode');
+  const uniform = container.querySelector('#energy-uniform');
+  const individual = container.querySelector('#energy-individual');
+  const individualRates = [...individual.querySelectorAll('input')];
+  const flowButtons = [...container.querySelectorAll('[data-energy-flow]')];
+  const flowDetail = container.querySelector('#energy-flow-detail');
+  const status = container.querySelector('#energy-status');
+  const tiers = container.querySelectorAll('[data-energy-tier]');
+  const amounts = container.querySelectorAll('[data-energy-amount]');
+  const shares = container.querySelectorAll('[data-energy-share]');
+  const copyButton = container.querySelector('#energy-copy');
+  const copyHelp = container.querySelector('#energy-copy-help');
+  const copyStatus = container.querySelector('#energy-copy-status');
+  let selectedFlow = 0;
+  let energies = [];
+
+  function uniformRecordColumn() {
+    if (mode.value !== 'uniform') return null;
+    return { 10: 1, 20: 2 }[rate.value] ?? null;
+  }
+
+  function updateEnergy() {
+    const sameRate = mode.value === 'uniform';
+    uniform.hidden = !sameRate;
+    individual.hidden = sameRate;
+    [rate, ...individualRates].forEach(input => {
+      container.querySelector(`output[for="${input.id}"]`).value = `${input.value}%`;
+      input.setAttribute('aria-valuetext', `${input.value}퍼센트`);
+    });
+    const rates = sameRate ? transitions.map(() => Number(rate.value)) : individualRates.map(input => Number(input.value));
+    energies = [initialEnergy];
+    let cumulativeRate = 1;
+    rates.forEach((value, index) => {
+      cumulativeRate *= value;
+      energies.push(initialEnergy * cumulativeRate / 100 ** (index + 1));
+    });
+    energies.forEach((energy, index) => {
+      const amount = number.format(energy);
+      tiers[index].textContent = amount;
+      amounts[index].textContent = amount;
+      shares[index].textContent = `${percent.format(energy / initialEnergy * 100)}%`;
+    });
+    flowButtons.forEach((button, index) => {
+      button.setAttribute('aria-pressed', String(index === selectedFlow));
+      button.querySelector('.energy-flow-fill').style.setProperty('--transfer', `${rates[index]}%`);
+      button.querySelector('.energy-flow-text').textContent = `다음 단계로 ${rates[index]}% 전달 · ${100 - rates[index]}% 미전달`;
+    });
+    const incoming = energies[selectedFlow];
+    const transmitted = energies[selectedFlow + 1];
+    flowDetail.textContent = `${transitions[selectedFlow]} 구간. ${number.format(incoming)} kJ/m²/년 중 ${number.format(transmitted)}이 다음 단계로 전달되고, ${number.format(incoming - transmitted)}이 이 경로로 전달되지 않습니다.`;
+    status.textContent = `3차 소비자로 전달되는 에너지는 ${amounts[3].textContent} kJ/m²/년입니다.`;
+    const column = uniformRecordColumn();
+    copyButton.disabled = column === null;
+    copyHelp.textContent = column === null
+      ? '기록표에 옮기려면 10% 또는 20%를 모든 단계에 적용하세요.'
+      : `전달률 ${rate.value}% 열의 빈칸에만 옮깁니다.`;
+  }
+
+  function updateSettings() {
+    copyStatus.textContent = '';
+    updateEnergy();
+  }
+
+  [rate, ...individualRates].forEach(input => input.addEventListener('input', updateSettings));
+  mode.addEventListener('change', updateSettings);
+  container.querySelectorAll('[data-energy-rate]').forEach(button => {
+    button.addEventListener('click', () => {
+      mode.value = 'uniform';
+      rate.value = button.dataset.energyRate;
+      updateSettings();
+    });
+  });
+  flowButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      selectedFlow = index;
+      updateEnergy();
+    });
+  });
+  copyButton.addEventListener('click', () => {
+    const column = uniformRecordColumn();
+    if (column === null) return;
+    let filled = 0;
+    energies.forEach((energy, row) => {
+      const field = document.getElementById(`record-${row}-${column}`);
+      if (field.value !== '' || field.validity.badInput) return;
+      field.value = String(energy);
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      filled++;
+    });
+    copyStatus.textContent = filled
+      ? `${rate.value}% 조건의 값 ${filled}개를 옮겼습니다.${filled < stages.length ? ' 이미 입력한 값은 그대로 두었습니다.' : ''}`
+      : '이 조건의 기록표에 이미 값이 있습니다.';
+  });
+  container.addEventListener('activity-reset', () => {
+    selectedFlow = 0;
+    updateSettings();
+  });
+  updateEnergy();
+}
+
+'use strict';
+
+const spec = JSON.parse(document.getElementById('activity-spec').textContent);
+const byId = id => document.getElementById(id);
+const tabs = [...document.querySelectorAll('.tab')];
+const panels = tabs.map(tab => byId(tab.getAttribute('aria-controls')));
+const dialog = byId('activity-dialog');
+const status = byId('save-note');
+const report = byId('report');
+const saveKey = `sj-ecosystem-report:${spec.slug}:v1`;
+const theoryFields = [...document.querySelectorAll('.blank')];
+let step = 0;
+let attempts = 0;
+let theoryPassed = false;
+let clearAfterDialog = [];
+
+if (typeof renderActivity === 'function') renderActivity(byId('activity'));
+
+const germinationFields = [...document.querySelectorAll('#activity [data-day][data-container]')];
+for (const field of germinationFields) {
+  field.id = `cup-${field.dataset.day}-${field.dataset.container}`;
+  field.setAttribute('data-save', '');
+  field.required = true;
+}
+
+const fields = [...document.querySelectorAll('[data-save]')];
+const recordFields = [...document.querySelectorAll('#step-4 [data-save]')];
+const hasValue = field => field.value.trim() !== '' && field.validity.valid && field.getAttribute('aria-invalid') !== 'true';
+
+function showNote(target, message, kind = '') {
+  target.textContent = message;
+  target.dataset.kind = kind;
+}
+
+function restore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(saveKey) || 'null');
+    for (const field of fields) {
+      const value = saved?.[field.id];
+      if (typeof value !== 'string') continue;
+      field.value = field.maxLength > 0 ? value.slice(0, field.maxLength) : value;
+    }
+    if (saved) showNote(status, '이 브라우저에 저장한 기록을 불러왔습니다.');
+    if (!saved && germinationFields.length) {
+      const prior = JSON.parse(localStorage.getItem('sj-science-lab:ecosystem:germination:v1') || 'null');
+      if (Array.isArray(prior?.counts)) {
+        for (const [index, field] of germinationFields.entries()) field.value = prior.counts[index] ?? '';
+        const priorConclusion = byId('germination-extra');
+        if (typeof prior.conclusion === 'string') priorConclusion.value = prior.conclusion.slice(0, priorConclusion.maxLength);
+        persist();
+        showNote(status, '이전 발아 실험에서 저장한 기록을 불러왔습니다.');
+      }
+    }
+  } catch {
+    showNote(status, '이 브라우저에서 이전 입력을 불러올 수 없습니다.', 'error');
+  }
+  refreshActivity();
+}
+
+function persist() {
+  try {
+    localStorage.setItem(saveKey, JSON.stringify(Object.fromEntries(fields.map(field => [field.id, field.value]))));
+    showNote(status, '입력 내용이 이 브라우저에 저장되었습니다.');
+  } catch {
+    showNote(status, '이 브라우저에서 기록을 저장할 수 없습니다. 작성한 보고서를 PDF로 보관해 주세요.', 'error');
+  }
+}
+
+function refreshActivity() {
+  if (germinationFields.length) byId('activity').dispatchEvent(new Event('germination-recompute'));
+}
+
+function checks() {
+  return [
+    ['정보입력의 필수 항목을 입력해 주세요.', [...panels[0].querySelectorAll('[required]')].every(hasValue)],
+    ['', true],
+    ['이론적 배경에서 빈칸 확인을 마쳐 주세요.', theoryPassed],
+    ['실험 기록표의 모든 항목을 확인해 주세요.', recordFields.length > 0 && recordFields.every(hasValue)],
+    ['결과 및 정리의 질문에 답해 주세요.', [...panels[4].querySelectorAll('textarea[required]')].every(hasValue)],
+  ];
+}
+
+function updateProgress() {
+  const completion = checks();
+  tabs.forEach((tab, index) => tab.classList.toggle('done', index !== 1 && Boolean(completion[index]?.[1])));
+}
+
+function goTo(index, focus = true) {
+  step = Math.max(0, Math.min(index, panels.length - 1));
+  for (const [position, tab] of tabs.entries()) {
+    const active = position === step;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    panels[position].hidden = !active;
+  }
+  byId('prev').disabled = step === 0;
+  byId('next').disabled = step === panels.length - 1;
+  if (step === panels.length - 1) buildReport();
+  if (focus) {
+    panels[step].querySelector('.head').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+
+function showDialog(title, lines, reset = false) {
+  byId('dialog-title').textContent = title;
+  byId('dialog-lines').replaceChildren(...lines.map(line => element('li', line)));
+  byId('confirm-reset').hidden = !reset;
+  byId('dialog-close').textContent = reset ? '취소' : '닫기';
+  dialog.showModal();
+}
+
+function normalize(value) {
+  return value.normalize('NFKC').toLowerCase().trim().replace(/[\s·ㆍ]/g, '');
+}
+
+function checkTheory() {
+  const note = byId('theory-note');
+  if (!theoryFields.every(hasValue)) {
+    showNote(note, '모든 빈칸을 채운 뒤 확인해 주세요.', 'error');
+    return;
+  }
+
+  const wrong = [];
+  for (const [index, field] of theoryFields.entries()) {
+    const correct = spec.theory[index].answers.some(answer => normalize(answer) === normalize(field.value));
+    field.classList.toggle('correct', correct);
+    field.classList.toggle('incorrect', !correct);
+    if (!correct) wrong.push(index);
+  }
+  theoryPassed = wrong.length === 0;
+  updateProgress();
+  if (theoryPassed) {
+    attempts = 0;
+    showNote(note, '모든 빈칸을 맞혔습니다.', 'success');
+    return;
+  }
+
+  attempts++;
+  showNote(note, `${wrong.length}개를 다시 확인해 주세요.`, 'error');
+  if (attempts >= 2) {
+    attempts = 0;
+    clearAfterDialog = wrong.map(index => theoryFields[index]);
+    showDialog('틀린 빈칸의 정답', wrong.map(index => `${index + 1}번 ${spec.theory[index].answers[0]}`));
+  }
+}
+
+function element(tag, text = '', className = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function fieldText(field) {
+  return (field.value.trim() || '(미입력)').replace(/\S{18,}/g, word => word.replace(/(.{16})/g, '$1\u200b'));
+}
+
+function table(headings, rows, className = '') {
+  const result = element('table', '', className);
+  if (headings) {
+    const headingRow = result.createTHead().insertRow();
+    for (const heading of headings) {
+      const header = element('th', heading);
+      header.scope = 'col';
+      headingRow.append(header);
+    }
+  }
+  const body = result.createTBody();
+  for (const [label, ...values] of rows) {
+    const row = body.insertRow();
+    const header = element('th', label);
+    header.scope = 'row';
+    row.append(header, ...values.map(value => element('td', value)));
+  }
+  return result;
+}
+
+function reportRecord() {
+  if (spec.record) {
+    const block = document.createDocumentFragment();
+    block.append(table(spec.record.headings, spec.record.rows.map((row, rowIndex) => row.map((cell, index) =>
+      cell === null ? fieldText(byId(`record-${rowIndex}-${index}`)) : cell))), element('p', spec.record.note, 'r-source'));
+    return block;
+  }
+
+  const labels = ['0%', '0.5%', '1.0%'];
+  const headings = ['관찰일', ...labels.flatMap(label => [1, 2, 3].map(number => `${label} ${number}번`))];
+  const rows = Array.from({ length: 5 }, (_, index) => [
+    `${index + 1}일`, ...germinationFields.slice(index * 9, (index + 1) * 9).map(fieldText),
+  ]);
+  const lastDay = germinationFields.slice(-9);
+  const means = labels.map((label, index) => {
+    const measured = lastDay.slice(index * 3, (index + 1) * 3).filter(hasValue);
+    const mean = measured.length ? `${(measured.reduce((sum, field) => sum + field.valueAsNumber, 0) / measured.length * 10).toFixed(1)}%` : '(미입력)';
+    return `${label} ${mean} (${measured.length}/3개 용기)`;
+  });
+  const block = document.createDocumentFragment();
+  block.append(table(headings, rows), element('p', `5일차 평균 발아율　${means.join('　·　')}`));
+  return block;
+}
+
+function buildReport() {
+  const letter = ['가', '나', '다'];
+  const place = byId('f_place');
+  const information = [
+    ['반 / 학번 / 이름', ['class', 'id', 'name'].map(key => fieldText(byId(`f_${key}`))).join(' / ')],
+    ['일자', fieldText(byId('f_date'))],
+    ...(place.value.trim() ? [['장소', fieldText(place)]] : []),
+    ['목표', spec.goal],
+    ['준비물', spec.materials],
+  ];
+  report.replaceChildren(
+    element('h2', `${spec.title} 활동 보고서`, 'r-head'),
+    table(null, information, 'r-info'),
+    element('h3', '1. 이론적 배경'),
+    ...spec.theory.map((item, index) => element('p', `${letter[index]}. ${item.before}${fieldText(theoryFields[index])}${item.after}`, 'r-hang')),
+    element('h3', '2. 실험하기'),
+    reportRecord(),
+    element('h3', '3. 결과 및 정리'),
+    ...spec.analysis.map((item, index) => {
+      const section = element('section', '', 'r-answer');
+      section.append(element('p', `${letter[index]}. ${item.label}`, 'r-hang'), element('p', fieldText(byId(`answer-${item.id}`)), 'r-txt'));
+      return section;
+    }),
+    element('p', `교과서 연계　${spec.source}`, 'r-source'),
+  );
+  const extra = byId('germination-extra');
+  if (extra?.value.trim()) {
+    const notes = element('section', '', 'r-answer');
+    notes.append(element('p', '추가 관찰 및 메모'), element('p', fieldText(extra), 'r-txt'));
+    report.lastElementChild.before(notes);
+  }
+}
+
+tabs.forEach((tab, index) => tab.addEventListener('click', () => goTo(index)));
+document.querySelector('.report-nav').addEventListener('keydown', event => {
+  const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!offset && !['Home', 'End'].includes(event.key)) return;
+  event.preventDefault();
+  goTo(offset ? (step + offset + tabs.length) % tabs.length : event.key === 'Home' ? 0 : tabs.length - 1, false);
+  tabs[step].focus();
+});
+byId('prev').addEventListener('click', () => goTo(step - 1));
+byId('next').addEventListener('click', () => goTo(step + 1));
+byId('check-theory').addEventListener('click', checkTheory);
+byId('reset').addEventListener('click', () => showDialog('활동지를 초기화할까요?', ['이 활동에 이 브라우저로 입력한 내용이 지워집니다.'], true));
+byId('dialog-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => {
+  if (!clearAfterDialog.length) return;
+  for (const field of clearAfterDialog) {
+    field.value = '';
+    field.classList.remove('incorrect');
+  }
+  clearAfterDialog[0].focus();
+  clearAfterDialog = [];
+  persist();
+});
+byId('confirm-reset').addEventListener('click', () => {
+  for (const field of fields) {
+    field.value = '';
+    field.classList.remove('correct', 'incorrect');
+  }
+  theoryPassed = false;
+  attempts = 0;
+  const activity = byId('activity');
+  activity.querySelectorAll('input[type=radio]').forEach(radio => { radio.checked = radio.defaultChecked; });
+  activity.querySelectorAll('select').forEach(field => { field.selectedIndex = Math.max(0, [...field.options].findIndex(option => option.defaultSelected)); });
+  activity.querySelectorAll('select, input[type=radio]:checked').forEach(field => field.dispatchEvent(new Event('change', { bubbles: true })));
+  activity.querySelectorAll('input[type=range]').forEach(field => {
+    field.value = field.defaultValue;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  activity.dispatchEvent(new Event('activity-reset'));
+  showNote(byId('theory-note'), '');
+  showNote(byId('pdf-note'), '');
+  refreshActivity();
+  persist();
+  updateProgress();
+  dialog.close();
+  goTo(0);
+});
+document.addEventListener('input', event => {
+  const {target} = event;
+  if (!target.matches('[data-save]')) return;
+  if (target.classList.contains('blank')) {
+    theoryPassed = false;
+    target.classList.remove('correct', 'incorrect');
+    showNote(byId('theory-note'), '수정한 답을 다시 확인해 주세요.');
+  }
+  persist();
+  updateProgress();
+});
+
+byId('pdf-btn').addEventListener('click', async () => {
+  const missing = checks().filter(([, done]) => !done).map(([message]) => message);
+  if (missing.length) {
+    showDialog('보고서에 필요한 입력', missing);
+    return;
+  }
+  const button = byId('pdf-btn');
+  button.disabled = true;
+  try {
+    const font = '"SJ Gyeonggi Batang"';
+    if (document.fonts) {
+      await Promise.all([document.fonts.load(`400 16px ${font}`), document.fonts.load(`700 16px ${font}`), document.fonts.ready]);
+    }
+    buildReport();
+    window.print();
+  } catch {
+    showNote(byId('pdf-note'), '보고서 글꼴을 불러오지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.', 'error');
+  } finally {
+    button.disabled = false;
+  }
+});
+window.addEventListener('beforeprint', buildReport);
+
+restore();
+updateProgress();
+goTo(0, false);
+
+  </script>
+</body>
+</html>

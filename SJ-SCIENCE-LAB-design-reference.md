@@ -2,7 +2,7 @@
 
 기준일: 2026-11-01
 
-기준: 현재 저장소의 메인 페이지, 퇴적암 활동 보고서, 사용자 확인을 마친 퇴적 구조 실험실.
+기준: 현재 저장소의 메인 페이지, 퇴적암 활동 보고서, 사용자 확인을 마친 퇴적 구조 시뮬레이션.
 
 이 문서는 다른 AI가 SJ SCIENCE LAB의 디자인을 이어서 작업하기 위한 독립적인 참고서다. 디자인을 새로 제안하기보다 아래 기준과 기존 화면을 재현한다. 기능을 수정할지는 사용자의 별도 요청에 따른다.
 
@@ -25,7 +25,7 @@
 |---|---|
 | 메인 화면·분류·검색·활동 카드 | [index.html](index.html) |
 | 일반 활동 보고서의 기준 | [퇴적암 관찰하기](reports/earth-science/geology/sedimentary-rocks/index.html) |
-| 간결한 3D 시뮬레이션 디자인의 기준 | [퇴적 구조 실험실](reports/earth-science/geology/sedimentary-structures/index.html) |
+| 간결한 3D 시뮬레이션 디자인의 기준 | [퇴적 구조 시뮬레이션](reports/earth-science/geology/sedimentary-structures/index.html) |
 | 도구·작업 기록이 많은 시뮬레이터 | [지질 단면도](reports/earth-science/geology/geo-section-lab/index.html) |
 | 채점·PDF·저장 등 보고서 구현 세부 규칙 | [design-guide.md](design-guide.md) |
 | 폴더 구조·메인 연결 방법 | [README.md](README.md) |
@@ -136,7 +136,7 @@ button, input, select, textarea { font-family: var(--sans); }
 | 지구과학 → 대기·해양 | `#6fb3e6` 파란색 | `rgba(111,179,230,.14)` |
 | 그 외 일반 보고서 | `#7dd3c8` 민트색 | `rgba(125,211,200,.14)` |
 
-퇴적 구조 실험실은 동일한 지질 포인트 색을 `--accent`·`--ochre`라는 변수로 사용한다. 변수명만 다르다는 이유로 동작 중인 코드와 변수를 전부 바꾸지 않는다. 해당 실험실의 보조 글자는 `#a8aeb9`, 조작 카드는 `#1c2027`, 3D 배경은 `#11171d`다.
+퇴적 구조 시뮬레이션은 동일한 지질 포인트 색을 `--accent`·`--ochre`라는 변수로 사용한다. 변수명만 다르다는 이유로 동작 중인 코드와 변수를 전부 바꾸지 않는다. 해당 시뮬레이션의 보조 글자는 `#a8aeb9`, 조작 카드는 `#1c2027`, 3D 배경은 `#11171d`다.
 
 보고서의 PDF 미리보기는 **흰 종이 배경·어두운 글자**를 유지한다. 화면용 다크 테마를 인쇄 영역에 적용하지 않는다.
 
@@ -146,7 +146,7 @@ button, input, select, textarea { font-family: var(--sans); }
 
 ```text
 [로고]  지구과학 탐구활동 (지질)
-        퇴적 구조 실험실
+        퇴적 구조 시뮬레이션
 ```
 
 | 항목 | PC | 700px 이하 |
@@ -176,7 +176,7 @@ button, input, select, textarea { font-family: var(--sans); }
 
 ### 시뮬레이션의 주제 선택 탭
 
-퇴적 구조 실험실에서 확인된 구성은 `사층리 / 점이층리 / 연흔 / 건열`이다.
+퇴적 구조 시뮬레이션에서 확인된 구성은 `사층리 / 점이층리 / 연흔 / 건열`이다.
 
 - 한 줄 배치, 최소 높이 44px.
 - PC: 안쪽 여백 10px 22px, 글자 .95rem.
@@ -187,7 +187,7 @@ button, input, select, textarea { font-family: var(--sans); }
 
 ## 7. 시뮬레이션 본문과 조작부
 
-퇴적 구조 실험실을 기준으로 한다.
+퇴적 구조 시뮬레이션을 기준으로 한다.
 
 - 최대 폭 1280px, 중앙 정렬. 일반 보고서는 최대 폭 1060px이다.
 - PC는 왼쪽 3D 화면·재생 조작, 오른쪽 지층 방향·단계 설명 패널.
@@ -262,7 +262,7 @@ reports/
 
 ```js
 {
-  name: '퇴적 구조 실험실',
+  name: '퇴적 구조 시뮬레이션',
   desc: '사층리·점이층리·연흔·건열의 형성 과정을 3D로 관찰하고 지층의 위아래를 판별해요',
   emoji: '🏜️',
   url: 'reports/earth-science/geology/sedimentary-structures/index.html'
@@ -290,7 +290,7 @@ reports/
 Linktree: https://linktr.ee/earth_sj
 ```
 
-메인·일반 보고서는 저작권 문구를 가운데, 링크를 오른쪽에 둔다. 퇴적 구조 실험실의 확인된 푸터는 문구 왼쪽·링크 오른쪽이다. 기존 페이지 수정 시 각 배치를 유지하고 모바일에서는 세로로 배치한다. 새 창 링크는 `rel="noopener"`를 사용한다.
+메인·일반 보고서는 저작권 문구를 가운데, 링크를 오른쪽에 둔다. 퇴적 구조 시뮬레이션의 확인된 푸터는 문구 왼쪽·링크 오른쪽이다. 기존 페이지 수정 시 각 배치를 유지하고 모바일에서는 세로로 배치한다. 새 창 링크는 `rel="noopener"`를 사용한다.
 
 ## 11. 전달 전 확인
 
