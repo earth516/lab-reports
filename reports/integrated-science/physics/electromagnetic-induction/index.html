@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>자석과 코일의 전자기 유도 · 활동 보고서</title>
-<link rel="preload" href="../../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
-/* 사이트 공통 글꼴: 경기천년바탕 Regular / Bold */
+/* 사이트 공통 글꼴: 강원교육모두 Regular / Bold */
 button,input,select,textarea{font-family:var(--sans)}
-@font-face{font-family:'SJ Gyeonggi Batang';src:url('../../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'SJ Gyeonggi Batang';src:url('../../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'SJ GangwonEdu';src:url('../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;size-adjust:110%}
+@font-face{font-family:'SJ GangwonEdu';src:url('../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;size-adjust:110%}
 :root{color-scheme:dark;
   --paper:#0c0e12; --surface:#171a20; --sunk:#1e222b;
   --ink:#e8eaee; --body:#b4b9c4; --faint:#8b909b;
@@ -19,7 +19,7 @@ button,input,select,textarea{font-family:var(--sans)}
   --sea:#7dd3c8; --sea-deep:#7dd3c8; --sea-soft:rgba(125,211,200,.14);
   --coral:#e06a5b;
 
-  --sans:'SJ Gyeonggi Batang','Batang','바탕',serif;
+  --sans:'SJ GangwonEdu','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
   --mono:var(--sans);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -294,10 +294,18 @@ header.brand-header .header-copy,header.brand-header .titles{min-width:0;flex:1}
 @media(max-width:700px){header.brand-header{padding-left:12px;gap:8px}.brand-mark{flex-basis:44px;width:44px;height:44px}.save-strip{padding:4px 12px}}
 @media print{.save-strip{display:none!important}}
 </style>
+<style id="sj-list-link-style">
+.sj-list-link{margin-left:auto;flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border:1px solid #2a2e37;border-radius:8px;background:#171a20;color:#e8eaee;font:inherit;font-size:14px;font-weight:400;line-height:1.3;letter-spacing:0;text-decoration:none;white-space:nowrap}
+.sj-list-link:hover{background:#22262b;border-color:#4a505c;color:#e8eaee}
+.sj-list-link:focus-visible{outline:2px solid #6fb3e6;outline-offset:3px}
+header:has(>.sj-list-link){display:flex;align-items:center}
+@media(max-width:620px){.sj-list-link{font-size:13px;padding:5px 8px}}
+@media print{.sj-list-link{display:none!important}}
+</style>
 </head>
 <body>
 <div class="sheet">
-<header class="top brand-header"><a class="brand-mark" href="../../../../index.html" aria-label="실험 보고서 목록으로"><img src="../../../../assets/images/sj-science-logo.png" alt="" width="128" height="124"></a><div class="header-copy"><div class="kicker">통합과학 탐구활동 (물리학)</div><h1>자석과 코일의 전자기 유도</h1></div></header>
+<header class="top brand-header"><a class="brand-mark" href="../../../../index.html" aria-label="실험 보고서 목록으로"><img src="../../../../assets/images/sj-science-logo.png" alt="" width="128" height="124"></a><div class="header-copy"><div class="kicker">통합과학 탐구활동 (물리학)</div><h1>자석과 코일의 전자기 유도</h1></div><a class="sj-list-link" href="../../../../index.html" aria-label="전체 활동 목록">활동 목록</a></header>
 <div class="save-strip"><span id="save-state" role="status" aria-live="polite" data-state="idle">입력하면 이 브라우저에 자동 저장됩니다</span></div>
 <nav aria-label="활동 단계">
 <button class="tab active" data-step="1"><span class="n">01</span>정보입력</button><button class="tab" data-step="2"><span class="n">02</span>활동안내</button><button class="tab" data-step="3"><span class="n">03</span>이론적 배경</button><button class="tab" data-step="4"><span class="n">04</span>실험하기</button><button class="tab" data-step="5"><span class="n">05</span>결과 및 정리</button><button class="tab" data-step="6"><span class="n">06</span>보고서</button>
@@ -687,8 +695,8 @@ const TOTAL = 6;
 // Wait for both real font faces before rasterizing charts and saved reports.
 async function sjWaitForReportFonts(){
  if(!document.fonts)return;
- const faces=await Promise.all([400,700].map(weight=>document.fonts.load(`${weight} 17px "SJ Gyeonggi Batang"`,'가나다라 ABC 0123')));
- if(faces.some(group=>group.length===0))throw new Error('경기천년바탕체를 불러오지 못했습니다. 새로고침 후 다시 저장해 주세요.');
+ const faces=await Promise.all([400,700].map(weight=>document.fonts.load(`${weight} 17px "SJ GangwonEdu"`,'가나다라 ABC 0123')));
+ if(faces.some(group=>group.length===0))throw new Error('강원교육모두체를 불러오지 못했습니다. 새로고침 후 다시 저장해 주세요.');
  await document.fonts.ready;
 }
 let step=1,records={},activeRun=null,completed=null,frame=0,idleTimer=0;
@@ -749,7 +757,7 @@ function drawChart(canvas,series,white=false){
  const x=canvas.getContext('2d');let w=canvas.width,h=canvas.height;
  if(!white){w=Math.max(260,Math.round(canvas.getBoundingClientRect().width||520));h=142;const ratio=Math.min(2,window.devicePixelRatio||1);canvas.width=w*ratio;canvas.height=h*ratio;x.setTransform(ratio,0,0,ratio,0,0);}
  const left=white?62:34,right=white?22:12,top=white?40:12,bottom=white?45:29,maxT=5,limit=2;
- x.fillStyle=white?'#fff':'#11171d';x.fillRect(0,0,w,h);x.font=`400 ${white?16:11}px "SJ Gyeonggi Batang", "Batang", serif`;const px=t=>left+t/maxT*(w-left-right),py=v=>top+(limit-v)/(2*limit)*(h-top-bottom);
+ x.fillStyle=white?'#fff':'#11171d';x.fillRect(0,0,w,h);x.font=`400 ${white?16:11}px "SJ GangwonEdu", "Malgun Gothic", sans-serif`;const px=t=>left+t/maxT*(w-left-right),py=v=>top+(limit-v)/(2*limit)*(h-top-bottom);
  for(const v of [-2,-1,0,1,2]){x.strokeStyle=white?'#ddd':'#2a3742';x.lineWidth=1;x.beginPath();x.moveTo(left,py(v));x.lineTo(w-right,py(v));x.stroke();x.fillStyle=white?'#34404a':'#b1c0cb';if(white||v%2===0)x.fillText(String(v),10,py(v)+4);}
  for(let t=0;t<=5;t++){x.fillStyle=white?'#34404a':'#b1c0cb';x.fillText(String(t),px(t)-4,h-14);}x.fillText(white?'시간 (초)':'초',w-(white?95:18),h-1);if(white)x.fillText('전류 상대값',left,22);
  series.forEach((s,i)=>{x.strokeStyle=s.color;x.lineWidth=white?3:2;x.beginPath();s.points.forEach(([t,v],j)=>j?x.lineTo(px(t),py(v)):x.moveTo(px(t),py(v)));x.stroke();if(white){x.fillStyle=s.color;x.fillText(s.label,left+140+i*185,22);}});
@@ -794,7 +802,7 @@ $('disp_goal').textContent=FIXED_GOAL;$('disp_materials').textContent=FIXED_MATE
 const raw=new URLSearchParams(location.search).get('link')||DEFAULT_SUBMIT_URL;try{if(raw){const u=new URL(raw);if(/^https?:$/.test(u.protocol)){const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener';a.className='submit';a.textContent='저장한 PDF 제출하러 가기 →';$('link-area').append(a);}}}catch{}
 window.addEventListener('resize',()=>{if(step===4&&$('graph-panel').open)drawLiveChart();});prepare();renderRecords();updateCounters();render();sjInit();
 sjWaitForReportFonts().then(()=>{if(step===4)drawLiveChart();if(step===TOTAL)buildReport();}).catch(()=>{
- sjNotice('sj-font-note','경기천년바탕체를 불러오지 못해 기본 글꼴로 표시하고 있습니다. 새로고침해 주세요.',true);
+ sjNotice('sj-font-note','강원교육모두체를 불러오지 못해 기본 글꼴로 표시하고 있습니다. 새로고침해 주세요.',true);
 });
 });
 

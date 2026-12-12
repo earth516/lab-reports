@@ -1,4 +1,12 @@
-<!doctype html><html lang="ko" data-theme="dark"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="ko" data-theme="dark"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="sj-list-link-style">
+.sj-list-link{margin-left:auto;flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border:1px solid #2a2e37;border-radius:8px;background:#171a20;color:#e8eaee;font:inherit;font-size:14px;font-weight:400;line-height:1.3;letter-spacing:0;text-decoration:none;white-space:nowrap}
+.sj-list-link:hover{background:#22262b;border-color:#4a505c;color:#e8eaee}
+.sj-list-link:focus-visible{outline:2px solid #6fb3e6;outline-offset:3px}
+header:has(>.sj-list-link){display:flex;align-items:center}
+@media(max-width:620px){.sj-list-link{font-size:13px;padding:5px 8px}}
+@media print{.sj-list-link{display:none!important}}
+</style>
+</head><body>
 <title>퇴적 구조 시뮬레이션</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -7,7 +15,7 @@
   --bg:#EDF0EC; --surface:#F8FAF7; --ink:#1E2422; --muted:#59645F; --line:#D0D6CF;
   --accent:#1D6579; --accent-ink:#FFFFFF; --ochre:#C0861F; --vp:#E2E7E1; --grid:rgba(30,60,55,.07);
   --lbl-bg:rgba(250,251,248,.94); --good:#2F7D4F; --bad:#B4432F;
-  --f-display:'SJ Gyeonggi Batang','Batang','바탕',serif;
+  --f-display:'SJ GangwonEdu','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
   --f-body:var(--f-display);
   --f-mono:var(--f-display);
 }
@@ -176,17 +184,17 @@ tbody tr:last-child>*{border-bottom:0}
 </style>
 
 
-<link rel="preload" href="../../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <style id="sj-site-style">
 /* SJ 공통 디자인: 원본 시뮬레이션과 조작 기능 유지. */
-@font-face{font-family:'SJ Gyeonggi Batang';src:url('../../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:'SJ Gyeonggi Batang';src:url('../../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'SJ GangwonEdu';src:url('../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;size-adjust:110%}
+@font-face{font-family:'SJ GangwonEdu';src:url('../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap;size-adjust:110%}
 :root[data-theme="dark"]{
  --bg:#0c0e12;--surface:#171a20;--ink:#e8eaee;--muted:#a8aeb9;--line:#2a2e37;
  --accent:#e0913e;--accent-ink:#16100a;--ochre:#e0913e;--vp:#11171d;--grid:rgba(170,185,205,.045);
  --lbl-bg:rgba(23,26,32,.95);--good:#8dd4b2;--bad:#f49a8f;
- --f-display:'SJ Gyeonggi Batang','Batang','바탕',serif;
+ --f-display:'SJ GangwonEdu','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
  --f-body:var(--f-display);--f-mono:var(--f-display);color-scheme:dark;
 }
 body{padding:0;background:var(--bg);font-family:var(--f-body);font-size:16px;line-height:1.75;letter-spacing:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -229,13 +237,13 @@ thead th{font-size:13px;letter-spacing:0}table{font-size:14px;line-height:1.8}tb
 <div class="wrap">
   <header class="masthead">
     <div class="brand">
-      <div class="sj-mark"><img src="../../../../assets/images/sj-science-logo.png" alt="SJ SCIENCE LAB 로고" width="128" height="124"></div>
+      <a class="sj-mark" href="../../../../index.html" aria-label="실험 보고서 목록으로"><img src="../../../../assets/images/sj-science-logo.png" alt="SJ SCIENCE LAB 로고" width="128" height="124"></a>
       <div>
         <p class="eyebrow">지구과학 탐구활동 (지질)</p>
         <h1>퇴적 구조 시뮬레이션</h1>
       </div>
     </div>
-  </header>
+  <a class="sj-list-link" href="../../../../index.html" aria-label="전체 활동 목록">활동 목록</a></header>
 
   <nav class="tabs" role="tablist" aria-label="퇴적 구조 선택">
     <button class="tab" role="tab" id="tab-cross" data-key="cross" aria-selected="true"><span class="t-ko">사층리</span><span class="t-en">CROSS-BEDDING</span><span class="t-env">사막 · 하천 · 삼각주</span></button>

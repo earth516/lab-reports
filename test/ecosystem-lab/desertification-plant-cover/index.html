@@ -6,30 +6,32 @@
   <title>가뭄을 겪은 땅의 식생 회복 모의실험하기 · 활동 보고서</title>
   <script>
     if (location.protocol !== 'file:') {
-      for (const weight of ['Regular', 'Bold']) {
+      for (const weight of ['Light', 'Bold']) {
         const preload = document.createElement('link');
         preload.rel = 'preload';
         preload.as = 'font';
         preload.type = 'font/woff2';
         preload.crossOrigin = 'anonymous';
-        preload.href = '../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-' + weight + '.woff2';
+        preload.href = '../../../assets/fonts/gangwon-edu/GangwonEduAll-' + weight + '.woff2';
         document.head.append(preload);
       }
     }
   </script>
   <style>
 @font-face {
-  font-family: 'SJ Gyeonggi Batang';
-  src: url('../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Regular.woff2') format('woff2');
+  font-family: 'SJ GangwonEdu';
+  src: url('../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
+  size-adjust:110%;
 }
 
 @font-face {
-  font-family: 'SJ Gyeonggi Batang';
-  src: url('../../../assets/fonts/gyeonggi-batang/GyeonggiBatang-Bold.woff2') format('woff2');
+  font-family: 'SJ GangwonEdu';
+  src: url('../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
+  size-adjust:110%;
 }
 
 :root {
@@ -44,7 +46,7 @@
   --sea: #7dd3c8;
   --sea-soft: rgba(125, 211, 200, .12);
   --coral: #ff9587;
-  --sans: 'SJ Gyeonggi Batang', Batang, serif;
+  --sans: 'SJ GangwonEdu', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.75;
@@ -387,13 +389,21 @@ dialog .controls{justify-content:flex-end;margin-bottom:0}
 }
 
   </style>
+<style id="sj-list-link-style">
+.sj-list-link{margin-left:auto;flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border:1px solid #2a2e37;border-radius:8px;background:#171a20;color:#e8eaee;font:inherit;font-size:14px;font-weight:400;line-height:1.3;letter-spacing:0;text-decoration:none;white-space:nowrap}
+.sj-list-link:hover{background:#22262b;border-color:#4a505c;color:#e8eaee}
+.sj-list-link:focus-visible{outline:2px solid #6fb3e6;outline-offset:3px}
+header:has(>.sj-list-link){display:flex;align-items:center}
+@media(max-width:620px){.sj-list-link{font-size:13px;padding:5px 8px}}
+@media print{.sj-list-link{display:none!important}}
+</style>
 </head>
 <body>
   <div class="sheet">
     <header class="top">
-      <a class="brand" href="../index.html" aria-label="생태계 탐구활동 목록"><img src="../../../assets/images/sj-science-logo.png" width="52" height="50" alt=""></a>
+      <a class="brand" href="../../../index.html" aria-label="실험 보고서 목록으로"><img src="../../../assets/images/sj-science-logo.png" width="52" height="50" alt=""></a>
       <div><p class="subject">통합과학 탐구활동 (생명과학)</p><h1>가뭄을 겪은 땅의 식생 회복 모의실험하기</h1><p class="status" id="save-note" role="status"></p></div>
-    </header>
+    <a class="sj-list-link" href="../../../index.html" aria-label="전체 활동 목록">활동 목록</a></header>
     <nav class="report-nav" role="tablist" aria-label="탐구 보고서 작성 단계">
       <button type="button" class="tab" id="tab-1" role="tab" aria-controls="step-1" aria-selected="true" tabindex="0"><span class="n" aria-hidden="true">01</span>정보입력</button>
       <button type="button" class="tab" id="tab-2" role="tab" aria-controls="step-2" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">02</span>활동안내</button>
@@ -960,7 +970,7 @@ byId('pdf-btn').addEventListener('click', async () => {
   const button = byId('pdf-btn');
   button.disabled = true;
   try {
-    const font = '"SJ Gyeonggi Batang"';
+    const font = '"SJ GangwonEdu"';
     if (document.fonts) {
       await Promise.all([document.fonts.load(`400 16px ${font}`), document.fonts.load(`700 16px ${font}`), document.fonts.ready]);
     }

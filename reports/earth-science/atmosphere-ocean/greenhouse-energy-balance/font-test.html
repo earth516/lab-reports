@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101216">
+  <link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <title>[글꼴 테스트] 온실효과와 지구 열수지 시뮬레이션 · SJ SCIENCE LAB</title>
+  <style>
+    @font-face{font-family:'SJ GangwonEdu';src:url("../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2") format("woff2");font-weight:400;font-display:swap;size-adjust:110%}
+    @font-face{font-family:'SJ GangwonEdu';src:url("../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2") format("woff2");font-weight:600 900;font-display:swap;size-adjust:110%}
+    :root{color-scheme:dark;--ink:#e8eaee;--muted:#b4b9c4;--line:#2a2e37;--panel:#171a20;--blue:#6fb3e6;--amber:#ffcb72;--coral:#ff9687;font-family:'SJ GangwonEdu','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:17px;background:#0c0e12;color:var(--ink)}
+    *{box-sizing:border-box}
+    body{margin:0;word-break:keep-all;overflow-wrap:break-word;line-height:1.65}
+    button,select,input{font:inherit}
+    button,a,input,select{-webkit-tap-highlight-color:transparent}
+    button{cursor:pointer}
+    :focus-visible{outline:3px solid #6fb3e6;outline-offset:3px}
+    [hidden]{display:none!important}
+    .site-width{max-width:1280px;margin-inline:auto;padding-inline:clamp(15px,3.2vw,42px)}
+    .masthead{background:#101216;border-bottom:1px solid var(--line)}
+    .masthead-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:108px;padding-block:1.2rem}
+    .mast-brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .mast-logo{display:flex;flex:0 0 52px;width:52px;height:52px;border-radius:12px}.mast-logo img{display:block;width:100%;height:auto}.mast-logo:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+    .mast-brand p,.mast-brand h1{margin:0}
+    .mast-brand p{font-size:.9rem;font-weight:600;letter-spacing:-.01em;color:var(--blue);margin-bottom:.15rem}
+    .mast-brand h1{font-size:1.4rem;font-weight:700;line-height:1.4;letter-spacing:-.03em;color:#fff}
+    .list-link,.chapter-move{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--panel);padding:8px 14px;font-size:14px;min-height:42px}
+    .list-link:hover,.chapter-move:hover{background:#22262b;border-color:#4a505c}
+    .chapter-nav{background:#1e222b;border-bottom:1px solid var(--line)}
+    .chapter-tabs{display:flex;gap:4px}
+    .chapter-tab{display:flex;align-items:baseline;gap:.6rem;padding:1rem 1.2rem;min-height:48px;background:transparent;color:#b4b9c4;border:0;border-bottom:2px solid transparent;font-size:.95rem;font-weight:600;letter-spacing:-.01em;transition:.16s}
+    .chapter-tab[aria-selected="true"]{background:var(--panel);border-bottom-color:var(--blue);color:var(--blue);font-weight:700}
+    .chapter-tab:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+    .tab-num,.section-count{font-family:inherit;font-size:.86em;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+    .tab-num{font-size:.82em;font-weight:500;color:var(--ink);opacity:1}
+    .chapter-body{padding-block:24px 18px}
+    .section-intro{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+    .section-count{color:var(--blue);border-right:1px solid #535a67;padding-right:12px;white-space:nowrap}
+    .section-intro h2{font-size:clamp(20px,2.25vw,30px);margin:0;line-height:1.45;letter-spacing:-.025em}
+    .chapter-linking-question{margin:-7px 0 16px;color:var(--muted);font-size:14px}
+    .reference-tools{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px;margin:-5px 0 15px}
+    .reference-tools .chapter-linking-question{flex:1 1 420px;margin:0}
+    .reference-button{font:inherit;font-size:14px;color:#e2e5ea;border:1px solid #535a67;background:#202329;border-radius:7px;padding:6px 12px}
+    .reference-button:hover{background:#263644}
+    .reference-dialog{width:min(1240px,96vw);max-height:95dvh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+    .reference-dialog::backdrop{background:rgb(3 9 17 / .84)}
+    .reference-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 16px}
+    .reference-header h3{font-size:17px;margin:0}.reference-dialog img{display:block;width:100%;height:auto;max-height:calc(94dvh - 68px);object-fit:contain;background:#fff}
+    .chapter-pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
+    .chapter-move.next{margin-left:auto;background:rgba(111,179,230,.14);border-color:rgba(111,179,230,.55);color:#e8eaee}
+    .site-footer{border-top:1px solid var(--line);margin-top:10px;color:var(--muted);font-size:13px}
+    .site-footer .site-width{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:18px}
+    .site-footer p{margin:0;line-height:1.6}
+    .site-footer a{color:var(--muted);text-underline-offset:3px;margin-left:14px}
+    @media(max-width:620px){
+      .masthead-inner{min-height:76px;gap:6px}.mast-brand{gap:8px}.mast-logo{flex-basis:44px;width:44px;height:44px}.mast-brand p{font-size:.78rem}
+      .mast-brand h1{font-size:1.1rem}.list-link{font-size:13px;padding:5px 8px;white-space:nowrap;min-height:42px}
+      .chapter-tabs{gap:0;padding-inline:6px}.chapter-tab{padding:10px 4px;flex:1;justify-content:center;gap:4px;font-size:.84rem}
+      .chapter-body{padding-block:18px 12px}.section-intro{gap:8px}.section-count{font-size:12px;padding-right:8px}
+      .section-intro h2{font-size:19px}.site-footer a{margin:0 12px 0 0}
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="site-width masthead-inner">
+      <div class="mast-brand">
+        <a class="mast-logo" href="../../../../index.html" aria-label="실험 보고서 목록으로"><img src="../../../../assets/images/sj-science-logo.png" alt="" width="128" height="124"></a>
+        <div><p>지구과학 탐구활동 (대기·해양)</p><h1>온실효과와 지구 열수지 시뮬레이션</h1></div>
+      </div>
+      <a class="list-link" href="../../../../index.html" aria-label="전체 활동 목록">활동 목록</a>
+    </div>
+  </header>
+  <nav class="chapter-nav" aria-label="챕터 선택">
+    <div class="site-width chapter-tabs" role="tablist" aria-label="시뮬레이션 챕터">
+      <button class="chapter-tab" type="button" role="tab" id="tab-atmosphere" aria-controls="panel-atmosphere" aria-selected="true"><span class="tab-num">01</span> 대기의 역할</button>
+      <button class="chapter-tab" type="button" role="tab" id="tab-experiment" aria-controls="panel-experiment" aria-selected="false" tabindex="-1"><span class="tab-num">02</span> 온실효과 실험</button>
+      <button class="chapter-tab" type="button" role="tab" id="tab-budget" aria-controls="panel-budget" aria-selected="false" tabindex="-1"><span class="tab-num">03</span> 지구 열수지</button>
+    </div>
+  </nav>
+  <main class="site-width chapter-body">
+    <noscript>시뮬레이션을 실행하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+    <section role="tabpanel" id="panel-atmosphere" aria-labelledby="tab-atmosphere">
+      <div class="section-intro"><span class="section-count">01 / 03</span><h2>대기가 생기면 지표의 온도는 어떻게 달라질까?</h2></div>
+      <div id="atmosphere"></div>
+    </section>
+    <section role="tabpanel" id="panel-experiment" aria-labelledby="tab-experiment" hidden>
+      <div class="section-intro"><span class="section-count">02 / 03</span><h2>두 페트병의 온도는 어떻게 달라질까?</h2></div>
+      <div id="experiment"></div>
+    </section>
+    <section role="tabpanel" id="panel-budget" aria-labelledby="tab-budget" hidden>
+      <div class="section-intro"><span class="section-count">03 / 03</span><h2>지구가 받은 에너지는 어디로 갈까?</h2></div>
+      <div class="reference-tools">
+        <p class="chapter-linking-question">페트병의 온도가 일정해진 ㄴ 구간을 떠올려 보세요. 이 열평형 모형에서는 어떤 에너지들이 서로 균형을 이룰까요?</p>
+        <button class="reference-button" id="open-reference" type="button" aria-haspopup="dialog">참고 그림 보기</button>
+      </div>
+      <dialog class="reference-dialog" aria-labelledby="reference-heading">
+        <div class="reference-header"><h3 id="reference-heading">지구의 열수지 평형</h3><form method="dialog"><button class="reference-button" autofocus>닫기</button></form></div>
+        <img src="budget-reference.webp" alt="제공 자료의 열수지 그림. 태양 복사 100 중 30은 반사되고 70은 흡수된다. 우주로 나가는 지구 복사 70은 대기의 창을 통과한 4와 대기·구름이 방출한 66의 합이다.">
+      </dialog>
+      <div id="budget"></div>
+    </section>
+    <nav class="chapter-pager" aria-label="챕터 이동">
+      <button class="chapter-move previous" type="button" hidden></button>
+      <button class="chapter-move next" type="button"></button>
+    </nav>
+  </main>
+  <footer class="site-footer"><div class="site-width"><p>© 교사 이상준. All rights reserved.<br>오류제보/문의: cepheid@kakao.com</p><div><a href="https://www.youtube.com/@science_earth" target="_blank" rel="noopener">유튜브</a><a href="https://linktr.ee/earth_sj" target="_blank" rel="noopener">Linktree</a></div></div></footer>
+  <script src="atmosphere.js"></script>
+  <script src="experiment.js"></script>
+  <script src="budget.js"></script>
+  <script>
+    (() => {
+      const chapters = ['atmosphere', 'experiment', 'budget'];
+      const names = ['대기의 역할', '온실효과 실험', '지구 열수지'];
+      const tabs = Array.from(document.querySelectorAll('.chapter-tab'));
+      const previous = document.querySelector('.chapter-move.previous');
+      const next = document.querySelector('.chapter-move.next');
+      const reference = document.querySelector('.reference-dialog');
+      const openReference = document.getElementById('open-reference');
+      openReference.addEventListener('click', () => reference.showModal());
+      reference.addEventListener('close', () => openReference.focus({preventScroll:true}));
+      reference.addEventListener('click', event => {
+        if (event.target !== reference) return;
+        const r = reference.getBoundingClientRect();
+        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) reference.close();
+      });
+      let active = -1;
+      function show(index) {
+        if (active === index) return;
+        // Browser history can switch chapters even while a modal is open.
+        if (active >= 0) {
+          const panel = document.getElementById(tabs[active].getAttribute('aria-controls'));
+          panel.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
+        }
+        active = index;
+        tabs.forEach((tab, i) => {
+          tab.setAttribute('aria-selected', String(i === index));
+          tab.tabIndex = i === index ? 0 : -1;
+          document.getElementById(tab.getAttribute('aria-controls')).hidden = i !== index;
+        });
+        previous.hidden = index === 0;
+        next.hidden = index === chapters.length - 1;
+        previous.textContent = previous.hidden ? '' : '← ' + names[index - 1];
+        next.textContent = next.hidden ? '' : names[index + 1] + ' →';
+        document.dispatchEvent(new CustomEvent('chapterchange', { detail: { id: chapters[index] } }));
+      }
+      function navigate(index, focus = false) {
+        if (index < 0 || index >= chapters.length) return;
+        const hash = '#chapter-' + chapters[index];
+        if (location.hash !== hash) location.hash = hash;
+        show(index);
+        if (focus) {
+          tabs[index].focus({preventScroll:true});
+          document.querySelector('.chapter-nav').scrollIntoView({block:'start'});
+        }
+      }
+      function fromHash() {
+        const index = chapters.indexOf(location.hash.replace(/^#(?:chapter-)?/, ''));
+        show(index < 0 ? 0 : index);
+      }
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => navigate(i));
+        tab.addEventListener('keydown', e => {
+          const destination = {ArrowLeft:(i + 2) % 3,ArrowRight:(i + 1) % 3,Home:0,End:2}[e.key];
+          if (destination === undefined) return;
+          e.preventDefault();
+          navigate(destination);
+          tabs[destination].focus();
+        });
+      });
+      previous.addEventListener('click', () => navigate(active - 1, true));
+      next.addEventListener('click', () => navigate(active + 1, true));
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
+  </script>
+</body>
+</html>
