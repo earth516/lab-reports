@@ -1,0 +1,9 @@
+/* Pretendard (SIL OFL 1.1) — 실험 페이지 공용 글꼴.
+   *-core: 한글 2,350자(KS X 1001)·영문·숫자·기호와 실험 페이지에 쓰인 글자.
+   *-extra: 나머지 한글·문자. 화면에 해당 글자가 나올 때만 내려받는다. */
+@font-face{font-family:'SJ Pretendard';src:url('Pretendard-Regular-extra.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+100-20F0,U+2303-2423,U+2600-266A,U+2717,U+2756-2E18,U+3041-321C,U+3380-F6C3,U+FE20-1F189,U+1F850-1F852,U+F0000-F0002}
+@font-face{font-family:'SJ Pretendard';src:url('Pretendard-Regular-core.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+20-21B5,U+21BA-221A,U+221E-222B,U+2248-24FF,U+25A0-25B7,U+25BA-25BD,U+25C0-25EF,U+26A0,U+2713,U+3000-301F,U+3131-318D,U+AC00-D79D,U+FF01-FF5E}
+@font-face{font-family:'SJ Pretendard';src:url('Pretendard-SemiBold-extra.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+100-20F0,U+2303-2423,U+2600-266A,U+2717,U+2756-2E18,U+3041-321C,U+3380-F6C3,U+FE20-1F189,U+1F850-1F852,U+F0000-F0002}
+@font-face{font-family:'SJ Pretendard';src:url('Pretendard-SemiBold-core.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+20-21B5,U+21BA-221A,U+221E-222B,U+2248-24FF,U+25A0-25B7,U+25BA-25BD,U+25C0-25EF,U+26A0,U+2713,U+3000-301F,U+3131-318D,U+AC00-D79D,U+FF01-FF5E}
+@font-face{font-family:'SJ Pretendard';src:url('Pretendard-Bold-extra.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+100-20F0,U+2303-2423,U+2600-266A,U+2717,U+2756-2E18,U+3041-321C,U+3380-F6C3,U+FE20-1F189,U+1F850-1F852,U+F0000-F0002}
+@font-face{font-family:'SJ Pretendard';src:url('Pretendard-Bold-core.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+20-21B5,U+21BA-221A,U+221E-222B,U+2248-24FF,U+25A0-25B7,U+25BA-25BD,U+25C0-25EF,U+26A0,U+2713,U+3000-301F,U+3131-318D,U+AC00-D79D,U+FF01-FF5E}

@@ -5,14 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>퇴적암 관찰하기 · 활동 보고서</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/pretendard/Pretendard-Regular-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/pretendard/Pretendard-Bold-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/fonts/pretendard/pretendard.css">
 <style>
-/* 사이트 공통 글꼴: 강원교육모두 Regular / Bold */
+/* 사이트 공통 글꼴: Pretendard Regular / SemiBold / Bold (assets/fonts/pretendard/pretendard.css) */
 button,input,select,textarea{font-family:var(--sans)}
-@font-face{font-family:'SJ GangwonEdu';src:url('../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;size-adjust:110%}
-@font-face{font-family:'SJ GangwonEdu';src:url('../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;size-adjust:110%}
-
 :root{color-scheme:dark;
   --paper:#0c0e12; --surface:#171a20; --sunk:#1e222b;
   --ink:#e8eaee; --body:#b4b9c4; --faint:#8b909b;
@@ -20,7 +18,7 @@ button,input,select,textarea{font-family:var(--sans)}
   --sea:#e0913e; --sea-deep:#e0913e; --sea-soft:rgba(224,145,62,.14);
   --coral:#e06a5b;
 
-  --sans:'SJ GangwonEdu','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  --sans:'SJ Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
   --mono:var(--sans);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -887,8 +885,8 @@ async function sjWaitForImages(report) {
 // Wait for both real font faces before rasterizing charts and saved reports.
 async function sjWaitForReportFonts(){
  if(!document.fonts)return;
- const faces=await Promise.all([400,700].map(weight=>document.fonts.load(`${weight} 17px "SJ GangwonEdu"`,'가나다라 ABC 0123')));
- if(faces.some(group=>group.length===0))throw new Error('강원교육모두체를 불러오지 못했습니다. 새로고침 후 다시 저장해 주세요.');
+ const faces=await Promise.all([400,700].map(weight=>document.fonts.load(`${weight} 17px "SJ Pretendard"`,'ABC 0123')));
+ if(faces.some(group=>group.length===0))throw new Error('Pretendard를 불러오지 못했습니다. 새로고침 후 다시 저장해 주세요.');
  await document.fonts.ready;
 }
 
@@ -1392,7 +1390,7 @@ render();
 sjInit();
 sjWaitForReportFonts().then(()=>{
   if(document.querySelector('section.step.active #report, section.step.on #report'))buildReport();
-}).catch(()=>sjNotice('sj-font-note','강원교육모두체를 불러오지 못해 기본 글꼴로 표시하고 있습니다. 새로고침해 주세요.',true));
+}).catch(()=>sjNotice('sj-font-note','Pretendard를 불러오지 못해 기본 글꼴로 표시하고 있습니다. 새로고침해 주세요.',true));
 
 });
 </script>

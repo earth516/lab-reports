@@ -5,14 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>심층 순환의 발생 원리 추론하기 · 활동 보고서</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/pretendard/Pretendard-Regular-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/pretendard/Pretendard-Bold-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/fonts/pretendard/pretendard.css">
 <style>
-/* 사이트 공통 글꼴: 강원교육모두 Regular / Bold */
+/* 사이트 공통 글꼴: Pretendard Regular / SemiBold / Bold (assets/fonts/pretendard/pretendard.css) */
 button,input,select,textarea{font-family:var(--sans)}
-@font-face{font-family:'SJ GangwonEdu';src:url('../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;size-adjust:110%}
-@font-face{font-family:'SJ GangwonEdu';src:url('../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;size-adjust:110%}
-
 :root{color-scheme:dark;
   --paper:#0c0e12; --surface:#171a20; --sunk:#1e222b;
   --ink:#e8eaee; --body:#b4b9c4; --faint:#8b909b;
@@ -22,7 +20,7 @@ button,input,select,textarea{font-family:var(--sans)}
   --coral:#e06a5b; --blue:#7dd3c8;
   --grid:#eeeeee; --grid-major:#cfcfcf;
 
-  --sans:'SJ GangwonEdu','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  --sans:'SJ Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
   --mono:var(--sans);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -887,8 +885,8 @@ async function sjWaitForImages(report) {
 // Wait for both real font faces before rasterizing charts and saved reports.
 async function sjWaitForReportFonts(){
  if(!document.fonts)return;
- const faces=await Promise.all([400,700].map(weight=>document.fonts.load(`${weight} 17px "SJ GangwonEdu"`,'가나다라 ABC 0123')));
- if(faces.some(group=>group.length===0))throw new Error('강원교육모두체를 불러오지 못했습니다. 새로고침 후 다시 저장해 주세요.');
+ const faces=await Promise.all([400,700].map(weight=>document.fonts.load(`${weight} 17px "SJ Pretendard"`,'ABC 0123')));
+ if(faces.some(group=>group.length===0))throw new Error('Pretendard를 불러오지 못했습니다. 새로고침 후 다시 저장해 주세요.');
  await document.fonts.ready;
 }
 
@@ -1126,7 +1124,7 @@ const drawTS = () => {
   ctx.stroke();
 
   if (!complete) {
-    ctx.fillStyle = C.faint; ctx.font = '16px SJ GangwonEdu, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = C.faint; ctx.font = '16px SJ Pretendard, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('수온과 염분을 입력하면 점이 찍힙니다', P.l + px/2, P.t + py/2);
     ctx.strokeStyle = C.pencil; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(P.l, P.t); ctx.lineTo(P.l, P.t+py); ctx.lineTo(P.l+px, P.t+py); ctx.stroke();
@@ -1152,7 +1150,7 @@ const drawTS = () => {
 
   ctx.save();
   ctx.beginPath(); ctx.rect(P.l, P.t, px, py); ctx.clip();
-  ctx.font = '13px SJ GangwonEdu, sans-serif';
+  ctx.font = '13px SJ Pretendard, sans-serif';
   for (let r = Math.ceil(rMin/stp)*stp; r <= rMax; r += stp) {
     const pts = [];
     for (let i = 0; i <= 120; i++) {
@@ -1184,13 +1182,13 @@ const drawTS = () => {
   ctx.moveTo(P.l, P.t); ctx.lineTo(P.l, P.t + py); ctx.lineTo(P.l + px, P.t + py);
   ctx.stroke();
 
-  ctx.fillStyle = C.pencil; ctx.font = '13px SJ GangwonEdu, sans-serif';
+  ctx.fillStyle = C.pencil; ctx.font = '13px SJ Pretendard, sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   for (let i = 0; i <= 5; i++) { const s = S0 + (S1-S0)*i/5; ctx.fillText(s.toFixed(1), X(s), P.t + py + 8); }
   ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
   for (let i = 0; i <= 5; i++) { const t = T0 + (T1-T0)*i/5; ctx.fillText(t.toFixed(1), P.l - 10, Y(t)); }
 
-  ctx.fillStyle = C.pencil; ctx.font = '600 14px SJ GangwonEdu, sans-serif';
+  ctx.fillStyle = C.pencil; ctx.font = '600 14px SJ Pretendard, sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   ctx.fillText('염분 (psu)', P.l + px/2, H - 24);
   ctx.save(); ctx.translate(18, P.t + py/2); ctx.rotate(-Math.PI/2);
@@ -1213,7 +1211,7 @@ const drawTS = () => {
     else { ctx.arc(x, y, r, 0, Math.PI*2); }
     if (m.fill) { ctx.fillStyle = C.ink; ctx.fill(); }
     else { ctx.fillStyle = C.paper; ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.8; ctx.stroke(); }
-    ctx.fillStyle = C.ink; ctx.font = '13px SJ GangwonEdu, sans-serif';
+    ctx.fillStyle = C.ink; ctx.font = '13px SJ Pretendard, sans-serif';
     ctx.fillText(m.name, x + 10, y - 12);
   });
 };
@@ -1249,7 +1247,7 @@ const drawPracticeTS = () => {
 
   ctx.save();
   ctx.beginPath(); ctx.rect(P.l, P.t, px, py); ctx.clip();
-  ctx.font = '13px SJ GangwonEdu, sans-serif';
+  ctx.font = '13px SJ Pretendard, sans-serif';
   for (let r = Math.ceil(rMin/stp)*stp; r <= rMax; r += stp) {
     const pts = [];
     for (let i = 0; i <= 120; i++) {
@@ -1281,13 +1279,13 @@ const drawPracticeTS = () => {
   ctx.moveTo(P.l, P.t); ctx.lineTo(P.l, P.t + py); ctx.lineTo(P.l + px, P.t + py);
   ctx.stroke();
 
-  ctx.fillStyle = C.pencil; ctx.font = '13px SJ GangwonEdu, sans-serif';
+  ctx.fillStyle = C.pencil; ctx.font = '13px SJ Pretendard, sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   S_TICKS.forEach(s => ctx.fillText(s.toFixed(0), X(s), P.t + py + 8));
   ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
   T_TICKS.forEach(t => ctx.fillText(t.toFixed(0), P.l - 10, Y(t)));
 
-  ctx.fillStyle = C.pencil; ctx.font = '600 14px SJ GangwonEdu, sans-serif';
+  ctx.fillStyle = C.pencil; ctx.font = '600 14px SJ Pretendard, sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   ctx.fillText('염분 (psu)', P.l + px/2, H - 24);
   ctx.save(); ctx.translate(18, P.t + py/2); ctx.rotate(-Math.PI/2);
@@ -1309,7 +1307,7 @@ const drawPracticeTS = () => {
     const x = X(p.s), y = Y(p.t);
     ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI*2);
     ctx.fillStyle = C.ink; ctx.fill();
-    ctx.fillStyle = C.ink; ctx.font = 'bold 15px SJ GangwonEdu, sans-serif';
+    ctx.fillStyle = C.ink; ctx.font = 'bold 15px SJ Pretendard, sans-serif';
     ctx.fillText(label, x + 12, y - 13);
   });
 };
@@ -1525,7 +1523,7 @@ sjInit();
 sjWaitForReportFonts().then(()=>{
   drawTS();drawPracticeTS();
   if(document.querySelector('section.step.active #report, section.step.on #report'))buildReport();
-}).catch(()=>sjNotice('sj-font-note','강원교육모두체를 불러오지 못해 기본 글꼴로 표시하고 있습니다. 새로고침해 주세요.',true));
+}).catch(()=>sjNotice('sj-font-note','Pretendard를 불러오지 못해 기본 글꼴로 표시하고 있습니다. 새로고침해 주세요.',true));
 
 });
 </script>

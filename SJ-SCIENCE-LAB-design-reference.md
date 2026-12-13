@@ -9,7 +9,7 @@
 ## 1. 가장 먼저 지킬 기준
 
 - 어두운 배경, 얇은 테두리, 차분한 분야별 포인트 색을 사용한다.
-- **메인은 Pretendard(프리텐다드)**, **실험·보고서 페이지는 강원교육모두체(Light·Bold)**를 사용한다. 각 페이지의 제목·본문·버튼·입력란에 해당 글꼴을 일관되게 적용한다.
+- **메인은 Pretendard(프리텐다드)**, **실험·보고서 페이지도 Pretendard**(저장소에 올린 파일, Regular·SemiBold·Bold)를 사용한다. 각 페이지의 제목·본문·버튼·입력란에 해당 글꼴을 일관되게 적용한다.
 - 실험 페이지 제목바는 **로고 + 분류 문구 + 제목**으로 간결하게 구성하고, 오른쪽 끝에 **‘활동 목록’ 버튼**을 둔다(5장).
 - 제목바에 “재생해 보고 확인해 보세요” 같은 긴 활동 설명을 넣지 않는다. 필요한 설명은 본문의 활동 안내나 해당 조작 영역에 둔다.
 - 로고는 제목 가까이에 둔다. 로고만 왼쪽으로 이동시켜 제목과의 간격을 벌리지 않는다.
@@ -37,8 +37,8 @@
 3. 아래 글꼴 두 파일과 로고 이미지. 파일이 없으면 AI가 시스템 기본 글꼴이나 임의 로고로 대체하지 않도록 누락 사실을 알려준다.
 
 ```text
-assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2
-assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2
+assets/fonts/pretendard/pretendard.css
+assets/fonts/pretendard/Pretendard-{Regular,SemiBold,Bold}-{core,extra}.woff2
 assets/images/sj-science-logo.png
 ```
 
@@ -48,56 +48,42 @@ assets/images/sj-science-logo.png
 
 ### 메인 페이지 — Pretendard
 
-2026-11-01 사용자 확인으로 메인 `index.html`은 원래 사용하던 Pretendard로 확정했다. 실험 페이지는 2026-12-12부터 경기천년바탕체 대신 강원교육모두체를 사용한다.
+2026-11-01 사용자 확인으로 메인 `index.html`은 원래 사용하던 Pretendard로 확정했다. 실험 페이지는 경기천년바탕체 → 강원교육모두체(2026-12-12)를 거쳐 2026-12-13부터 Pretendard를 사용한다.
 
 - 스타일시트: `https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css`
 - 글꼴: `"Pretendard", "Pretendard Variable", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif`
 - 본문 줄 간격 1.55, 자간 −.01em.
 - 수량 등 `--mono` 영역: `ui-monospace, "SF Mono", Menlo, Consolas, monospace`.
-- 메인에서는 강원교육모두체 preload와 `@font-face`를 추가하지 않는다. Pretendard CDN 로드 실패 시 위 대체 글꼴을 사용한다.
+- 메인은 CDN Pretendard를 그대로 쓰고, 실험 페이지용 `pretendard.css`를 추가하지 않는다. Pretendard CDN 로드 실패 시 위 대체 글꼴을 사용한다.
 
-### 실험·보고서 페이지 — 강원교육모두체
+### 실험·보고서 페이지 — Pretendard (직접 올린 파일)
+
+2026-12-13부터 실험 페이지도 메인과 같은 Pretendard를 쓴다. 메인은 CDN, 실험 페이지는 저장소의 `assets/fonts/pretendard/` 파일을 쓴다.
 
 | 항목 | 기준 |
 |---|---|
-| 이름 | 강원교육모두체 (강원도교육청 배포) |
-| CSS 별칭 | `SJ GangwonEdu` |
-| 제공 파일 | Light → 400 / Bold → 700 (WOFF2, 각 약 300KB) |
-| 크기 보정 | 두 `@font-face` 모두 `size-adjust: 110%` — 글자 몸집이 작은 글꼴이라 예전 크기에 맞춤 |
+| 이름 | Pretendard (SIL OFL 1.1) |
+| CSS 별칭 | `SJ Pretendard` |
+| 굵기 | Regular 400 / SemiBold 600 / Bold 700 |
+| 파일 나눔 | 굵기마다 `-core`(한글 2,350자·영문·숫자·기호·실험 페이지에 쓰인 글자, 약 200KB)와 `-extra`(나머지 글자, 약 600KB) |
+| 실제로 받는 양 | 보통 core 세 개, 약 0.6MB. extra는 드문 글자(예: 학생 이름의 ‘똠’)가 화면에 나올 때만 받는다 |
 | 대체 글꼴 | `Malgun Gothic`, `Apple SD Gothic Neo`, `sans-serif` |
 | 일반 보고서 본문 | 17px / 줄 간격 1.85 |
 | 시뮬레이션 기본 본문 | 16px / 줄 간격 1.75 |
 | 주요 조작 안내·보조 설명 | 원칙적으로 13px 이상 |
 | 실험·보고서 자간·줄바꿈 | 자간 0, `word-break:keep-all` |
 
-새 텍스트의 기본 굵기는 400, 강조는 700을 권장한다. 기존 화면의 600·800·900 선언은 그대로 남아 있을 수 있지만, 해당 굵기의 별도 폰트 파일이 있는 것은 아니다.
-
-아래 예시는 `reports/<교과>/<분야>/<활동>/index.html` 위치에서 사용하는 경로다. 다른 폴더 깊이에 복사할 때는 상대 경로를 다시 계산한다. 메인은 위의 Pretendard 설정을 사용한다.
+`@font-face` 여섯 개(굵기 3 × core·extra)와 각 파일의 `unicode-range`는 공용 파일 `assets/fonts/pretendard/pretendard.css` 하나에 모아 두었다. 페이지에는 `@font-face`를 직접 쓰지 않고 이 파일을 연결한다. `reports/<교과>/<분야>/<활동>/index.html` 위치 기준 경로다. 다른 깊이에서는 `../` 개수를 다시 맞춘다(`test/ecosystem-lab/<활동>/`은 `../../../`).
 
 ```html
-<link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/pretendard/Pretendard-Regular-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/pretendard/Pretendard-Bold-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/fonts/pretendard/pretendard.css">
 ```
 
 ```css
-@font-face {
-  font-family: 'SJ GangwonEdu';
-  src: url('../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  size-adjust: 110%;
-}
-@font-face {
-  font-family: 'SJ GangwonEdu';
-  src: url('../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  size-adjust: 110%;
-}
 :root {
-  --sans: 'SJ GangwonEdu', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --sans: 'SJ Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
   --mono: var(--sans);
 }
 body {
@@ -109,7 +95,9 @@ body {
 button, input, select, textarea { font-family: var(--sans); }
 ```
 
-실험·보고서에 Google Fonts 등으로 다른 글꼴을 추가하지 않는다. 원본 TTF는 보관용으로 두고 화면에는 WOFF2를 사용한다. 원본 TTF의 kern 표가 깨져 있어 그대로는 브라우저가 거부하므로, WOFF2는 힌팅을 빼고 다시 변환한 파일을 쓴다(fontTools subset, `hinting=False`). SVG의 글자도 같은 글꼴을 지정한다. Canvas에 글자를 그리거나 PDF·PNG를 저장할 때에는 해당 파일의 글꼴 로드 대기 처리를 유지한다.
+- PDF·PNG 저장 전 글꼴 확인(`sjWaitForReportFonts()`)은 `document.fonts.load('400 17px "SJ Pretendard"', 'ABC 0123')`처럼 **영문·숫자만** 넣는다. 한글을 넣으면 extra 파일까지 내려받는다.
+- 새 실험 페이지에 지금 없는 글자(새 기호 등)를 많이 쓰면 core 파일을 다시 만들어야 화면에서 extra를 받지 않는다. core는 원본 TTF에서 fontTools subset으로 만든다(`hinting=False`).
+- 실험·보고서에 Google Fonts 등으로 다른 글꼴을 추가하지 않는다. SVG의 글자도 같은 글꼴을 지정한다. Canvas에 글자를 그리거나 PDF·PNG를 저장할 때에는 해당 파일의 글꼴 로드 대기 처리를 유지한다.
 
 ## 4. 색상 — 실험·보고서 페이지
 
@@ -252,9 +240,9 @@ button, input, select, textarea { font-family: var(--sans); }
 ```text
 index.html
 assets/
-  fonts/gangwon-edu/
-    GangwonEduAll-Light.woff2
-    GangwonEduAll-Bold.woff2
+  fonts/pretendard/
+    pretendard.css
+    Pretendard-Regular-core.woff2 · -extra.woff2 (SemiBold·Bold도 같은 형식)
   images/sj-science-logo.png
 reports/
   earth-science/
@@ -299,7 +287,7 @@ Linktree: https://linktr.ee/earth_sj
 
 ## 11. 전달 전 확인
 
-- [ ] 메인은 Pretendard를 로드하고, 실험 페이지는 강원교육모두체 Light·Bold 경로와 `size-adjust: 110%`가 맞는가?
+- [ ] 메인은 Pretendard를 로드하고, 실험 페이지는 `assets/fonts/pretendard/pretendard.css` 경로가 맞고, 글꼴 확인 문자열에 한글을 넣지 않았는가?
 - [ ] 제목·본문·탭·버튼에 다른 기본 글꼴이 섞이지 않는가?
 - [ ] 실험 제목바에 긴 설명 없이 로고·분류·제목과 오른쪽 ‘활동 목록’ 버튼만 있는가?
 - [ ] 로고 크기·비율·제목과 간격이 맞는가?
@@ -316,7 +304,7 @@ Linktree: https://linktr.ee/earth_sj
 첨부한 SJ SCIENCE LAB 디자인 참고서와 기존 HTML을 기준으로 작업해 주세요.
 사용자가 요청한 변경만 적용하고, 기존 시뮬레이션 기능과 계산·재생·조작 연결은 유지해 주세요.
 
-메인은 Pretendard, 실험·보고서는 강원교육모두체(Light·Bold, size-adjust 110%)를 사용해 주세요. 제공된 로고를 사용하고, 실험 제목바는 로고·분류·제목과 오른쪽 ‘활동 목록’ 버튼으로 구성해 주세요.
+메인은 Pretendard, 실험·보고서는 저장소의 assets/fonts/pretendard/pretendard.css(Pretendard)를 연결해 주세요. 제공된 로고를 사용하고, 실험 제목바는 로고·분류·제목과 오른쪽 ‘활동 목록’ 버튼으로 구성해 주세요.
 시뮬레이션 선택 탭은 한글 이름 위주의 작은 한 줄 탭으로 만들어 주세요.
 메인 화면과 실험 페이지의 팔레트·탭 형태는 문서에서 구분한 기준을 따라 주세요.
 

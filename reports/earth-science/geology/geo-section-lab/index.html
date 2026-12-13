@@ -4,21 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>지구과학 탐구활동 — 지질 단면도 시뮬레이션</title>
-<link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/pretendard/Pretendard-Regular-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/pretendard/Pretendard-Bold-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/fonts/pretendard/pretendard.css">
 <style>
-/* 사이트 공통 글꼴: 강원교육모두 Regular / Bold */
+/* 사이트 공통 글꼴: Pretendard Regular / SemiBold / Bold (assets/fonts/pretendard/pretendard.css) */
 button,input,select,textarea{font-family:var(--sans)}
-@font-face{font-family:'SJ GangwonEdu';src:url('../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;size-adjust:110%}
-@font-face{font-family:'SJ GangwonEdu';src:url('../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;size-adjust:110%}
-
 :root{color-scheme:dark;
   --paper:#0c0e12; --surface:#171a20; --sunk:#1e222b;
   --ink:#e8eaee; --body:#b4b9c4; --faint:#8b909b;
   --line:#2a2e37; --line-soft:#22262b;
   --sea:#e0913e; --sea-soft:rgba(224,145,62,.14);
   --coral:#e06a5b; --teal:#7dd3c8;
-  --sans:'SJ GangwonEdu','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  --sans:'SJ Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -703,7 +701,7 @@ function computeLabels(events, res){
 }
 function drawLabels(ctx, labels, scale){
   ctx.save(); ctx.scale(scale,scale);
-  ctx.font='700 19px SJ GangwonEdu, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font='700 19px SJ Pretendard, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.lineJoin='round';
   for (const l of labels){ if (l.x==null) continue;
     ctx.lineWidth=4.5; ctx.strokeStyle='rgba(255,255,255,.95)'; ctx.strokeText(l.text,l.x,l.y+1);
@@ -1226,8 +1224,8 @@ function download(name,blob){ const a=document.createElement('a'); a.href=URL.cr
 // Wait for both real font faces before rasterizing charts and saved reports.
 async function sjWaitForReportFonts(){
  if(!document.fonts)return;
- const faces=await Promise.all([400,700].map(weight=>document.fonts.load(`${weight} 17px "SJ GangwonEdu"`,'가나다라 ABC 0123')));
- if(faces.some(group=>group.length===0))throw new Error('강원교육모두체를 불러오지 못했습니다. 새로고침 후 다시 저장해 주세요.');
+ const faces=await Promise.all([400,700].map(weight=>document.fonts.load(`${weight} 17px "SJ Pretendard"`,'ABC 0123')));
+ if(faces.some(group=>group.length===0))throw new Error('Pretendard를 불러오지 못했습니다. 새로고침 후 다시 저장해 주세요.');
  await document.fonts.ready;
 }
 
@@ -1339,7 +1337,7 @@ sjWaitForReportFonts().then(()=>{
   requestDraw(false);
   if(S.target)renderThumb($('#target-canvas'),S.target.events,hiScale());
   document.querySelectorAll('.ex-item canvas').forEach((canvas,i)=>{if(EXAMPLES[i])renderThumb(canvas,EXAMPLES[i].events,.4);});
-}).catch(()=>toast('강원교육모두체를 불러오지 못했습니다. 새로고침해 주세요.'));
+}).catch(()=>toast('Pretendard를 불러오지 못했습니다. 새로고침해 주세요.'));
 
 </script>
 <script>

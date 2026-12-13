@@ -15,7 +15,7 @@ header:has(>.sj-list-link){display:flex;align-items:center}
   --bg:#EDF0EC; --surface:#F8FAF7; --ink:#1E2422; --muted:#59645F; --line:#D0D6CF;
   --accent:#1D6579; --accent-ink:#FFFFFF; --ochre:#C0861F; --vp:#E2E7E1; --grid:rgba(30,60,55,.07);
   --lbl-bg:rgba(250,251,248,.94); --good:#2F7D4F; --bad:#B4432F;
-  --f-display:'SJ GangwonEdu','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  --f-display:'SJ Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
   --f-body:var(--f-display);
   --f-mono:var(--f-display);
 }
@@ -184,17 +184,16 @@ tbody tr:last-child>*{border-bottom:0}
 </style>
 
 
-<link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/pretendard/Pretendard-Regular-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/pretendard/Pretendard-Bold-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/fonts/pretendard/pretendard.css">
 <style id="sj-site-style">
 /* SJ 공통 디자인: 원본 시뮬레이션과 조작 기능 유지. */
-@font-face{font-family:'SJ GangwonEdu';src:url('../../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;size-adjust:110%}
-@font-face{font-family:'SJ GangwonEdu';src:url('../../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap;size-adjust:110%}
 :root[data-theme="dark"]{
  --bg:#0c0e12;--surface:#171a20;--ink:#e8eaee;--muted:#a8aeb9;--line:#2a2e37;
  --accent:#e0913e;--accent-ink:#16100a;--ochre:#e0913e;--vp:#11171d;--grid:rgba(170,185,205,.045);
  --lbl-bg:rgba(23,26,32,.95);--good:#8dd4b2;--bad:#f49a8f;
- --f-display:'SJ GangwonEdu','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+ --f-display:'SJ Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
  --f-body:var(--f-display);--f-mono:var(--f-display);color-scheme:dark;
 }
 body{padding:0;background:var(--bg);font-family:var(--f-body);font-size:16px;line-height:1.75;letter-spacing:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}

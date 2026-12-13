@@ -6,34 +6,19 @@
   <title>가뭄을 겪은 땅의 식생 회복 모의실험하기 · 활동 보고서</title>
   <script>
     if (location.protocol !== 'file:') {
-      for (const weight of ['Light', 'Bold']) {
+      for (const weight of ['Regular-core', 'Bold-core']) {
         const preload = document.createElement('link');
         preload.rel = 'preload';
         preload.as = 'font';
         preload.type = 'font/woff2';
         preload.crossOrigin = 'anonymous';
-        preload.href = '../../../assets/fonts/gangwon-edu/GangwonEduAll-' + weight + '.woff2';
+        preload.href = '../../../assets/fonts/pretendard/Pretendard-' + weight + '.woff2';
         document.head.append(preload);
       }
     }
   </script>
+  <link rel="stylesheet" href="../../../assets/fonts/pretendard/pretendard.css">
   <style>
-@font-face {
-  font-family: 'SJ GangwonEdu';
-  src: url('../../../assets/fonts/gangwon-edu/GangwonEduAll-Light.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-  size-adjust:110%;
-}
-
-@font-face {
-  font-family: 'SJ GangwonEdu';
-  src: url('../../../assets/fonts/gangwon-edu/GangwonEduAll-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-  size-adjust:110%;
-}
-
 :root {
   color-scheme: dark;
   --paper: #0c0e12;
@@ -46,7 +31,7 @@
   --sea: #7dd3c8;
   --sea-soft: rgba(125, 211, 200, .12);
   --coral: #ff9587;
-  --sans: 'SJ GangwonEdu', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --sans: 'SJ Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.75;
@@ -970,7 +955,7 @@ byId('pdf-btn').addEventListener('click', async () => {
   const button = byId('pdf-btn');
   button.disabled = true;
   try {
-    const font = '"SJ GangwonEdu"';
+    const font = '"SJ Pretendard"';
     if (document.fonts) {
       await Promise.all([document.fonts.load(`400 16px ${font}`), document.fonts.load(`700 16px ${font}`), document.fonts.ready]);
     }
