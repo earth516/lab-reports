@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101216">
+  <link rel="preload" href="../../../../assets/fonts/pretendard/Pretendard-Regular-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../../assets/fonts/pretendard/Pretendard-Bold-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/fonts/pretendard/pretendard.css">
+  <title>평상시와 엘니뇨·라니냐 비교 시뮬레이션 · SJ SCIENCE LAB</title>
+  <style>
+:root{color-scheme:dark;--paper:#0c0e12;--surface:#171a20;--sunk:#1e222b;--ink:#e8eaee;--body:#bcc2cd;--faint:#a3aab8;--line:#2a2e37;--sea:#6fb3e6;--sea-soft:rgba(111,179,230,.14);--coral:#ff9587;
+  font-family:'SJ Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:17px;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;line-height:1.65}
+h2,h3,h4{margin:0;line-height:1.4}
+p,ol{margin:.55rem 0 0}
+button,input{font:inherit}
+button,a,input{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+[hidden]{display:none!important}
+.site-width{max-width:1280px;margin-inline:auto;padding-inline:clamp(15px,3.2vw,42px)}
+.masthead{background:#101216;border-bottom:1px solid var(--line)}
+.masthead-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:108px;padding-block:1.2rem}
+.mast-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mast-logo{display:flex;flex:0 0 52px;width:52px;height:52px;border-radius:12px}.mast-logo img{display:block;width:100%;height:auto}
+.mast-brand p,.mast-brand h1{margin:0}
+.mast-brand p{font-size:.9rem;font-weight:600;letter-spacing:-.01em;color:var(--sea);margin-bottom:.15rem}
+.mast-brand h1{font-size:1.4rem;font-weight:700;line-height:1.4;letter-spacing:-.03em;color:#fff}
+.list-link,.chapter-move{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--surface);padding:8px 14px;font-size:14px;min-height:42px}
+.list-link:hover,.chapter-move:hover{background:#22262b;border-color:#4a505c}
+.chapter-nav{position:sticky;top:0;z-index:5;background:var(--sunk);border-bottom:1px solid var(--line)}
+.chapter-tabs{display:flex;gap:4px}
+.chapter-tab{display:flex;align-items:baseline;gap:.6rem;padding:1rem 1.2rem;min-height:48px;background:transparent;color:#b4b9c4;border:0;border-bottom:2px solid transparent;font-size:.95rem;font-weight:600;letter-spacing:-.01em;transition:.16s}
+.chapter-tab[aria-selected="true"]{background:var(--surface);border-bottom-color:var(--sea);color:var(--sea);font-weight:700}
+.chapter-tab:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.tab-num,.section-count{font-size:.86em;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.tab-num{font-size:.82em;font-weight:500;color:var(--ink)}
+.chapter-body{padding-block:24px 18px}
+.section-intro{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.section-count{color:var(--sea);border-right:1px solid #535a67;padding-right:12px;white-space:nowrap}
+.section-intro h2{font-size:clamp(20px,2.25vw,30px);line-height:1.45;letter-spacing:-.025em}
+.chapter-lead{margin:0 0 16px;color:var(--body);font-size:15px}
+.chapter-pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
+.chapter-move.next{margin-left:auto;background:var(--sea-soft);border-color:rgba(111,179,230,.55)}
+.site-footer{border-top:1px solid var(--line);margin-top:10px;color:var(--body);font-size:13px}
+.site-footer .site-width{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:18px}
+.site-footer p{margin:0;line-height:1.6}
+.site-footer a{color:var(--body);text-underline-offset:3px;margin-left:14px}
+.panel{min-width:0;padding:clamp(.9rem,2.4vw,1.3rem);border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.panel + .panel{margin-top:14px}
+.panel h3{font-size:1.1rem}
+.panel p,.panel li{color:var(--body)}
+.btn{min-height:42px;padding:.35rem 1rem;border:1.5px solid #39404b;border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700}
+.btn.solid{background:var(--sea);border-color:var(--sea);color:#0c0e12}
+.btn:hover{filter:brightness(1.08);border-color:var(--sea)}
+.controls{display:flex;flex-wrap:wrap;gap:.55rem .7rem;align-items:center;margin-top:.9rem}
+.status{color:var(--body);font-size:.92rem;margin-top:.5rem}
+.status:empty{display:none}
+.status[data-kind=error]{color:var(--coral)}
+.status[data-kind=success]{color:var(--sea)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;color:var(--ink)}
+th,td{padding:.55rem .7rem;border:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{background:var(--paper)}
+td{color:var(--body)}
+caption{margin-bottom:.4rem;text-align:left;color:var(--body)}
+.table-scroll{overflow:auto;margin-top:.7rem}
+.blank{width:clamp(7rem,20vw,10rem);min-height:40px;margin-inline:.24rem;padding:.34rem .5rem;border:1px solid var(--sea);border-radius:.35rem;background:var(--paper);color:var(--ink);text-align:center;vertical-align:baseline}
+.blank.correct{border-color:#4ade80;background:rgba(74,222,128,.13)}
+.blank.incorrect{border-color:var(--coral);background:rgba(224,106,91,.13)}
+dialog{max-width:min(32rem,calc(100vw - 2rem));padding:1.25rem;border:1px solid var(--line);border-radius:.65rem;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:#040608b8}
+dialog h2{font-size:1.15rem}
+dialog .controls{justify-content:flex-end}
+.sim{min-width:0;padding:clamp(.9rem,2.4vw,1.3rem);border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.sim > p{color:var(--body)}
+.sim-air path{fill:none;stroke:#ff8fb8;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:16 7}
+#sim-scene .sim-air-label{font-size:13px;font-weight:700;fill:#ffb3cd}
+@media(max-width:620px){
+  .masthead-inner{min-height:76px;gap:6px}.mast-brand{gap:8px}.mast-logo{flex-basis:44px;width:44px;height:44px}.mast-brand p{font-size:.78rem}
+  .mast-brand h1{font-size:1.1rem}.list-link{font-size:13px;padding:5px 8px;white-space:nowrap}
+  .chapter-tabs{gap:0;padding-inline:6px}.chapter-tab{padding:10px 4px;flex:1;justify-content:center;gap:4px;font-size:.84rem}
+  .chapter-body{padding-block:18px 12px}.section-intro{gap:8px}.section-count{font-size:12px;padding-right:8px}
+  .section-intro h2{font-size:19px}.site-footer a{margin:0 12px 0 0}
+}
+.sim-head{display:flex;flex-wrap:wrap;gap:.55rem .7rem;align-items:center}
+.sim-head h3{margin-right:auto}
+.sim-switch{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.sim-switch button{min-height:40px;padding:.3rem 1.05rem;border:0;border-radius:999px}
+.sim-switch button[aria-pressed="false"]{background:transparent;color:var(--body)}
+.sim-switch button[aria-pressed="true"]{background:var(--sea);color:#0c0e12}
+.sim-stage{margin-top:.8rem;border:1px solid var(--line);border-radius:.6rem;overflow:hidden;background:#0a1018}
+#sim-scene{display:block;width:100%;height:auto;font-family:var(--sans)}
+#sim-scene text{font-size:14px;fill:#d7dde5}
+#sim-scene .sim-mode{font-size:22px;font-weight:700;fill:#f2f4f7}
+#sim-scene .sim-strong{font-weight:700}
+#sim-scene .sim-badge-name{font-size:13px;font-weight:700;fill:var(--sea)}
+#sim-scene .sim-badge-value{font-size:14px;font-weight:700;fill:#f2f4f7;font-variant-numeric:tabular-nums}
+.sim-winds path{fill:none;stroke:#dfe7ee;stroke-dasharray:26 14;stroke-linecap:round}
+.sim-rain path{fill:none;stroke:#8fd3ff;stroke-width:2;stroke-dasharray:6 7;stroke-linecap:round}
+.sim-legend{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;justify-content:center;margin:0;padding:.5rem .8rem;border-top:1px solid var(--line);background:var(--surface);font-size:.86rem;color:var(--body)}
+.sim-legend i{display:inline-block;width:.62rem;height:.62rem;margin-right:.35rem;border-radius:50%;vertical-align:middle}
+.sim-readout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.85rem;margin-top:.85rem;align-items:start}
+.sim-table{margin:0}
+.sim-table caption{font-size:.9rem}
+.sim-table caption strong{color:var(--sea)}
+.sim-table td{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.sim-meters{display:grid;gap:.6rem;margin:0;padding:.8rem .95rem;border:1px solid var(--line);border-radius:.5rem;background:var(--paper)}
+.sim-meters div{display:grid;grid-template-columns:8.2rem minmax(0,1fr);align-items:center;gap:.6rem}
+.sim-meters dt{font-weight:400;font-size:.88rem;color:var(--body)}
+.sim-meters dd{margin:0}
+.sim-meters dd + dt{margin-top:0}
+.sim-bar{display:block;height:.6rem;border-radius:999px;background:var(--line);overflow:hidden}
+.sim-bar>span{display:block;height:100%;border-radius:inherit;background:#dfe7ee;transition:width .7s}
+.sim-bar.up>span{background:#8fd3ff}
+.sim-bar.fish>span{background:#b9cddb}
+.sim-model-note{margin-top:.7rem;font-size:.86rem}
+.anomaly-panel{margin-top:.85rem}
+.anomaly-panel .formula{display:inline-block;margin-top:.65rem;padding:.4rem .85rem;border:1px solid var(--sea);border-radius:.45rem;background:var(--sea-soft);color:var(--ink);font-weight:700}
+.anomaly-fields{display:grid;gap:.55rem;margin-top:.85rem}
+.anomaly-fields div{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.anomaly-fields label{min-width:11.5rem;font-weight:700;color:var(--ink)}
+.anomaly-fields .blank{margin-inline:0}
+#anomaly-chart{margin-top:.9rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:.5rem;background:var(--paper)}
+#anomaly-chart svg{display:block;width:min(100%,34rem);height:auto;margin:auto;font-family:var(--sans)}
+#anomaly-chart text{fill:var(--body);font-size:13px}
+#anomaly-chart .value{fill:var(--ink);font-weight:700}
+#anomaly-chart figcaption{text-align:center}
+.quiz-table{min-width:30rem}
+.quiz-table th:first-child{width:30%}
+.quiz-table td:nth-child(2){width:22%}
+.quiz-table .blank{width:6.4rem;margin-inline:.15rem 0}
+.quiz-sentences li{padding-block:.45rem;color:var(--ink)}
+@media(max-width:720px){.sim-readout{grid-template-columns:1fr}.anomaly-fields label{min-width:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.sim-bar>span{transition:none}}
+.sim-pmark circle{stroke-width:1.8}
+.sim-pmark.high circle{fill:rgba(255,143,184,.22);stroke:#ff8fb8}
+.sim-pmark.low circle{fill:rgba(111,179,230,.24);stroke:#8fd3ff}
+#sim-scene .sim-pmark text{font-size:14px;font-weight:700;fill:#f2f4f7}
+.sim-pm{display:inline-grid;place-items:center;width:1.25rem;height:1.25rem;margin-right:.2rem;border-radius:50%;font-size:.7rem;color:#f2f4f7;border:1.5px solid}
+.sim-pm.high{border-color:#ff8fb8;background:rgba(255,143,184,.22)}
+.sim-pm.low{border-color:#8fd3ff;background:rgba(111,179,230,.24);margin-right:.35rem}
+.sim-profile{margin-top:.85rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--paper)}
+.sim-profile h4{font-size:1rem}
+.sim-profile h4 span{color:var(--sea);font-weight:700}
+#sim-profile{display:block;width:min(100%,38rem);height:auto;margin:.4rem auto 0;font-family:var(--sans)}
+#sim-profile text{font-size:13px;fill:var(--body)}
+#sim-profile .axis{font-weight:700;fill:var(--ink)}
+#sim-profile .line{fill:none;stroke-width:3}
+#sim-profile .ref{fill:none;stroke-width:1.6;stroke-dasharray:5 5}
+#sim-profile .west{stroke:#e8a06c}
+#sim-profile .east{stroke:#8fd3ff}
+#sim-profile .neutral{stroke:var(--faint)}
+.sim-profile-note{font-size:.86rem;color:var(--body)}
+#sim-profile .minor{stroke:#262a33;stroke-width:1}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="site-width masthead-inner">
+      <div class="mast-brand">
+        <a class="mast-logo" href="../../../../index.html" aria-label="실험 보고서 목록으로"><img src="../../../../assets/images/sj-science-logo.png" alt="" width="128" height="124"></a>
+        <div><p>지구과학 탐구활동 (대기·해양)</p><h1>평상시와 엘니뇨·라니냐 비교 시뮬레이션</h1></div>
+      </div>
+      <a class="list-link" href="../../../../index.html" aria-label="전체 활동 목록">활동 목록</a>
+    </div>
+  </header>
+  <nav class="chapter-nav" aria-label="챕터 선택">
+    <div class="site-width chapter-tabs" role="tablist" aria-label="활동 챕터">
+      <button class="chapter-tab" type="button" role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="true"><span class="tab-num">01</span> 평상시·엘니뇨·라니냐 비교</button>
+      <button class="chapter-tab" type="button" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false" tabindex="-1"><span class="tab-num">02</span> 빈칸 채우기</button>
+    </div>
+  </nav>
+  <main class="site-width chapter-body">
+    <noscript>시뮬레이션을 실행하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+    <section role="tabpanel" id="panel-compare" aria-labelledby="tab-compare">
+      <div class="section-intro"><span class="section-count">01 / 02</span><h2>엘니뇨와 라니냐가 일어나면 적도 태평양은 어떻게 달라질까?</h2></div>
+      <p class="chapter-lead">‘평상시’, ‘엘니뇨 시’, ‘라니냐 시’를 번갈아 누르며 대기 순환(상승·하강 기류), 무역풍, 따뜻한 해수의 위치, 용승, 그리고 두 지점의 수온과 기압을 비교하세요.</p>
+      <div id="activity"></div>
+      <section class="panel anomaly-panel" aria-labelledby="anomaly-title">
+        <h3 id="anomaly-title">수온 편차 계산하기</h3>
+        <p class="formula">수온 편차 = 엘니뇨(라니냐) 시 수온 − 평상시(평년) 수온</p>
+        <p>시뮬레이션에서 평상시와 비교할 모습의 표층 수온을 각각 읽어 편차를 구하세요. 부호(+, −)까지 함께 씁니다. 편차가 (+)이면 평상시보다 따뜻하고, (−)이면 평상시보다 차갑다는 뜻입니다.</p>
+        <div class="anomaly-fields" id="anomaly-fields"></div>
+        <div class="controls"><button class="btn solid" id="check-anomaly" type="button">편차 확인하기</button></div>
+        <p class="status" id="anomaly-note" role="status"></p>
+        <figure id="anomaly-chart" hidden></figure>
+      </section>
+    </section>
+    <section role="tabpanel" id="panel-quiz" aria-labelledby="tab-quiz" hidden>
+      <div class="section-intro"><span class="section-count">02 / 02</span><h2>엘니뇨와 라니냐 때 무엇이 달라졌을까?</h2></div>
+      <p class="chapter-lead">비교한 결과를 바탕으로 엘니뇨 시와 라니냐 시의 변화를 초성 힌트에 맞게 채우고 확인하세요.</p>
+      <div class="panel">
+        <h3>평상시·엘니뇨 시·라니냐 시 비교표</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="평상시·엘니뇨 시·라니냐 시 비교표"><table class="quiz-table" id="quiz-table"></table></div>
+      </div>
+      <div class="panel">
+        <h3>정리하기</h3>
+        <ol class="quiz-sentences" id="quiz-sentences"></ol>
+      </div>
+      <div class="controls"><button class="btn solid" id="check-quiz" type="button">빈칸 확인하기</button></div>
+      <p class="status" id="quiz-note" role="status"></p>
+    </section>
+    <nav class="chapter-pager" aria-label="챕터 이동">
+      <button class="chapter-move previous" type="button" hidden></button>
+      <button class="chapter-move next" type="button"></button>
+    </nav>
+  </main>
+  <footer class="site-footer"><div class="site-width"><p>© 교사 이상준. All rights reserved.<br>오류제보/문의: cepheid@kakao.com</p><div><a href="https://www.youtube.com/@science_earth" target="_blank" rel="noopener">유튜브</a><a href="https://linktr.ee/earth_sj" target="_blank" rel="noopener">Linktree</a></div></div></footer>
+  <dialog id="answer-dialog" aria-labelledby="answer-title"><h2 id="answer-title"></h2><ul id="answer-lines"></ul><form method="dialog" class="controls"><button class="btn" autofocus>닫기</button></form></dialog>
+  <script id="activity-spec" type="application/json">{"slug": "el-nino-la-nina-comparison", "title": "평상시와 엘니뇨·라니냐 비교 시뮬레이션", "laNina": true, "profile": true, "pressureDiff": true, "chapterNames": ["평상시·엘니뇨·라니냐 비교", "빈칸 채우기"], "sites": [{"id": "west", "name": "서태평양", "temp": [29.0, 28.0, 29.5], "pressure": [1008, 1011, 1006]}, {"id": "east", "name": "동태평양", "temp": [23.5, 26.5, 21.5], "pressure": [1014, 1011, 1016]}], "quiz": {"columns": ["엘니뇨 시", "라니냐 시"], "rows": [{"label": "무역풍", "normal": "–", "cells": [{"before": "", "hint": "ㅇㅎㅈ", "answers": ["약해짐", "약해진다", "약해졌다", "약함", "약화", "약화됨"]}, {"before": "", "hint": "ㄱㅎㅈ", "answers": ["강해짐", "강해진다", "강해졌다", "강함", "강화", "강화됨", "활발해짐", "활발해진다"]}]}, {"label": "동태평양 용승", "normal": "활발", "cells": [{"before": "", "hint": "ㅇㅎㅈ", "answers": ["약해짐", "약해진다", "약해졌다", "약함", "약화", "약화됨"]}, {"before": "", "hint": "ㄱㅎㅈ", "answers": ["강해짐", "강해진다", "강해졌다", "강함", "강화", "강화됨", "활발해짐", "활발해진다"]}]}, {"label": "동태평양 표층 수온", "normal": "낮음", "cells": [{"before": "평상시보다 ", "hint": "ㄴㅇ", "answers": ["높음", "높다", "높아짐"]}, {"before": "평상시보다 ", "hint": "ㄴㅇ", "answers": ["낮음", "낮다", "낮아짐"]}]}, {"label": "동태평양 기압", "normal": "높음", "cells": [{"before": "평상시보다 ", "hint": "ㄴㅇㅈ", "answers": ["낮아짐", "낮아진다", "낮음"]}, {"before": "평상시보다 ", "hint": "ㄴㅇㅈ", "answers": ["높아짐", "높아진다", "높음"]}]}, {"label": "서태평양 기압", "normal": "낮음", "cells": [{"before": "평상시보다 ", "hint": "ㄴㅇㅈ", "answers": ["높아짐", "높아진다", "높음"]}, {"before": "평상시보다 ", "hint": "ㄴㅇㅈ", "answers": ["낮아짐", "낮아진다", "낮음"]}]}, {"label": "동서 기압 차(동 − 서)", "normal": "큼", "cells": [{"before": "평상시보다 ", "hint": "ㅈㅇㅈ", "answers": ["작아짐", "작아진다", "작음", "감소", "줄어듦"]}, {"before": "평상시보다 ", "hint": "ㅋㅈ", "answers": ["커짐", "커진다", "큼", "증가"]}]}], "sentences": [["엘니뇨 시 동태평양의 표층 수온 편차는 ", {"hint": "ㅇ", "answers": ["양", "양수", "+", "(+)", "플러스"]}, "의 값이고, 서태평양의 표층 수온 편차는 ", {"hint": "ㅇ", "answers": ["음", "음수", "-", "−", "(-)", "(−)", "마이너스"]}, "의 값이다."], ["라니냐 시 동태평양의 표층 수온 편차는 ", {"hint": "ㅇ", "answers": ["음", "음수", "-", "−", "(-)", "(−)", "마이너스"]}, "의 값이고, 서태평양의 표층 수온 편차는 ", {"hint": "ㅇ", "answers": ["양", "양수", "+", "(+)", "플러스"]}, "의 값이다."], ["동태평양에서 용승이 약해지면 표층으로 올라오는 ", {"hint": "ㅇㅇㅇ", "answers": ["영양염", "영양염류"]}, "이 줄어 플랑크톤과 물고기가 줄고, 연안의 어획량이 ", {"hint": "ㄱㅅ", "answers": ["감소", "감소한다", "감소함"]}, "한다."], ["반대로 라니냐 시에는 용승이 강해져 동태평양 연안의 어획량이 ", {"hint": "ㅈㄱ", "answers": ["증가", "증가한다", "증가함"]}, "한다."], ["적도 중·동태평양의 표층 수온이 평년보다 높은 상태가 몇 개월 이상 지속되는 현상을 ", {"hint": "ㅇㄴㄴ", "answers": ["엘니뇨"]}, "라고 한다."], ["반대로 평년보다 낮은 상태가 몇 개월 이상 지속되는 현상을 ", {"hint": "ㄹㄴㄴ", "answers": ["라니냐"]}, "라고 한다."], ["엘니뇨와 라니냐에 따라 동태평양과 서태평양의 기압 차가 시소처럼 커졌다 작아졌다 하는 현상을 ", {"hint": "ㄴㅂ ㅈㄷ", "answers": ["남방 진동", "남방진동"]}, "이라고 한다."]]}}</script>
+  <script>
+const spec = JSON.parse(document.getElementById('activity-spec').textContent);
+function renderActivity(container) {
+  const west = spec.sites.find(site => site.id === 'west');
+  const east = spec.sites.find(site => site.id === 'east');
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const lerp = (from, to, amount) => from + (to - from) * amount;
+  const hasLa = Boolean(spec.laNina);
+  /* e: 0 평상시, 1 엘니뇨 시, -1 라니냐 시. values = [평상시, 엘니뇨 시, 라니냐 시] */
+  const piece = (values, e) => e >= 0 ? lerp(values[0], values[1], e) : lerp(values[0], values[2] ?? values[0], -e);
+  const STATES = hasLa ? [[0, '평상시'], [1, '엘니뇨 시'], [-1, '라니냐 시']] : [[0, '평상시'], [1, '엘니뇨 시']];
+  const stateName = e => STATES.find(([value]) => value === e)[1];
+  const MAX = hasLa ? 1.3 : 1;
+  const SEA = 190;
+  const RISE = [150, 430];
+
+  let seed = 11;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const plankton = Array.from({ length: 30 }, () => ({ x: 520 + rand() * 160, y: SEA + 4 + rand() * 26, phase: rand() * 6.28 }));
+  const fishBase = [[640, 240], [600, 258], [560, 238], [656, 286], [612, 304], [566, 288], [520, 264], [490, 302], [540, 324], [600, 338], [628, 212], [508, 318], [648, 322]];
+  const particles = Array.from({ length: 22 }, (_, index) => ({ offset: index / 22 * 1.6, jitter: (rand() - 0.5) * 22 }));
+
+  const mark = (id, x, y, kind) => `<g id="${id}" class="sim-pmark ${kind}" transform="translate(${x} ${y})"><circle r="12"/><text y="5" text-anchor="middle">${kind === 'high' ? '고' : '저'}</text></g>`;
+  /* 수온 연직 분포: 깊이 z(m)에서의 수온. 수온 약층 깊이는 [평상시, 엘니뇨 시, 라니냐 시] */
+  const THERMO = { west: [160, 125, 185], east: [50, 110, 35] };
+  const DEEP = 11;
+  const profileX = t => 60 + (t - 10) / 22 * 440;
+  const profileY = z => 30 + z / 300 * 236;
+  const shape = (z, depth) => 0.5 * (1 - Math.tanh((z - depth) / 28));
+  const profilePath = (surface, depth) => Array.from({ length: 31 }, (_, i) => {
+    const z = i * 10;
+    const t = DEEP + (surface - DEEP) * shape(z, depth) / shape(0, depth);
+    return `${i ? 'L' : 'M'}${profileX(t).toFixed(1)} ${profileY(z).toFixed(1)}`;
+  }).join(' ');
+  const arrow = (d, cls, marker) => `<path class="${cls}" d="${d}" marker-end="url(#${marker})"/>`;
+
+  container.innerHTML = `
+    <section class="sim" aria-labelledby="sim-title">
+      <div class="sim-head">
+        <h3 id="sim-title">적도 태평양 단면 시뮬레이션</h3>
+        <div class="sim-switch" role="group" aria-label="보고 싶은 모습">
+          ${STATES.map(([value, name]) => `<button type="button" data-state="${value}" aria-pressed="${value === 0}">${name}</button>`).join('')}
+        </div>
+        <button class="btn" id="sim-auto" type="button">▶ 번갈아 보기</button>
+      </div>
+      <figure class="sim-stage">
+        <svg id="sim-scene" viewBox="0 0 760 460" role="img" aria-labelledby="sim-scene-title">
+          <title id="sim-scene-title">적도 태평양 단면</title>
+          <defs>
+            <linearGradient id="sim-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f151e"/><stop offset="1" stop-color="#1d2935"/></linearGradient>
+            <linearGradient id="sim-deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173b57"/><stop offset="1" stop-color="#0a1624"/></linearGradient>
+            <linearGradient id="sim-warm" x1="0" y1="0" x2="1" y2="0"><stop id="sim-warm-0" offset="0"/><stop id="sim-warm-1" offset=".5"/><stop id="sim-warm-2" offset="1"/></linearGradient>
+            ${[['wind', '#dfe7ee'], ['current', '#f2efe6'], ['up', '#8fd3ff'], ['air', '#ff8fb8']].map(([id, fill]) =>
+              `<marker id="sim-head-${id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="${fill}"/></marker>`).join('')}
+          </defs>
+          <rect width="760" height="${SEA}" fill="url(#sim-sky)"/>
+          <rect y="${SEA}" width="760" height="${460 - SEA}" fill="url(#sim-deep)"/>
+          <path id="sim-warm-layer" fill="url(#sim-warm)" opacity=".92"/>
+          <path id="sim-thermocline" fill="none" stroke="#a9bccb" stroke-width="1.6" stroke-dasharray="6 6" opacity=".75"/>
+          <g id="sim-plankton">${plankton.map(({ x, y }) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#8fe0a0"/>`).join('')}</g>
+          <path id="sim-upwelling" d="M560 410 C640 400 676 300 682 200" fill="none" stroke="#8fd3ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 8" marker-end="url(#sim-head-up)"/>
+          <g id="sim-particles">${particles.map(() => '<circle r="2.3" fill="#f0d27a"/>').join('')}</g>
+          <g id="sim-fish">${fishBase.map(() => '<g><path d="M-10 0 C-6 -5.5 5 -5.5 8 0 C5 5.5 -6 5.5 -10 0 Z M7 0 L14 -5 L12.5 0 L14 5 Z" fill="#b9cddb"/><circle cx="-6" cy="-1.2" r="1.1" fill="#0a1018"/></g>').join('')}</g>
+          <path id="sim-current-west" d="M650 207 H330" fill="none" stroke="#f2efe6" stroke-width="2.6" marker-end="url(#sim-head-current)"/>
+          <g id="sim-boat"><path d="M-24 0 H24 L17 9 H-17 Z" fill="#c9d2dc"/><rect x="-9" y="-10" width="14" height="10" rx="1.5" fill="#8a96a3"/><path d="M9 0 V-20 M9 -18 L20 -7" stroke="#c9d2dc" stroke-width="1.6" fill="none"/></g>
+          <path d="M0 ${SEA} H760" stroke="#9fc7d8" stroke-width="1.2" opacity=".5"/>
+          <path d="M0 160 L18 152 L36 158 L52 154 L62 ${SEA} C66 280 70 380 74 446 V460 H0 Z" fill="#2b261f"/>
+          <path d="M690 ${SEA} L694 156 L708 130 L724 142 L742 118 L760 126 V460 H640 V446 C668 390 682 280 690 ${SEA} Z" fill="#2b261f"/>
+          <rect y="446" width="760" height="14" fill="#2b261f"/>
+          <g id="sim-cloud">
+            <g class="sim-rain">${[-40, -28, -16].map(x => `<path d="M${x} 124 l-6 30"/>`).join('')}</g>
+            <circle cx="-26" cy="106" r="15" fill="#9aa6b4"/><circle cx="2" cy="96" r="21" fill="#b1bbc7"/><circle cx="28" cy="106" r="15" fill="#9aa6b4"/>
+            <rect x="-42" y="104" width="86" height="17" rx="8.5" fill="#9aa6b4"/>
+          </g>
+          <g class="sim-air" id="sim-air-normal">
+            ${arrow(`M${RISE[0]} 178 V88`, 'rise', 'sim-head-air')}
+            ${arrow('M164 76 H596', '', 'sim-head-air')}
+          </g>
+          <g class="sim-air" id="sim-air-elnino">
+            ${arrow(`M${RISE[1]} 178 V88`, 'rise', 'sim-head-air')}
+            ${arrow('M418 76 H166', '', 'sim-head-air')}
+            ${arrow('M442 76 H596', '', 'sim-head-air')}
+            ${arrow('M150 84 V170', '', 'sim-head-air')}
+          </g>
+          <g class="sim-air" id="sim-air-east">${arrow('M610 84 V170', '', 'sim-head-air')}</g>
+          <g class="sim-winds">
+            <path id="sim-wind-0" marker-end="url(#sim-head-wind)"/>
+            <path id="sim-wind-1" marker-end="url(#sim-head-wind)"/>
+            <path id="sim-wind-west" d="M164 172 H366" marker-end="url(#sim-head-wind)"/>
+          </g>
+          <circle cx="170" cy="${SEA + 1}" r="4.5" fill="#f2efe6" stroke="#0a1018" stroke-width="1.5"/>
+          <circle cx="610" cy="${SEA + 1}" r="4.5" fill="#f2efe6" stroke="#0a1018" stroke-width="1.5"/>
+          ${[['west', 170, '서태평양'], ['east', 610, '동태평양']].map(([id, x, name]) => `
+          <g transform="translate(${x} 0)">
+            <rect x="-82" y="6" width="164" height="48" rx="8" fill="rgba(10,16,24,.8)" stroke="#3a4250"/>
+            <text class="sim-badge-name" x="0" y="25" text-anchor="middle">${name}</text>
+            <text class="sim-badge-value" x="0" y="45" text-anchor="middle" id="sim-${id}-badge"></text>
+          </g>`).join('')}
+          ${mark('sim-p-west-low', 112, 172, 'low')}
+          ${mark('sim-p-west-high', 112, 172, 'high')}
+          ${mark('sim-p-center-low', 392, 172, 'low')}
+          ${mark('sim-p-east-high', 646, 152, 'high')}
+          <text class="sim-mode" x="380" y="36" text-anchor="middle" id="sim-mode-badge">평상시</text>
+          <text class="sim-air-label" x="380" y="68" text-anchor="middle">대기 순환</text>
+          <g id="sim-labels-normal">
+            <text class="sim-air-label" x="162" y="150">상승 기류</text>
+          </g>
+          <g id="sim-labels-elnino">
+            <text class="sim-air-label" x="442" y="150">상승 기류</text>
+            <text class="sim-air-label" x="162" y="130">하강 기류</text>
+          </g>
+          <text class="sim-air-label" x="598" y="130" text-anchor="end">하강 기류</text>
+          <text class="sim-strong" id="sim-wind-label" y="158" text-anchor="middle">무역풍</text>
+          <text x="322" y="212" text-anchor="end" id="sim-current-west-label">표층 해수 이동</text>
+          <text x="552" y="422" text-anchor="end" fill="#8fd3ff">용승</text>
+          <text x="84" y="232">따뜻한 해수</text>
+          <text x="390" id="sim-thermo-label">수온 약층</text>
+          <text x="84" y="410">찬 해수</text>
+          <text x="6" y="146" fill="#cbbb9e">동남아시아</text>
+          <text x="754" y="112" text-anchor="end" fill="#cbbb9e">남아메리카</text>
+          <text x="84" y="438" fill="#cbbb9e">← 서쪽</text>
+          <text x="628" y="438" fill="#cbbb9e" text-anchor="end">동쪽 →</text>
+        </svg>
+        <figcaption class="sim-legend">
+          <span><i style="background:#ff8fb8"></i>대기 순환</span>
+          <span><i style="background:#dfe7ee"></i>지표 부근 바람</span>
+          <span><i style="background:#f0d27a"></i>영양염</span>
+          <span><i style="background:#8fe0a0"></i>식물 플랑크톤</span>
+          <span><i style="background:#b9cddb;border-radius:2px"></i>물고기</span>
+          <span><i style="background:#f2efe6"></i>측정 지점</span>
+          <span><b class="sim-pm high">고</b><b class="sim-pm low">저</b>고기압·저기압</span>
+        </figcaption>
+      </figure>
+      <div class="sim-readout">
+        <table class="sim-table">
+          <caption>지금 보는 모습: <strong id="sim-mode-text">평상시</strong></caption>
+          <thead><tr><th scope="col">측정 항목</th><th scope="col">서태평양</th><th scope="col">동태평양</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">표층 수온</th><td id="sim-west-temp"></td><td id="sim-east-temp"></td></tr>
+            <tr><th scope="row">해면 기압</th><td id="sim-west-pressure"></td><td id="sim-east-pressure"></td></tr>
+            ${spec.pressureDiff ? '<tr><th scope="row">기압 차(동 − 서)</th><td colspan="2" id="sim-pressure-diff"></td></tr>' : ''}
+          </tbody>
+        </table>
+        <dl class="sim-meters">
+          <div><dt>무역풍 세기</dt><dd><span class="sim-bar" role="img" id="sim-wind-meter"><span id="sim-wind-bar"></span></span></dd></div>
+          <div><dt>동태평양 용승</dt><dd><span class="sim-bar up" role="img" id="sim-up-meter"><span id="sim-up-bar"></span></span></dd></div>
+          <div><dt>동태평양 연안 물고기</dt><dd><span class="sim-bar fish" role="img" id="sim-fish-meter"><span id="sim-fish-bar"></span></span></dd></div>
+        </dl>
+      </div>
+      ${spec.profile ? `<div class="sim-profile">
+        <h4>수온 연직 분포 <span id="sim-profile-mode"></span></h4>
+        <svg id="sim-profile" viewBox="0 0 570 300" role="img" aria-labelledby="sim-profile-title">
+          <title id="sim-profile-title">서태평양과 동태평양의 수온 연직 분포</title>
+          ${Array.from({ length: 23 }, (_, i) => 10 + i).filter(t => t % 5).map(t => `<line class="minor" x1="${profileX(t)}" x2="${profileX(t)}" y1="30" y2="266"/><line x1="${profileX(t)}" x2="${profileX(t)}" y1="30" y2="34" stroke="var(--faint)"/>`).join('')}
+          ${[50, 150, 250].map(z => `<line class="minor" x1="60" x2="500" y1="${profileY(z)}" y2="${profileY(z)}"/>`).join('')}
+          ${[10, 15, 20, 25, 30].map(t => `<line x1="${profileX(t)}" x2="${profileX(t)}" y1="30" y2="266" stroke="#454b57"/><text x="${profileX(t)}" y="22" text-anchor="middle">${t}</text>`).join('')}
+          ${[0, 100, 200, 300].map(z => `<line x1="60" x2="500" y1="${profileY(z)}" y2="${profileY(z)}" stroke="#454b57"/><text x="52" y="${profileY(z) + 4}" text-anchor="end">${z}</text>`).join('')}
+          <text x="566" y="22" text-anchor="end" class="axis">수온(℃)</text>
+          <text x="8" y="292" class="axis">깊이(m)</text>
+          <path id="sim-prof-west-ref" class="ref west"/><path id="sim-prof-east-ref" class="ref east"/>
+          <path id="sim-prof-west" class="line west"/><path id="sim-prof-east" class="line east"/>
+          <g transform="translate(190 288)"><line x2="22" class="line west"/><text x="28" y="4">서태평양</text><line x1="110" x2="132" class="line east"/><text x="138" y="4">동태평양</text><line x1="220" x2="242" class="ref neutral"/><text x="248" y="4">평상시</text></g>
+        </svg>
+        <p class="sim-profile-note">수온이 깊이에 따라 급격히 낮아지는 구간이 수온 약층이에요. 두 지점의 수온 약층 깊이를 비교해 보세요.</p>
+      </div>` : ''}
+      <p class="sim-model-note">수온과 기압은 수업용 가상 자료이고, 바람·용승·구름·생물의 양은 개념을 보여 주는 모형입니다.</p>
+    </section>`;
+
+  const $ = selector => container.querySelector(selector);
+  const svg = {
+    warm: $('#sim-warm-layer'), thermo: $('#sim-thermocline'), thermoLabel: $('#sim-thermo-label'),
+    stops: [0, 1, 2].map(index => $(`#sim-warm-${index}`)),
+    winds: [$('#sim-wind-0'), $('#sim-wind-1')], windWest: $('#sim-wind-west'), windLabel: $('#sim-wind-label'),
+    currentWest: [$('#sim-current-west'), $('#sim-current-west-label')],
+    airNormal: [$('#sim-air-normal'), $('#sim-labels-normal')], airElNino: [$('#sim-air-elnino'), $('#sim-labels-elnino')],
+    air: [...container.querySelectorAll('.sim-air path')], up: $('#sim-upwelling'),
+    plankton: [...$('#sim-plankton').children], particles: [...$('#sim-particles').children], fish: [...$('#sim-fish').children],
+    boat: $('#sim-boat'), cloud: $('#sim-cloud'), rain: [...container.querySelectorAll('.sim-rain path')],
+    pressureMarks: ['west-low', 'west-high', 'center-low', 'east-high'].map(id => $(`#sim-p-${id}`)), airEast: $('#sim-air-east'),
+    profile: spec.profile ? ['west', 'east'].flatMap(id => [$(`#sim-prof-${id}`), $(`#sim-prof-${id}-ref`)]) : null,
+    westBadge: $('#sim-west-badge'), eastBadge: $('#sim-east-badge'), mode: $('#sim-mode-badge'), title: $('#sim-scene-title'),
+  };
+  const ui = {
+    states: [...container.querySelectorAll('.sim-switch button')], auto: $('#sim-auto'), modeText: $('#sim-mode-text'),
+    westTemp: $('#sim-west-temp'), eastTemp: $('#sim-east-temp'), westPressure: $('#sim-west-pressure'), eastPressure: $('#sim-east-pressure'),
+    wind: [$('#sim-wind-meter'), $('#sim-wind-bar')], up: [$('#sim-up-meter'), $('#sim-up-bar')], fish: [$('#sim-fish-meter'), $('#sim-fish-bar')],
+  };
+  const panel = container.closest('[role="tabpanel"]');
+  const state = { elNino: 0, timer: null };
+  let current = 0;
+
+  const WARM = [200, 116, 63];
+  const COOL = [47, 143, 163];
+  const mixRgb = amount => WARM.map((value, index) => Math.round(lerp(value, COOL[index], amount)));
+  /* 각 색 지점: [평상시, 엘니뇨 시, 라니냐 시] */
+  const STOPS = [
+    [WARM, [186, 120, 72], [208, 110, 56]],
+    [mixRgb(0.55), WARM, mixRgb(0.78)],
+    [COOL, [196, 118, 66], [34, 120, 152]],
+  ];
+  const color = (from, to, amount) => `rgb(${from.map((value, index) => Math.round(lerp(value, to[index], amount))).join(',')})`;
+  const strength = e => e >= 0
+    ? { wind: 1 - 0.75 * e, up: 1 - 0.85 * e, fish: 1 - 0.6 * e }
+    : { wind: 1 - 0.3 * e, up: 1 - 0.3 * e, fish: 1 - 0.3 * e };
+  const temp = (site, e) => piece(site.temp, e);
+  const pressure = (site, e) => piece(site.pressure, e);
+  const phases = { wind: 0, up: 0, particle: 0, rain: 0, air: 0 };
+  const fade = (nodes, value) => nodes.forEach(node => { node.style.opacity = value.toFixed(2); });
+
+  function bezier(t) {
+    const p = [[560, 410], [640, 400], [676, 300], [682, 200]];
+    const m = 1 - t;
+    const k = [m * m * m, 3 * m * m * t, 3 * m * t * t, t * t * t];
+    return [0, 1].map(axis => k.reduce((sum, weight, index) => sum + weight * p[index][axis], 0));
+  }
+
+  function draw(time) {
+    const e = current;
+    const p = Math.max(e, 0);
+    const k = Math.max(-e, 0);
+    const { wind, up, fish } = strength(e);
+    const westDepth = 315 - 33 * p + 15 * k;
+    const eastDepth = 210 + 58 * p - 14 * k;
+    svg.warm.setAttribute('d', `M62 ${SEA} H700 V${eastDepth.toFixed(1)} C520 ${eastDepth.toFixed(1)} 260 ${westDepth.toFixed(1)} 62 ${westDepth.toFixed(1)} Z`);
+    svg.thermo.setAttribute('d', `M62 ${westDepth.toFixed(1)} C260 ${westDepth.toFixed(1)} 520 ${eastDepth.toFixed(1)} 700 ${eastDepth.toFixed(1)}`);
+    svg.thermoLabel.setAttribute('y', ((westDepth + eastDepth) / 2 + 22).toFixed(1));
+    svg.stops.forEach((stop, index) => stop.setAttribute('stop-color', e >= 0 ? color(STOPS[index][0], STOPS[index][1], p) : color(STOPS[index][0], STOPS[index][2], k)));
+    svg.westBadge.textContent = `${temp(west, e).toFixed(1)}℃ · ${Math.round(pressure(west, e))} hPa`;
+    svg.eastBadge.textContent = `${temp(east, e).toFixed(1)}℃ · ${Math.round(pressure(east, e))} hPa`;
+
+    const windEnd = lerp(176, 452, p);
+    svg.winds.forEach((path, index) => {
+      path.setAttribute('d', `M596 ${172 + (index - 0.5) * 14} H${windEnd.toFixed(1)}`);
+      path.setAttribute('stroke-width', (1.4 + wind * 2.4).toFixed(2));
+      path.style.opacity = clamp(0.25 + wind * 0.75, 0, 1).toFixed(2);
+      path.style.strokeDashoffset = phases.wind + index * 13;
+    });
+    svg.windLabel.setAttribute('x', Math.max((596 + windEnd) / 2, lerp(386, 562, p)).toFixed(1));
+    svg.windWest.style.opacity = (0.75 * p).toFixed(2);
+    svg.windWest.style.strokeDashoffset = -phases.wind;
+
+    fade(svg.airNormal, 1 - p);
+    fade(svg.airElNino, p);
+    const [westLow, westHigh, centerLow, eastHigh] = svg.pressureMarks;
+    fade([westLow], 1 - p);
+    fade([westHigh, centerLow], p);
+    fade([eastHigh, svg.airEast], 1 - 0.45 * p);
+    eastHigh.setAttribute('transform', `translate(646 152) scale(${(1 + 0.2 * k - 0.15 * p).toFixed(3)})`);
+    westLow.setAttribute('transform', `translate(112 172) scale(${(1 + 0.2 * k).toFixed(3)})`);
+    if (svg.profile) {
+      const [westLine, westRef, eastLine, eastRef] = svg.profile;
+      westLine.setAttribute('d', profilePath(temp(west, e), piece(THERMO.west, e)));
+      eastLine.setAttribute('d', profilePath(temp(east, e), piece(THERMO.east, e)));
+      westRef.setAttribute('d', profilePath(west.temp[0], THERMO.west[0]));
+      eastRef.setAttribute('d', profilePath(east.temp[0], THERMO.east[0]));
+      fade([westRef, eastRef], Math.min(1, Math.abs(e) * 1.5));
+    }
+    svg.air.forEach(path => {
+      path.style.strokeDashoffset = phases.air;
+      path.style.strokeWidth = (3.4 + 1.6 * k).toFixed(2);
+    });
+    /* 엘니뇨 때도 표층 해수는 서쪽으로 흐르되, 무역풍이 약해져 흐름이 약해진다. */
+    const currentEnd = 330 + 170 * p - 40 * k;
+    svg.currentWest[0].setAttribute('d', `M650 207 H${currentEnd.toFixed(1)}`);
+    svg.currentWest[0].setAttribute('stroke-width', (2.6 - 1.2 * p + 1.2 * k).toFixed(2));
+    svg.currentWest[1].setAttribute('x', (currentEnd - 8).toFixed(1));
+    fade(svg.currentWest, lerp(1, 0.6, p));
+    svg.up.style.opacity = clamp(0.08 + up * 0.92, 0, 1).toFixed(2);
+    svg.up.setAttribute('stroke-width', (3 + 2 * k).toFixed(2));
+    svg.up.style.strokeDashoffset = phases.up;
+    svg.cloud.setAttribute('transform', `translate(${lerp(RISE[0], RISE[1], p).toFixed(1)} 0)`);
+    svg.rain.forEach(path => { path.style.strokeDashoffset = phases.rain; });
+
+    const planktonCount = 3 + 19 * up;
+    svg.plankton.forEach((dot, index) => {
+      dot.style.opacity = (clamp(planktonCount - index, 0, 1) * 0.9).toFixed(2);
+      dot.setAttribute('cy', (plankton[index].y + Math.sin(time * 0.9 + plankton[index].phase) * 1.5).toFixed(1));
+    });
+    const particleCount = 2 + 14 * up;
+    svg.particles.forEach((dot, index) => {
+      const item = particles[index];
+      const s = (item.offset + phases.particle) % 1.6;
+      let x;
+      let y;
+      if (s < 1) {
+        [x, y] = bezier(s);
+        x += item.jitter * (1 - s) * 0.6;
+      } else {
+        const drift = (s - 1) / 0.6;
+        [x, y] = bezier(1);
+        x -= drift * 190;
+        y += 6 + item.jitter * 0.4 + drift * 8;
+      }
+      const edge = Math.min(1, s / 0.08, (1.6 - s) / 0.2);
+      dot.setAttribute('cx', x.toFixed(1));
+      dot.setAttribute('cy', y.toFixed(1));
+      dot.style.opacity = (clamp(particleCount - index, 0, 1) * edge).toFixed(2);
+    });
+    const fishCount = 10 * fish;
+    svg.fish.forEach((item, index) => {
+      const [x, y] = fishBase[index];
+      const dx = Math.sin(time * 0.7 + index * 1.7) * 7;
+      const dy = Math.sin(time * 1.3 + index) * 2.5;
+      item.setAttribute('transform', `translate(${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)})`);
+      item.style.opacity = clamp(fishCount - index, 0, 1).toFixed(2);
+    });
+    svg.boat.setAttribute('transform', `translate(560 ${(SEA - 6 + Math.sin(time * 1.6) * 1.4).toFixed(1)})`);
+  }
+
+  function updateView() {
+    const e = state.elNino;
+    const name = stateName(e);
+    const { wind, up, fish } = strength(e);
+    ui.states.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.state) === e)));
+    svg.mode.textContent = name;
+    ui.modeText.textContent = name;
+    ui.westTemp.textContent = `${temp(west, e).toFixed(1)}℃`;
+    ui.eastTemp.textContent = `${temp(east, e).toFixed(1)}℃`;
+    ui.westPressure.textContent = `${pressure(west, e)} hPa`;
+    ui.eastPressure.textContent = `${pressure(east, e)} hPa`;
+    const diffCell = container.querySelector('#sim-pressure-diff');
+    if (diffCell) {
+      const diff = pressure(east, e) - pressure(west, e);
+      diffCell.textContent = `${diff > 0 ? '+' : diff < 0 ? '−' : ''}${Math.abs(diff)} hPa`;
+    }
+    const profileMode = container.querySelector('#sim-profile-mode');
+    if (profileMode) profileMode.textContent = `· ${name}`;
+    for (const [[meter, bar], value, label] of [[ui.wind, wind, '무역풍 세기'], [ui.up, up, '동태평양 용승'], [ui.fish, fish, '동태평양 연안 물고기']]) {
+      bar.style.width = `${Math.round(value / MAX * 100)}%`;
+      meter.setAttribute('aria-label', `${label}: 평상시를 100으로 할 때 ${Math.round(value * 100)}`);
+    }
+    const air = e > 0
+      ? '중앙 태평양에서 상승 기류, 서태평양과 동태평양에서 하강 기류'
+      : e < 0 ? '서태평양에서 상승 기류, 동태평양에서 하강 기류가 평상시보다 강함' : '서태평양에서 상승 기류, 동태평양에서 하강 기류';
+    svg.title.textContent = `${name}의 적도 태평양 단면. ${air}. 서태평양 표층 수온 ${temp(west, e).toFixed(1)}℃·기압 ${pressure(west, e)} hPa, 동태평양 표층 수온 ${temp(east, e).toFixed(1)}℃·기압 ${pressure(east, e)} hPa.`;
+    if (reduceMotion) {
+      current = e;
+      draw(0);
+    }
+  }
+
+  function select(value) {
+    state.elNino = value;
+    updateView();
+  }
+  function stop() {
+    clearInterval(state.timer);
+    state.timer = null;
+    ui.auto.textContent = '▶ 번갈아 보기';
+  }
+  ui.states.forEach(button => button.addEventListener('click', () => { stop(); select(Number(button.dataset.state)); }));
+  const cycle = hasLa ? [0, 1, 0, -1] : [0, 1];
+  let step = 0;
+  ui.auto.addEventListener('click', () => {
+    if (state.timer) { stop(); return; }
+    ui.auto.textContent = '❚❚ 멈춤';
+    const advance = () => {
+      step = (step + 1) % cycle.length;
+      if (cycle[step] === state.elNino) step = (step + 1) % cycle.length;
+      select(cycle[step]);
+    };
+    advance();
+    state.timer = setInterval(advance, 3600);
+  });
+  document.addEventListener('chapterchange', stop);
+
+  let last = performance.now();
+  let clock = 0;
+  function frame(now) {
+    const dt = Math.min(64, now - last);
+    last = now;
+    if (!panel?.hidden && !document.hidden) {
+      current += (state.elNino - current) * (1 - Math.exp(-dt / 320));
+      if (Math.abs(state.elNino - current) < 0.001) current = state.elNino;
+      const { wind, up } = strength(current);
+      clock += dt / 1000;
+      phases.wind -= dt * 0.05 * (0.15 + wind);
+      phases.up -= dt * 0.035 * (0.1 + up);
+      phases.particle += dt * 0.00011 * (0.2 + up);
+      phases.rain -= dt * 0.06;
+      phases.air -= dt * 0.03;
+      draw(clock);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  select(0);
+  if (reduceMotion) draw(0);
+  else requestAnimationFrame(frame);
+}
+  </script>
+  <script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const dialog = byId('answer-dialog');
+  let clearAfterDialog = [];
+
+  /* 비교할 상태: 엘니뇨 시(값 위치 1), 라니냐 시(값 위치 2) */
+  const STATES = [{ id: 'el', index: 1, name: '엘니뇨 시' }, ...(spec.laNina ? [{ id: 'la', index: 2, name: '라니냐 시' }] : [])];
+  const anomalyOf = (site, state) => Math.round((site.temp[state.index] - site.temp[0]) * 10) / 10;
+  const siteById = id => spec.sites.find(site => site.id === id);
+
+  function element(tag, text = '', className = '') {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+  function showNote(target, message, kind = '') {
+    target.textContent = message;
+    target.dataset.kind = kind;
+  }
+  function normalize(value) {
+    return value.normalize('NFKC').toLowerCase().trim().replace(/[\s·ㆍ]/g, '');
+  }
+  function parseNumber(text) {
+    const cleaned = text.normalize('NFKC').replace(/[−–—]/g, '-').replace(/℃|°c|°|도|\s/gi, '');
+    return cleaned === '' ? NaN : Number(cleaned);
+  }
+  function signed(value) {
+    return `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value).toFixed(1)}`;
+  }
+  function blankInput(id, hint, label) {
+    const input = document.createElement('input');
+    Object.assign(input, { className: 'blank', id, maxLength: 20, placeholder: hint, autocomplete: 'off' });
+    input.setAttribute('aria-label', `${label}, 힌트 ${hint}`);
+    return input;
+  }
+
+  /* 빈칸 문제 그리기 */
+  const quizItems = [];
+  const quizTable = byId('quiz-table');
+  const head = quizTable.createTHead().insertRow();
+  for (const heading of ['구분', '평상시', ...spec.quiz.columns]) {
+    const th = element('th', heading);
+    th.scope = 'col';
+    head.append(th);
+  }
+  const body = quizTable.createTBody();
+  spec.quiz.rows.forEach((row, index) => {
+    const tr = body.insertRow();
+    const th = element('th', row.label);
+    th.scope = 'row';
+    tr.append(th, element('td', row.normal));
+    row.cells.forEach((item, column) => {
+      const name = spec.quiz.columns[column];
+      const cell = element('td', item.before);
+      const input = blankInput(`quiz-${index}-${column}`, item.hint, `${row.label} ${name}`);
+      cell.append(input);
+      tr.append(cell);
+      quizItems.push({ field: input, label: `${row.label} (${name})`, accept: item.answers, display: item.answers[0] });
+    });
+  });
+  byId('quiz-sentences').replaceChildren(...spec.quiz.sentences.map((parts, sentence) => {
+    const li = document.createElement('li');
+    let blank = 0;
+    parts.forEach((part, index) => {
+      if (typeof part === 'string') { li.append(part); return; }
+      blank++;
+      const input = blankInput(`quiz-s${sentence}-${index}`, part.hint, `정리 ${sentence + 1}번 ${blank}번째 빈칸`);
+      li.append(input);
+      quizItems.push({ field: input, label: `정리 ${sentence + 1}번의 ${blank}번째 빈칸`, accept: part.answers, display: part.answers[0] });
+    });
+    return li;
+  }));
+
+  /* 채점: 버튼으로 확인 → 두 번째 오답에서 틀린 칸의 정답 안내 → 팝업을 닫으면 틀린 칸만 비우고 다시 입력 */
+  function makeGrader({ items, button, note, title, onChange }) {
+    const grader = { passed: false, attempts: 0 };
+    const isRight = item => item.test ? item.test(item.field.value) : item.accept.some(answer => normalize(answer) === normalize(item.field.value));
+    button.addEventListener('click', () => {
+      if (!items.every(item => item.field.value.trim() !== '')) {
+        showNote(note, '모든 빈칸을 채운 뒤 확인해 주세요.', 'error');
+        return;
+      }
+      const wrong = items.filter(item => {
+        const right = isRight(item);
+        item.field.classList.toggle('correct', right);
+        item.field.classList.toggle('incorrect', !right);
+        return !right;
+      });
+      grader.passed = wrong.length === 0;
+      onChange?.();
+      if (grader.passed) {
+        grader.attempts = 0;
+        showNote(note, '모두 맞혔습니다.', 'success');
+        return;
+      }
+      grader.attempts++;
+      showNote(note, `${wrong.length}개를 다시 확인해 주세요.`, 'error');
+      if (grader.attempts >= 2) {
+        grader.attempts = 0;
+        clearAfterDialog = wrong.map(item => item.field);
+        byId('answer-title').textContent = title;
+        byId('answer-lines').replaceChildren(...wrong.map(item => element('li', `${item.label} → ${item.display}`)));
+        dialog.showModal();
+      }
+    });
+    for (const { field } of items) {
+      field.addEventListener('input', () => {
+        const changed = grader.passed || field.classList.contains('correct') || field.classList.contains('incorrect');
+        grader.passed = false;
+        field.classList.remove('correct', 'incorrect');
+        if (changed) showNote(note, '수정한 답을 다시 확인해 주세요.');
+        onChange?.();
+      });
+    }
+    return grader;
+  }
+
+  const anomalyItems = [];
+  byId('anomaly-fields').replaceChildren(...STATES.flatMap(state => ['east', 'west'].map(id => {
+    const site = siteById(id);
+    const row = document.createElement('div');
+    const label = element('label', `${STATES.length > 1 ? `${state.name} ` : ''}${site.name} 표층 수온 편차`);
+    const input = document.createElement('input');
+    Object.assign(input, { className: 'blank', id: `anomaly-${state.id}-${id}`, type: 'text', maxLength: 10, autocomplete: 'off', placeholder: '부호+숫자' });
+    label.htmlFor = input.id;
+    row.append(label, input, element('span', '℃'));
+    const answer = anomalyOf(site, state);
+    anomalyItems.push({
+      field: input,
+      label: `${state.name} ${site.name} 표층 수온 편차 (${site.temp[state.index].toFixed(1)} − ${site.temp[0].toFixed(1)})`,
+      /* 그림·그래프에서 읽는 값이라 ±0.5℃까지 인정하되, 부호(+, −)는 맞아야 한다. */
+      test: value => {
+        const number = parseNumber(value);
+        return Math.abs(number - answer) <= 0.5 + 1e-9 && Math.sign(number) === Math.sign(answer);
+      },
+      display: `${signed(answer)}℃`,
+    });
+    return row;
+  })));
+  const anomaly = makeGrader({
+    items: anomalyItems,
+    button: byId('check-anomaly'), note: byId('anomaly-note'), title: '수온 편차 정답', onChange: drawAnomalyChart,
+  });
+  makeGrader({ items: quizItems, button: byId('check-quiz'), note: byId('quiz-note'), title: '틀린 빈칸의 정답' });
+
+  function drawAnomalyChart() {
+    const figure = byId('anomaly-chart');
+    figure.hidden = !anomaly.passed;
+    if (!anomaly.passed || figure.childElementCount) return;
+    const zero = 104;
+    const unit = 24;
+    const grouped = STATES.length > 1;
+    const width = grouped ? 500 : 360;
+    const bars = STATES.map((state, group) => ['west', 'east'].map((id, index) => {
+      const site = siteById(id);
+      const value = anomalyOf(site, state);
+      const x = (grouped ? 180 + group * 180 : 190) + index * (grouped ? 78 : 110);
+      const top = value >= 0 ? zero - value * unit : zero;
+      const height = Math.abs(value) * unit;
+      const fill = value >= 0 ? '#e8a06c' : '#6fb3e6';
+      const valueY = value >= 0 ? top - 8 : top + height + 18;
+      return `<rect x="${x - 26}" y="${top}" width="52" height="${height}" rx="3" fill="${fill}"/>
+        <text class="value" x="${x}" y="${valueY}" text-anchor="middle">${signed(value)}℃</text>
+        <text x="${x}" y="196" text-anchor="middle">${site.name}</text>`;
+    }).join('') + (grouped ? `<text class="value" x="${180 + group * 180 + 39}" y="218" text-anchor="middle">${state.name}</text>` : '')).join('');
+    const summary = STATES.map(state => `${state.name} ${spec.sites.map(site => `${site.name} ${signed(anomalyOf(site, state))}℃`).join(', ')}`).join('; ');
+    figure.innerHTML = `<svg viewBox="0 0 ${width} ${grouped ? 228 : 210}" role="img" aria-label="표층 수온 편차: ${summary}">
+        <text x="14" y="18">수온 편차(℃)</text>
+        <line x1="40" x2="${width - 20}" y1="${zero}" y2="${zero}" stroke="var(--faint)"/>
+        <text x="34" y="${zero + 4}" text-anchor="end">0</text>
+        <text x="44" y="${zero - 10}">↑ 따뜻함(+)</text>
+        <text x="44" y="${zero + 22}">↓ 차가움(−)</text>
+        ${bars}
+      </svg>
+      <figcaption>막대가 0보다 위(+)이면 평상시보다 따뜻하고, 아래(−)이면 평상시보다 차갑습니다.</figcaption>`;
+  }
+
+  dialog.addEventListener('close', () => {
+    if (!clearAfterDialog.length) return;
+    for (const field of clearAfterDialog) {
+      field.value = '';
+      field.classList.remove('incorrect');
+    }
+    clearAfterDialog[0].focus();
+    clearAfterDialog = [];
+  });
+
+  if (typeof renderActivity === 'function') renderActivity(byId('activity'));
+
+  /* 챕터 이동 (온실효과 열수지 페이지와 같은 방식) */
+  const chapters = ['compare', 'quiz'];
+  const names = spec.chapterNames;
+  const tabs = [...document.querySelectorAll('.chapter-tab')];
+  const previous = document.querySelector('.chapter-move.previous');
+  const next = document.querySelector('.chapter-move.next');
+  let active = -1;
+  function show(index) {
+    if (active === index) return;
+    if (dialog.open) dialog.close();
+    active = index;
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      byId(tab.getAttribute('aria-controls')).hidden = i !== index;
+    });
+    previous.hidden = index === 0;
+    next.hidden = index === chapters.length - 1;
+    previous.textContent = previous.hidden ? '' : `← ${names[index - 1]}`;
+    next.textContent = next.hidden ? '' : `${names[index + 1]} →`;
+    document.dispatchEvent(new CustomEvent('chapterchange', { detail: { id: chapters[index] } }));
+  }
+  function navigate(index, focus = false) {
+    if (index < 0 || index >= chapters.length) return;
+    const hash = `#chapter-${chapters[index]}`;
+    if (location.hash !== hash) location.hash = hash;
+    show(index);
+    if (focus) {
+      tabs[index].focus({ preventScroll: true });
+      document.querySelector('.chapter-nav').scrollIntoView({ block: 'start' });
+    }
+  }
+  function fromHash() {
+    const index = chapters.indexOf(location.hash.replace(/^#(?:chapter-)?/, ''));
+    show(index < 0 ? 0 : index);
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => navigate(i));
+    tab.addEventListener('keydown', event => {
+      const destination = { ArrowLeft: (i + chapters.length - 1) % chapters.length, ArrowRight: (i + 1) % chapters.length, Home: 0, End: chapters.length - 1 }[event.key];
+      if (destination === undefined) return;
+      event.preventDefault();
+      navigate(destination);
+      tabs[destination].focus();
+    });
+  });
+  previous.addEventListener('click', () => navigate(active - 1, true));
+  next.addEventListener('click', () => navigate(active + 1, true));
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+  </script>
+</body>
+</html>
