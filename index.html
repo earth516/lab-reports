@@ -2,532 +2,275 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SJ SCIENCE LAB</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* 메인 글꼴: Pretendard (2026-11-01 확정) */
-button,input,select,textarea{font-family:var(--sans)}
+:root{
+  --bg:#f8efe4; --ink:#1c2326; --ink2:#5d666b; --ink3:#9a8f80; --line:rgba(160,110,60,.18);
+  --card:rgba(255,251,245,.82); --cardline:rgba(214,180,140,.42); --accent:#0f766e;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);
+  -webkit-font-smoothing:antialiased;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
 
-  :root {
-    --sans: "Pretendard", "Pretendard Variable", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    --bg: #0a0d14;
-    --panel: #12161f;
-    --panel-2: #171c27;
-    --line: rgba(148, 163, 194, .14);
-    --line-strong: rgba(148, 163, 194, .32);
-    --text: #e8eaee;
-    --sub: #8b909b;
-    --sub-2: #676d81;
-    --accent: #7dd3c8;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    --shadow: 0 18px 46px -20px rgba(0,0,0,.7);
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background:
-      radial-gradient(1000px 600px at 10% -8%, #17243d 0%, rgba(23,36,61,0) 58%),
-      radial-gradient(880px 520px at 96% 2%, #1e2a3d 0%, rgba(30,42,61,0) 52%),
-      radial-gradient(820px 560px at 82% 110%, #10251f 0%, rgba(16,37,31,0) 55%),
-      var(--bg);
-    color: var(--text);
-    font-family:var(--sans);
-    line-height: 1.55; letter-spacing: -.01em; -webkit-font-smoothing: antialiased;
-    min-height: 100dvh;
-  }
-  .wrap { max-width: 1060px; margin: 0 auto; padding: clamp(28px,4vw,52px) 20px 80px; position: relative; }
+/* ---------- 위쪽 하늘 ---------- */
+.sky{position:relative;color:#fff;background:#1a2340 url(assets/images/sky.webp) center 82%/cover}
+.sky::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,44,.62),rgba(14,20,44,.28) 55%,rgba(14,20,44,.12))}
+.sky::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:64px;background:linear-gradient(rgba(248,239,228,0),var(--bg));pointer-events:none}
+@media (max-width:700px){.sky{background-image:url(assets/images/sky-sm.webp)}}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;height:60px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.02em}
+.brand b{color:#ffcf99}
+.back{font-size:13.5px;color:rgba(255,255,255,.85);display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px}
+.back:hover{background:rgba(255,255,255,.12)}
+.hero{display:flex;align-items:center;gap:16px;padding:34px 0 52px}
+.hero img{width:72px;height:72px;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.hero h1{margin:0;font-size:clamp(24px,4vw,32px);letter-spacing:-.03em;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hero p{margin:2px 0 0;font-size:14px;opacity:.85}
 
-  /* ---------- 배경 별빛 ---------- */
-  .starfield { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-  .star {
-    position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%;
-    animation: twinkle 3.4s ease-in-out infinite;
-  }
-  @keyframes twinkle { 0%, 100% { opacity: .12; } 50% { opacity: .85; } }
-  .shooting-star {
-    position: absolute; width: 3px; height: 3px; background: #fff; border-radius: 50%;
-    opacity: 0; animation: shoot 7s linear infinite;
-  }
-  .shooting-star::before {
-    content: ""; position: absolute; top: 50%; right: 0; width: 90px; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.85));
-    transform: translateY(-50%);
-  }
-  @keyframes shoot {
-    0% { opacity: 0; transform: translate(0, 0); }
-    4% { opacity: 1; }
-    22% { opacity: 0; transform: translate(-260px, 170px); }
-    100% { opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .star, .shooting-star { animation: none; opacity: .4; }
-  }
+/* ---------- 시뮬레이션 | 보고서 · 과목 탭 ---------- */
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:-18px 0 18px;position:relative;z-index:2}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,251,245,.9);border:1px solid var(--cardline);box-shadow:0 6px 18px -12px rgba(150,80,30,.45)}
+.seg a{padding:8px 16px;border-radius:999px;font-weight:800;font-size:14.5px;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+.seg a img{width:22px;height:22px}
+.seg a.on{background:var(--ink);color:#fff}
+.tabs{display:inline-flex;gap:6px}
+.tabs button{padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink2);border:1px solid var(--cardline);background:rgba(255,251,245,.7);display:inline-flex;align-items:center;gap:5px}
+.tabs button.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+.tabs button .n{font-size:12px;opacity:.75}
 
-  /* ---------- 헤더 ---------- */
-  .hero { position: relative; padding-bottom: 26px; margin-bottom: 26px; }
-  .globe-deco {
-    position: absolute; top: -30px; right: -10px; width: 190px; height: 190px;
-    opacity: .55; animation: spin 40s linear infinite; pointer-events: none;
-  }
-  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  @media (max-width: 720px) { .globe-deco { width: 120px; height: 120px; top: -10px; opacity: .4; } }
-  @media (prefers-reduced-motion: reduce) { .globe-deco { animation: none; } }
-  h1 {
-    position: relative; z-index: 1;
-    font-size: clamp(32px,5vw,44px); font-weight: 900; letter-spacing: -.04em; margin: 0 0 12px;
-    background: linear-gradient(110deg, #ffffff 0%, var(--accent) 55%, #8d9bff 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .lead { position: relative; z-index: 1; color: var(--sub); margin: 0; font-size: 14.5px; white-space: nowrap; }
-  @media (max-width: 760px) { .lead { white-space: normal; } }
+/* ---------- 목록 ---------- */
+.group{margin:22px 0 10px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:var(--ink2)}
+.group i{font-style:normal}
+.group::after{content:'';flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{position:relative;display:flex;align-items:center;gap:14px;padding:14px 40px 14px 14px;min-height:84px;text-align:left;
+  background:var(--card);border:1px solid var(--cardline);border-radius:18px;box-shadow:0 6px 20px -12px rgba(150,80,30,.35);
+  backdrop-filter:blur(6px);transition:transform .15s,box-shadow .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(150,80,30,.45);border-color:color-mix(in srgb,var(--c) 45%,#e6d6c2)}
+.card .ic{flex:none;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:26px;line-height:1;
+  background:color-mix(in srgb,var(--c) 16%,#fffaf3);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 24%,transparent),0 4px 10px -6px color-mix(in srgb,var(--c) 60%,transparent);transition:transform .2s}
+.card:hover .ic{transform:scale(1.07) rotate(-3deg)}
+.card .tx{min-width:0}
+.card h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.card p{margin:3px 0 0;font-size:12.5px;color:#8b7f70;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .arr{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#b9ab98;transition:transform .15s,color .15s}
+.card:hover .arr{transform:translate(3px,-50%);color:var(--c)}
+.card .done{position:absolute;top:10px;right:12px;font-size:11px;font-weight:800;color:var(--accent)}
+.card.soon{cursor:default;opacity:.6}
+.card.soon:hover{transform:none;box-shadow:0 6px 20px -12px rgba(150,80,30,.35)}
+.card.soon .tag{position:absolute;top:10px;right:12px;font-size:11px;font-weight:800;color:#a16207;background:#fef3c7;border-radius:6px;padding:1px 6px}
+.locked{margin:26px 0;padding:34px 20px;text-align:center;border:1px dashed var(--cardline);border-radius:18px;background:rgba(255,251,245,.6)}
+.locked b{display:block;font-size:17px;margin:6px 0 4px}
+.locked p{margin:0;color:var(--ink2);font-size:14px}
+.locked a{display:inline-block;margin-top:14px;padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:14px}
+.empty{padding:40px 0;text-align:center;color:var(--ink3)}
+footer{max-width:1040px;margin:40px auto 0;padding:24px 20px 40px;font-size:12.5px;color:var(--ink3)}
 
-  /* ---------- 탭 ---------- */
-  .tabbar {
-    display: inline-flex; gap: 4px; padding: 5px; margin-bottom: 30px;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 13px;
-  }
-  .tabbtn {
-    font: 700 14px/1 var(--sans); color: var(--sub); background: none; border: none;
-    border-radius: 9px; padding: 10px 18px; cursor: pointer;
-    transition: color .15s, background-color .15s;
-  }
-  .tabbtn:hover { color: var(--text); background: rgba(255,255,255,.04); }
-  .tabbtn.active { color: #0a0d14; background: var(--accent); }
-  .tabbtn.active:hover { background: var(--accent); }
-
-  /* ---------- 검색 ---------- */
-  #search {
-    width: 100%; font: inherit; font-weight: 600;
-    padding: 12px 16px; color: var(--text);
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-    margin-bottom: 36px; transition: border-color .15s, box-shadow .15s;
-  }
-  #search::placeholder { color: var(--sub-2); }
-  #search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
-
-  /* ---------- 하위 분류 ---------- */
-  .subcategory { margin-bottom: 30px; padding-left: 18px; border-left: 2px solid color-mix(in srgb, var(--cc) 40%, transparent); }
-  .subcategory:last-child { margin-bottom: 0; }
-  .subhead { display: flex; align-items: baseline; gap: 9px; margin-bottom: 12px; }
-  .subhead .icon { font-size: 15px; }
-  .subhead h3 { font-size: 14px; font-weight: 800; color: var(--cc); margin: 0; }
-  .subhead .subcount { font: 600 13px/1 var(--mono); color: var(--sub-2); }
-
-  /* ---------- 보고서 카드 ---------- */
-  .list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  @media (max-width: 900px) { .list { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .list { grid-template-columns: 1fr; } }
-
-  .card {
-    position: relative; display: flex; align-items: center; gap: 13px;
-    background: linear-gradient(180deg, var(--panel-2), var(--panel));
-    border: 1px solid var(--line); border-radius: 14px;
-    padding: 15px 17px; text-decoration: none; color: var(--text);
-    transition: transform .15s, border-color .15s, box-shadow .15s;
-  }
-  .card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--cc) 55%, var(--line-strong)); box-shadow: var(--shadow); }
-  .card:focus-visible { outline: 2px solid var(--cc); outline-offset: 2px; }
-  .card .emoji {
-    flex: none; width: 42px; height: 42px; display: grid; place-items: center;
-    font-size: 21px; background: rgba(255,255,255,.03);
-    border: 1px solid var(--line); border-radius: 11px;
-  }
-  .card .txt { flex: 1; min-width: 0; }
-  .card h3 { font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; margin: 0; }
-  .card p { font-size:13px; color: var(--sub); margin: 2px 0 0; line-height: 1.5; }
-
-  .card.soon { opacity: .55; pointer-events: none; }
-  .card.soon h3::after {
-    content: "준비 중"; font-size: 10.5px; font-weight: 700; vertical-align: 2px;
-    margin-left: 7px; padding: 2px 8px; border-radius: 999px;
-    border: 1px solid var(--sub-2); color: var(--sub-2);
-  }
-
-  .empty-slot {
-    border: 1px dashed var(--line-strong); border-radius: 14px;
-    padding: 18px; text-align: center;
-    color: var(--sub-2); font-size: 12.5px; font-weight: 600;
-    display: flex; align-items: center; justify-content: center;
-  }
-
-  #empty { display: none; font-weight: 700; font-size: 14px; color: var(--sub); padding: 6px 2px; }
-
-  /* ---------- 푸터 ---------- */
-  footer { margin-top: 50px; padding-top: 1.4rem; border-top: 1px solid var(--line); }
-  .footer-top {
-    position: relative; display: flex; align-items: center; justify-content: flex-end;
-    min-height: 40px;
-  }
-  .footer-copy {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    margin: 0; font-size:13px; color: var(--sub-2); line-height: 20px;
-    text-align: center; white-space: nowrap;
-  }
-  .footer-links { display: flex; align-items: center; gap: .6rem; }
-  @media (max-width: 640px) {
-    .footer-top { position: static; flex-direction: column-reverse; align-items: center; gap: .8rem; }
-    .footer-copy { position: static; transform: none; white-space: normal; }
-  }
-
-  .yt-badge {
-    display: inline-flex; align-items: center; gap: .5rem;
-    height: 40px; padding: 0 1rem 0 .7rem; box-sizing: border-box;
-    background: var(--panel); border: 1.5px solid var(--line); border-radius: 999px;
-    color: var(--text); text-decoration: none; font-weight: 700; font-size: .8rem;
-    transition: border-color .15s, transform .1s;
-  }
-  .yt-badge:hover { border-color: var(--accent); transform: translateY(-1px); }
-  .yt-badge .play {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 18px; height: 18px; border-radius: 5px; background: var(--accent); flex: none;
-  }
-  .yt-badge .play::before {
-    content: ""; width: 0; height: 0; margin-left: 2px;
-    border-style: solid; border-width: 4px 0 4px 7px;
-    border-color: transparent transparent transparent #0a0d14;
-  }
-  .yt-badge .badge-icon { font-size: .85rem; line-height: 1; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .card, #search { transition: none; }
-  }
-
-/* 공통 머리글과 저장 상태 */
-header.brand-header{display:flex;align-items:center;gap:10px;padding-left:18px}
-header.brand-header .header-copy,header.brand-header .titles{min-width:0;flex:1}
-.brand-mark{display:flex;align-items:center;justify-content:center;flex:0 0 52px;width:52px;height:52px;border-radius:12px;text-decoration:none}
-.brand-mark img{display:block;width:100%;height:auto}
-.brand-mark:focus-visible{outline:2px solid var(--sea,#7dd3c8);outline-offset:4px}
-.save-strip{display:flex;justify-content:flex-end;padding:4px 18px;background:#101216;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--faint)}
-.save-strip [data-state="saved"],.save-strip [data-state="pdf"]{color:#9cddd2}.save-strip [data-state="error"]{color:#ffb2a7}
-@media(max-width:700px){header.brand-header{padding-left:12px;gap:8px}.brand-mark{flex-basis:44px;width:44px;height:44px}.save-strip{padding:4px 12px}}
-@media print{.save-strip{display:none!important}}
-
-.hero-brand{display:flex;align-items:center;gap:10px;position:relative;z-index:1}.hero-copy{min-width:0}.hero .lead{white-space:normal}.hero h1{margin-bottom:5px}
-.card .progress{display:inline-block;margin-top:7px;padding:2px 7px;border-radius:5px;background:#7dd3c812;color:#a4d7cf;font-size:13px;line-height:1.5}.card .progress.done{color:#b7e7c0;background:#6fcf9712}.card .progress.error{color:#ffb2a7;background:#e06a5b12}
-@media(max-width:560px){.hero-brand{gap:8px}.hero h1{font-size:clamp(24px,6vw,32px)}.card h3{font-size:16px}}
+/* ---------- 첫 화면 (둘 중 고르기) ---------- */
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:-18px;position:relative;z-index:2}
+.pick a{display:flex;align-items:center;gap:16px;padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--cardline);box-shadow:0 8px 24px -14px rgba(150,80,30,.45);transition:transform .15s}
+.pick a:hover{transform:translateY(-3px)}
+.pick img{width:72px;height:72px}
+.pick b{display:block;font-size:19px}
+.pick span{font-size:13px;color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:80}
 </style>
 </head>
 <body>
-<div class="starfield" id="starfield"></div>
-
-<div class="wrap">
-  <header class="hero">
-    <svg class="globe-deco" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="100" cy="100" r="78" stroke="#7dd3c8" stroke-width="1" opacity=".55"/>
-      <ellipse cx="100" cy="100" rx="78" ry="26" stroke="#7dd3c8" stroke-width="1" opacity=".4"/>
-      <ellipse cx="100" cy="100" rx="78" ry="52" stroke="#7dd3c8" stroke-width="1" opacity=".4"/>
-      <ellipse cx="100" cy="100" rx="26" ry="78" stroke="#8d9bff" stroke-width="1" opacity=".4"/>
-      <ellipse cx="100" cy="100" rx="52" ry="78" stroke="#8d9bff" stroke-width="1" opacity=".4"/>
-      <line x1="100" y1="22" x2="100" y2="178" stroke="#8d9bff" stroke-width="1" opacity=".4"/>
-      <line x1="22" y1="100" x2="178" y2="100" stroke="#7dd3c8" stroke-width="1" opacity=".4"/>
-      <circle cx="100" cy="100" r="2.5" fill="#7dd3c8"/>
-    </svg>
-    <div class="hero-brand"><a class="brand-mark" href="index.html" aria-label="실험 보고서 목록으로"><img src="assets/images/sj-science-logo.png" alt="" width="128" height="124"></a><div class="hero-copy"><h1>SJ SCIENCE LAB</h1>
-    <p class="lead">직접 조작하며 탐구할 수 있는 디지털 실험실입니다. 각 수업에 맞는 활동을 선택해 탐구를 시작해 보세요.</p></div></div>
-  </header>
-
-  <div class="tabbar" id="tabbar"></div>
-
-  <input id="search" type="text" placeholder="검색하기…" aria-label="보고서 검색">
-
-  <main id="content"></main>
-  <p id="empty">조건에 맞는 보고서가 없어요.</p>
-
-  <footer>
-    <div class="footer-top">
-      <p class="footer-copy">© 교사 이상준. All rights reserved.<br>오류제보/문의: cepheid@kakao.com</p>
-      <div class="footer-links">
-        <a class="yt-badge" href="https://www.youtube.com/@science_earth" target="_blank" rel="noopener">
-          <span class="play"></span> 유튜브
-        </a>
-        <a class="yt-badge" href="https://linktr.ee/earth_sj" target="_blank" rel="noopener">
-          <span class="badge-icon">🌍</span> Linktree
-        </a>
-      </div>
+<header class="sky">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://earth516.github.io/earthscience/"><b>SJ's</b> EarthScience</a>
+      <a class="back" href="https://earth516.github.io/earthscience/">← 허브로</a>
     </div>
-  </footer>
-</div>
+    <div class="hero" id="hero"></div>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<footer>SJ SCIENCE LAB · 시뮬레이션과 실험·활동 보고서</footer>
 
 <script>
-/* ================================================================
-   보고서 목록 - 새 보고서를 추가하려면 여기에 한 항목만 붙이면 됩니다!
-   1) reports/ 안에 폴더를 만들고 index.html을 넣고
-   2) 아래 REPORTS 배열에 { } 항목을 추가하세요.
-   tab은 TABS의 id와, subcategory는 그 탭의 subs 값과 정확히 같아야 합니다.
-   soon: true 를 넣으면 '준비 중' 카드로 표시됩니다.
-   색상·아이콘은 SUB_META 에서만 관리하면 됩니다.
-   ================================================================ */
-const SUB_META = {
-  '대기·해양': { color: '#6fb3e6', icon: '🌊' },
-  '지질':      { color: '#e0913e', icon: '🌋' },
-  '우주':      { color: '#7d8cff', icon: '🪐' },
-  '융합':      { color: '#2bb6a4', icon: '🔗' },
-  '물리학':    { color: '#7d8cff', icon: '⚛️' },
-  '화학':      { color: '#ff8a65', icon: '🧪' },
-  '생명과학':  { color: '#6fcf97', icon: '🧬' },
-  '지구과학':  { color: '#e0913e', icon: '🌍' },
-};
+/* ======================================================================
+   SJ SCIENCE LAB — 시뮬레이션 / 실험·활동 보고서
+   주소:  ?view=sim    → 시뮬레이션 실험실
+          ?view=report → 실험·활동 보고서
+          (없으면 둘 중 고르는 첫 화면)
 
+   항목 추가하는 법: 아래 ITEMS 에 한 줄(객체)을 넣으면 돼요.
+     kind : 'sim'(시뮬레이션) | 'report'(보고서)
+     tab  : 'earth'(지구과학) | 'integrated'(통합과학·과탐실)
+     sub  : 탭 안의 작은 묶음 이름 (SUBS 에 있는 이름)
+     id   : 영어 이름 — 허브의 '탐구' 배지 기록에 쓰여요. 한 번 정하면 바꾸지 마세요.
+     url  : 실제 파일 위치 (reports/... 폴더)
+     soon : true 면 '준비 중'으로 흐리게
+   ====================================================================== */
+const HUB_API = 'https://script.google.com/macros/s/AKfycbzCrCbuo4H1CHfCxgkQcD2WdlTvdyIz7TbX-ypP_0MtV5urRvPQGSj_ELE78_K-MDYL/exec';
+const HUB_URL = 'https://earth516.github.io/earthscience/';
+
+const SUBS = {
+  '대기·해양': { color: '#3b82c4', icon: '🌊' },
+  '지질':      { color: '#d97706', icon: '🪨' },
+  '우주':      { color: '#6366f1', icon: '🪐' },
+  '물리학':    { color: '#6366f1', icon: '⚛️' },
+  '화학':      { color: '#ea580c', icon: '🧪' },
+  '생명과학':  { color: '#16a34a', icon: '🧬' },
+  '지구과학':  { color: '#0f766e', icon: '🌍' },
+};
 const TABS = [
-  { id: 'earth',      label: '지구과학',            subs: ['대기·해양', '지질', '우주', '융합'] },
-  { id: 'integrated', label: '통합과학·과학탐구실험', subs: ['물리학', '화학', '생명과학', '지구과학'] },
+  { id: 'earth',      label: '지구과학',          icon: '🌏', subject: '지구과학' },
+  { id: 'integrated', label: '통합과학·과탐실', icon: '🧪' },
 ];
 
-/* url 경로의 2번째 폴더(reports/ 바로 다음)로 tab을,
-   3번째 폴더(그 다음)로 subcategory를 자동으로 정한다.
-   즉 파일을 어느 폴더에 두느냐가 곧 분류가 된다 - 아래 두 표에 폴더명만 등록해 두면 된다. */
-const TAB_FOLDERS = {
-  'earth-science': 'earth',
-  'integrated-science': 'integrated',
-};
-const SUB_FOLDERS = {
-  'atmosphere-ocean': '대기·해양',
-  'geology': '지질',
-  'astronomy': '우주',
-  'fusion': '융합',
-  'physics': '물리학',
-  'chemistry': '화학',
-  'biology': '생명과학',
-  'earth-science': '지구과학',
-};
-
-function deriveMeta(url) {
-  const parts = url.split('/'); // ['reports','earth-science','geology','igneous-rocks','index.html']
-  return {
-    tab: TAB_FOLDERS[parts[1]] || TABS[0].id,
-    subcategory: SUB_FOLDERS[parts[2]] || '융합',
-  };
-}
-
-/* url만 정확한 폴더 경로로 넣으면 tab·subcategory는 자동으로 계산된다.
-   같은 실험을 다른 탭에도 중복으로 넣고 싶으면(예: 통합과학 수업과 지구과학 수업 둘 다에서 씀),
-   url은 실제 파일이 있는 경로 그대로 두고 tab·subcategory만 수동으로 적으면 그 값이 우선한다. */
-const REPORTS = [
-  {
-    name: '온실효과와 지구 열수지 시뮬레이션',
+const ITEMS = [
+  /* ── 지구과학 · 시뮬레이션 ── */
+  { kind: 'sim', tab: 'earth', sub: '대기·해양', id: 'greenhouse', emoji: '☀️', name: '온실효과와 지구 열수지',
     desc: '대기의 역할을 예측하고, 두 페트병의 온도 곡선과 지구의 에너지 흐름을 비교해요',
-    emoji: '☀️',
-    url: 'reports/earth-science/atmosphere-ocean/greenhouse-energy-balance/index.html'
-  },
-  {
-    name: '평상시와 엘니뇨·라니냐 비교 시뮬레이션',
-    desc: '평상시·엘니뇨·라니냐 시의 대기 순환·무역풍·용승·수온을 비교하고, 수온 편차로 바다의 변화를 설명해요',
-    emoji: '🌊',
-    url: 'reports/earth-science/atmosphere-ocean/el-nino-la-nina-comparison/index.html'
-    /* 통합과학 · 지구과학에는 라니냐를 뺀 '평상시와 엘니뇨 비교 시뮬레이션'(el-nino-comparison)을 따로 둠 */
-  },
-  {
-    name: '자석과 코일의 전자기 유도',
-    desc: '자석을 코일에 넣고 빼며 개수·빠르기에 따른 전류 변화를 비교해요',
-    emoji: '🧲',
-    url: 'reports/integrated-science/physics/electromagnetic-induction/index.html'
-  },
-  {
-    name: '심층 순환의 발생 원리 추론하기',
+    url: 'reports/earth-science/atmosphere-ocean/greenhouse-energy-balance/index.html' },
+  { kind: 'sim', tab: 'earth', sub: '대기·해양', id: 'enso', emoji: '🌊', name: '평상시와 엘니뇨·라니냐 비교',
+    desc: '대기 순환·무역풍·용승·수온을 비교하고, 수온 편차로 바다의 변화를 설명해요',
+    url: 'reports/earth-science/atmosphere-ocean/el-nino-la-nina-comparison/index.html' },
+  { kind: 'sim', tab: 'earth', sub: '대기·해양', id: 'deep-circulation', emoji: '🌀', name: '심층 순환의 발생 원리',
     desc: '수온·염분 차이로 밀도류와 심층 순환이 일어나는 원리를 추론해요',
-    emoji: '🌊',
-    url: 'reports/earth-science/atmosphere-ocean/deep-circulation/index.html'
-  },
-  {
-    name: 'ARGO 자료로 해수의 성질 비교하기',
-    desc: 'ARGO 부이가 측정한 실제 수온·염분 자료를 위도별로 비교하며 해수의 성질을 탐구해요',
-    emoji: '🛰️',
-    url: 'reports/earth-science/atmosphere-ocean/argo-seawater-comparison/index.html'
-  },
-  {
-    name: '구름 만들기 실험(단열 변화)',
-    desc: '페트병 안 압력을 변화시켜 단열 압축·팽창에 따른 기온 변화와 구름 생성 원리를 탐구해요',
-    emoji: '☁️',
-    url: 'reports/earth-science/atmosphere-ocean/cloud-formation/index.html'
-  },
-  {
-    name: '화성암 관찰하기 🔎',
-    desc: '화성암의 색과 결정 크기를 관찰하고 특징에 따라 분류해요',
-    emoji: '🌋',
-    url: 'reports/earth-science/geology/igneous-rocks/index.html'
-  },
-  {
-    name: '퇴적암 관찰하기 🔎',
-    desc: '퇴적암을 기원·입자 크기·성분에 따라 관찰하고 분류해요',
-    emoji: '🪨',
-    url: 'reports/earth-science/geology/sedimentary-rocks/index.html'
-  },
-  {
-    name: '퇴적 구조 시뮬레이션',
+    url: 'reports/earth-science/atmosphere-ocean/deep-circulation/index.html' },
+  { kind: 'sim', tab: 'earth', sub: '지질', id: 'sed-structures', emoji: '🏜️', name: '퇴적 구조',
     desc: '사층리·점이층리·연흔·건열의 형성 과정을 3D로 관찰하고 지층의 위아래를 판별해요',
-    emoji: '🏜️',
-    url: 'reports/earth-science/geology/sedimentary-structures/index.html'
-  },
-  {
-    name: '지질시대 화석 박람회',
+    url: 'reports/earth-science/geology/sedimentary-structures/index.html' },
+  { kind: 'sim', tab: 'earth', sub: '지질', id: 'geo-section', emoji: '🌋', name: '지질 단면도',
+    desc: '나만의 지질 단면을 만들고, 그 생성 순서를 거꾸로 추론해 봐요',
+    url: 'reports/earth-science/geology/geo-section-lab/index.html' },
+
+  /* ── 지구과학 · 보고서 ── */
+  { kind: 'report', tab: 'earth', sub: '대기·해양', id: 'argo', emoji: '🛰️', name: 'ARGO 자료로 해수의 성질 비교하기',
+    desc: 'ARGO 부이가 측정한 실제 수온·염분 자료를 위도별로 비교해요',
+    url: 'reports/earth-science/atmosphere-ocean/argo-seawater-comparison/index.html' },
+  { kind: 'report', tab: 'earth', sub: '대기·해양', id: 'cloud', emoji: '☁️', name: '구름 만들기 실험(단열 변화)',
+    desc: '단열 압축·팽창에 따른 기온 변화와 구름 생성 원리를 탐구해요',
+    url: 'reports/earth-science/atmosphere-ocean/cloud-formation/index.html' },
+  { kind: 'report', tab: 'earth', sub: '지질', id: 'igneous', emoji: '🌋', name: '화성암 관찰하기',
+    desc: '화성암의 색과 결정 크기를 관찰하고 특징에 따라 분류해요',
+    url: 'reports/earth-science/geology/igneous-rocks/index.html' },
+  { kind: 'report', tab: 'earth', sub: '지질', id: 'sedimentary', emoji: '🪨', name: '퇴적암 관찰하기',
+    desc: '퇴적암을 기원·입자 크기·성분에 따라 관찰하고 분류해요',
+    url: 'reports/earth-science/geology/sedimentary-rocks/index.html' },
+  { kind: 'report', tab: 'earth', sub: '지질', id: 'fossil-expo', emoji: '🦴', name: '지질시대 화석 박람회',
     desc: '지질시대의 대표 표준화석을 관찰하고 정보를 찾아 기록해요',
-    emoji: '🦴',
-    url: 'reports/earth-science/geology/geo-eras-expo/index.html'
-    /* tab·subcategory 미지정 → url에서 자동 계산 → 지구과학 · 지질 */
-  },
-  {
-    name: '지질시대 화석 박람회',
+    url: 'reports/earth-science/geology/geo-eras-expo/index.html' },
+
+  /* ── 통합과학·과탐실 · 시뮬레이션 ── */
+  { kind: 'sim', tab: 'integrated', sub: '지구과학', id: 'enso-int', emoji: '🌊', name: '평상시와 엘니뇨 비교',
+    desc: '평상시와 엘니뇨 시의 대기 순환·무역풍·용승·수온을 비교해요',
+    url: 'reports/integrated-science/earth-science/el-nino-comparison/index.html' },
+
+  /* ── 통합과학·과탐실 · 보고서 ── */
+  { kind: 'report', tab: 'integrated', sub: '물리학', id: 'em-induction', emoji: '🧲', name: '자석과 코일의 전자기 유도',
+    desc: '자석을 코일에 넣고 빼며 개수·빠르기에 따른 전류 변화를 비교해요',
+    url: 'reports/integrated-science/physics/electromagnetic-induction/index.html' },
+  { kind: 'report', tab: 'integrated', sub: '화학', id: 'neutralization', emoji: '🧪', name: '중화 반응 - 이온 모형 실험',
+    desc: '이온 수·온도·BTB 색 변화로 중화 반응을 관찰해요',
+    url: 'reports/integrated-science/chemistry/neutralization-reaction/index.html' },
+  { kind: 'report', tab: 'integrated', sub: '화학', id: 'ion-movement', emoji: '⚡', name: '산성과 염기성을 나타내는 이온의 확인',
+    desc: '리트머스 종이에 전류를 흘려 이온이 이동하는 모습을 관찰해요',
+    url: 'reports/integrated-science/chemistry/ion-movement/index.html' },
+  { kind: 'report', tab: 'integrated', sub: '화학', id: 'copper-oxidation', emoji: '🔥', name: '산화 환원 - 구리판 가열 실험',
+    desc: '겉불꽃·속불꽃에서 산화와 환원이 반복되는 과정을 관찰해요',
+    url: 'reports/integrated-science/chemistry/copper-oxidation/index.html' },
+  { kind: 'report', tab: 'integrated', sub: '화학', id: 'zinc-copper', emoji: '⚙️', name: '산화 환원 - 아연판과 황산 구리(Ⅱ)',
+    desc: '금속의 반응성 차이에 따른 산화·환원을 관찰해요',
+    url: 'reports/integrated-science/chemistry/zinc-copper-reaction/index.html' },
+  { kind: 'report', tab: 'integrated', sub: '생명과학', id: 'disease-diagnosis', emoji: '🧬', name: '단백질을 이용한 감염병 진단 기술 체험하기',
+    desc: '포획 항체·진단 시료·검출 시약으로 색 변화를 보며 감염 여부를 진단해요',
+    url: 'reports/integrated-science/biology/infectious-disease-diagnosis/index.html', soon: true },
+  { kind: 'report', tab: 'integrated', sub: '지구과학', id: 'fossil-expo-int', emoji: '🦴', name: '지질시대 화석 박람회',
     desc: '지질시대의 대표 표준화석을 관찰하고 정보를 찾아 기록해요',
-    emoji: '🦴',
-    url: 'reports/integrated-science/earth-science/geo-eras-expo/index.html'
-    /* tab·subcategory 미지정 → url에서 자동 계산 → 통합과학 · 지구과학 */
-  },
-  {
-    name: '평상시와 엘니뇨 비교 시뮬레이션',
-    desc: '평상시와 엘니뇨 시의 대기 순환·무역풍·용승·수온을 비교하고, 수온 편차로 바다의 변화를 설명해요',
-    emoji: '🌊',
-    url: 'reports/integrated-science/earth-science/el-nino-comparison/index.html'
-  },
-  {
-    name: '중화 반응 - 이온 모형 실험',
-    desc: '염산과 수산화 나트륨을 섞으며 이온 수·온도·BTB 색 변화로 중화 반응을 관찰해요',
-    emoji: '🧪',
-    url: 'reports/integrated-science/chemistry/neutralization-reaction/index.html'
-    /* tab·subcategory 미지정 → url에서 자동 계산 → 통합과학 · 화학 */
-  },
-  {
-    name: '산성과 염기성을 나타내는 이온의 확인',
-    desc: '리트머스 종이에 전류를 흘려 산·염기 수용액 속 이온이 이동하는 모습을 관찰해요',
-    emoji: '⚡',
-    url: 'reports/integrated-science/chemistry/ion-movement/index.html'
-  },
-  {
-    name: '산화 환원 - 구리판 가열 실험',
-    desc: '구리판을 겉불꽃·속불꽃에 넣어가며 산화와 환원이 반복되는 과정을 관찰해요',
-    emoji: '🔥',
-    url: 'reports/integrated-science/chemistry/copper-oxidation/index.html'
-  },
-  {
-    name: '산화 환원 - 아연판과 황산 구리(Ⅱ) 수용액의 반응',
-    desc: '아연판을 황산 구리 수용액에 넣어 금속의 반응성 차이에 따른 산화·환원을 관찰해요',
-    emoji: '⚙️',
-    url: 'reports/integrated-science/chemistry/zinc-copper-reaction/index.html'
-  },
-  {
-    name: '단백질을 이용한 감염병 진단 기술 체험하기',
-    desc: '4 홈판에 포획 항체·진단 시료·검출 시약·진단 반응물을 순서대로 넣어 색 변화로 감염 여부를 진단해요',
-    emoji: '🧬',
-    url: 'reports/integrated-science/biology/infectious-disease-diagnosis/index.html',
-    soon: true
-  },
-  {
-    /* 보고서(정보입력·채점·PDF)는 없는 단순 시뮬레이션 도구지만, 폴더 위치는
-       다른 지질 실험들과 같은 reports/earth-science/geology/ 아래 두었다
-       → tab·subcategory는 다른 카드처럼 폴더 경로에서 자동 계산됨 */
-    name: '지질 단면도 시뮬레이션',
-    desc: '나만의 지질 단면을 만들어 보고, 그 생성 순서를 거꾸로 추론해 보는 시뮬레이터예요',
-    emoji: '🌋',
-    url: 'reports/earth-science/geology/geo-section-lab/index.html'
-  }
-].map(r => Object.assign(deriveMeta(r.url), r));
+    url: 'reports/integrated-science/earth-science/geo-eras-expo/index.html' },
+];
 
-/* 배경 별빛 - 은은한 반짝임 + 가끔 지나가는 별똥별 */
-(() => {
-  const field = document.getElementById('starfield');
-  if (!field) return;
-  const frag = document.createDocumentFragment();
-  for (let i = 0; i < 70; i++) {
-    const s = document.createElement('span');
-    s.className = 'star';
-    s.style.left = Math.random() * 100 + '%';
-    s.style.top = Math.random() * 100 + '%';
-    s.style.animationDelay = (Math.random() * 3.4).toFixed(2) + 's';
-    frag.appendChild(s);
-  }
-  for (let i = 0; i < 4; i++) {
-    const sh = document.createElement('span');
-    sh.className = 'shooting-star';
-    sh.style.left = (20 + Math.random() * 60) + '%';
-    sh.style.top = (Math.random() * 45) + '%';
-    sh.style.animationDelay = (i * 4.5 + Math.random() * 3).toFixed(2) + 's';
-    frag.appendChild(sh);
-  }
-  field.appendChild(frag);
-})();
+/* ---------- 허브 로그인 정보 (같은 주소라 그대로 읽을 수 있어요) ---------- */
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const user = lsGet('sj_hub_user');
+const loggedIn = !!(user && user.id && user.token);
+const canEarth = loggedIn && (user.role === '교사' || !!user.earth);
+const visitKey = loggedIn ? 'sj_hub_visits_' + user.id : '';
+const visited = new Set((visitKey && lsGet(visitKey) || []).map(v => v.target));
 
-const tabbarEl = document.getElementById('tabbar');
-const contentEl = document.getElementById('content');
-const searchEl = document.getElementById('search');
-const emptyEl = document.getElementById('empty');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const toast = msg => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); };
+const LOCK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
-let activeTab = TABS[0].id;
-
-tabbarEl.innerHTML = TABS.map(t =>
-  `<button class="tabbtn${t.id === activeTab ? ' active' : ''}" data-tab="${t.id}">${t.label}</button>`
-).join('');
-
-tabbarEl.addEventListener('click', e => {
-  const btn = e.target.closest('.tabbtn');
-  if (!btn) return;
-  activeTab = btn.dataset.tab;
-  tabbarEl.querySelectorAll('.tabbtn').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
-  render();
-});
-
-function progressHTML(r) {
-  try {
-    const key = 'sjstatus:' + r.url.replace(/\/index\.html$/, '').replace(/\/$/, '');
-    const state = JSON.parse(localStorage.getItem(key) || 'null');
-    if (!state || !Number.isInteger(state.done) || !Number.isInteger(state.total) || state.total <= 0) return '';
-    const done = Math.max(0, Math.min(state.total, state.done));
-    if (state.saved === false) return '<span class="progress error">저장 확인 필요</span>';
-    if (state.pdf === true) return '<span class="progress done">✓ PDF 저장 완료</span>';
-    if (done === state.total) return '<span class="progress">작성 완료 · PDF 저장 전</span>';
-    return `<span class="progress">작성 중 · ${done}/${state.total}단계</span>`;
-  } catch { return ''; }
-}
-function cardHTML(r, cc) {
-  const tag = r.soon ? 'div' : 'a';
-  const attrs = r.soon ? 'aria-disabled="true"' : `href="${r.url}"`;
-  return `
-    <${tag} class="card${r.soon ? ' soon' : ''}" ${attrs} style="--cc:${cc}">
-      <span class="emoji">${r.emoji}</span>
-      <span class="txt">
-        <h3>${r.name}</h3>
-        <p>${r.desc}</p>
-        ${r.soon ? '' : progressHTML(r)}
-      </span>
-    </${tag}>`;
-}
-
-function listHTML(items, q, cc) {
-  const shown = items.filter(r => !q || (r.name + r.desc).toLowerCase().includes(q));
-  if (q && shown.length === 0) return { html: '', count: 0 };
-  const body = shown.length
-    ? shown.map(r => cardHTML(r, cc)).join('')
-    : `<div class="empty-slot">곧 추가될 실험을 위한 자리예요</div>`;
-  return { html: `<div class="list">${body}</div>`, count: shown.length };
-}
+const params = new URLSearchParams(location.search);
+const VIEWS = {
+  sim:    { title: '시뮬레이션 실험실', icon: 'assets/images/sim.webp', sub: '직접 조작하며 원리를 찾아요', pre: 'sim:' },
+  report: { title: '실험·활동 보고서', icon: 'assets/images/lab.webp', sub: '실험하고 보고서로 정리해요', pre: 'lab:' },
+};
+const view = VIEWS[params.get('view')] ? params.get('view') : '';
+let tab = params.get('tab') || (canEarth ? 'earth' : 'integrated');
+if (!TABS.some(t => t.id === tab)) tab = 'earth';
 
 function render() {
-  const q = searchEl.value.trim().toLowerCase();
-  const tab = TABS.find(t => t.id === activeTab);
-  let shownTotal = 0;
-
-  const parts = tab.subs.map(sub => {
-    const meta = SUB_META[sub] || { color: '#7dd3c8', icon: '🔬' };
-    const items = REPORTS.filter(r => r.tab === tab.id && r.subcategory === sub);
-    const { html, count } = listHTML(items, q, meta.color);
-    if (!html) return '';
-    shownTotal += count;
-    return `
-      <div class="subcategory" style="--cc:${meta.color}">
-        <div class="subhead"><span class="icon">${meta.icon}</span><h3>${sub}</h3><span class="subcount">${count}개</span></div>
-        ${html}
-      </div>`;
-  }).join('');
-
-  contentEl.innerHTML = parts;
-  emptyEl.style.display = (q && shownTotal === 0) ? 'block' : 'none';
+  const hero = document.getElementById('hero'), main = document.getElementById('main');
+  if (!view) {
+    document.title = 'SJ SCIENCE LAB';
+    hero.innerHTML = `<div><h1>SJ SCIENCE LAB</h1><p>시뮬레이션과 실험·활동 보고서</p></div>`;
+    main.innerHTML = `<div class="pick">${Object.entries(VIEWS).map(([k, v]) => `<a href="?view=${k}"><img src="${v.icon}" alt=""><div><b>${v.title}</b><span>${v.sub}</span></div></a>`).join('')}</div>`;
+    return;
+  }
+  const V = VIEWS[view];
+  document.title = V.title + ' · SJ SCIENCE LAB';
+  hero.innerHTML = `<img src="${V.icon}" alt=""><div><h1>${V.title}</h1><p>${V.sub}</p></div>`;
+  const all = ITEMS.filter(i => i.kind === view);
+  const count = t => all.filter(i => i.tab === t && !i.soon).length;
+  let html = `<div class="bar">
+    <nav class="seg">${Object.entries(VIEWS).map(([k, v]) => `<a class="${k === view ? 'on' : ''}" href="?view=${k}&tab=${tab}"><img src="${v.icon}" alt="">${k === 'sim' ? '시뮬레이션' : '보고서'}</a>`).join('')}</nav>
+    <div class="tabs" role="tablist">${TABS.map(t => `<button role="tab" class="${t.id === tab ? 'on' : ''}" onclick="setTab('${t.id}')">${t.icon} ${t.label}${t.subject && !canEarth ? ' ' + LOCK_SVG : ` <span class="n">${count(t.id)}</span>`}</button>`).join('')}</div>
+  </div>`;
+  const T = TABS.find(t => t.id === tab);
+  if (T.subject && !canEarth) {
+    html += `<div class="locked">${LOCK_SVG}<b>${T.label} 수강자 전용</b>
+      <p>${loggedIn ? '지구과학 수강생에게만 열려요.' : '허브에서 로그인하면 수강 과목에 맞게 열려요.'}</p>
+      ${loggedIn ? '' : `<a href="${HUB_URL}">허브에서 로그인하기</a>`}</div>`;
+  } else {
+    const items = all.filter(i => i.tab === tab);
+    if (!items.length) html += `<p class="empty">아직 준비된 항목이 없어요.</p>`;
+    const subs = [...new Set(items.map(i => i.sub))];
+    subs.forEach(sb => {
+      const S = SUBS[sb] || { color: '#0f766e', icon: '📁' };
+      html += `<div class="group"><i>${S.icon}</i>${esc(sb)}</div><div class="grid">`;
+      items.filter(i => i.sub === sb).forEach(i => {
+        const done = visited.has(V.pre + i.id);
+        html += i.soon
+          ? `<div class="card soon" style="--c:${S.color}"><span class="ic">${i.emoji}</span><div class="tx"><h3>${esc(i.name)}</h3><p>${esc(i.desc)}</p></div><span class="tag">준비 중</span></div>`
+          : `<a class="card" style="--c:${S.color}" href="${esc(i.url)}" target="_blank" rel="noopener" onclick="openItem('${i.id}')">
+              <span class="ic">${i.emoji}</span><div class="tx"><h3>${esc(i.name)}</h3><p>${esc(i.desc)}</p></div>
+              ${done ? '<span class="done">✓ 다녀옴</span>' : ''}<span class="arr">→</span></a>`;
+      });
+      html += `</div>`;
+    });
+  }
+  main.innerHTML = html;
 }
-
-searchEl.addEventListener('input', render);
-window.addEventListener('pageshow', render);
-window.addEventListener('storage', e => { if (!e.key || e.key.startsWith('sjstatus:')) render(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+function setTab(t) {
+  tab = t;
+  const p = new URLSearchParams(location.search); p.set('tab', t);
+  history.replaceState(null, '', '?' + p.toString());
+  render();
+}
+/* 들어간 기록 → 허브 '탐구' 배지 (로그인한 경우만) */
+function openItem(id) {
+  if (!loggedIn) return;
+  const i = ITEMS.find(x => x.id === id), V = VIEWS[view], target = V.pre + id;
+  const list = lsGet(visitKey) || []; list.push({ target, section: view === 'sim' ? 'sim' : 'lab' }); lsSet(visitKey, list.slice(-300));
+  visited.add(target);
+  fetch(HUB_API, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ action: 'visit', token: user.token, target, label: i.name, section: view === 'sim' ? 'sim' : 'lab' }) }).catch(() => {});
+  setTimeout(render, 300);
+}
 render();
 </script>
 </body>
