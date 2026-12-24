@@ -197,6 +197,8 @@ button, input, select, textarea { font-family: var(--sans); }
 
 ## 8. 메인 화면 디자인
 
+> **2026-12 변경**: 첫 화면(`index.html`)을 허브(SJ's EarthScience)와 같은 디자인으로 새로 만들었다. `?view=sim`(시뮬레이션 실험실)과 `?view=report`(실험·활동 보고서)로 나뉘며, 분류 색은 `index.html`의 `SUBS`에 있다. 아래 값 중 첫 화면과 다른 것은 예전 구조이므로 실제 `index.html`을 따른다. 목록 등록 방법은 9장을 본다.
+
 메인은 실험 페이지와 다른 배경·카드 팔레트를 사용한다.
 
 | 항목 | 값 |
@@ -220,7 +222,7 @@ button, input, select, textarea { font-family: var(--sans); }
 - 메인 제목의 흰색·민트·보라색 그라데이션과 은은한 별빛·지구 장식은 메인 전용이다. 실험 제목바로 복제하지 않는다.
 - 카드 호버는 위로 2px 이동하는 정도로 작게 유지한다.
 - 애니메이션을 줄이는 사용자 설정(`prefers-reduced-motion`)을 존중한다.
-- 파일이 없는 활동은 `soon:true`로 두고 “준비 중”으로 표시하며 링크로 열리지 않게 한다.
+- 파일이 없는 활동은 `ITEMS`에서 `soon: true`로 두고 “준비 중”으로 표시하며 링크로 열리지 않게 한다.
 
 현재 메인의 분류 표시색은 다음과 같다. 이는 **메인 분류를 구분하는 색**이며 실험 내부의 포인트 색 표와 혼동하지 않는다.
 
@@ -251,18 +253,28 @@ reports/
         index.html
 ```
 
-활동마다 영문 소문자·하이픈으로 폴더를 만들고 그 안에 `index.html`을 둔다. 메인 `REPORTS` 배열의 실제 예:
+활동마다 영문 소문자·하이픈으로 폴더를 만들고 그 안에 `index.html`을 둔다.
+
+첫 화면 목록은 루트 `index.html`의 `ITEMS` 배열에 한 줄(객체)을 넣어 등록한다. `kind`로 시뮬레이션(`'sim'`)과 보고서(`'report'`)를 나눈다.
 
 ```js
-{
-  name: '퇴적 구조 시뮬레이션',
-  desc: '사층리·점이층리·연흔·건열의 형성 과정을 3D로 관찰하고 지층의 위아래를 판별해요',
-  emoji: '🏜️',
-  url: 'reports/earth-science/geology/sedimentary-structures/index.html'
-}
+{ kind: 'sim', tab: 'earth', sub: '대기·해양', id: 'greenhouse', emoji: '☀️', name: '온실효과와 지구 열수지',
+  desc: '대기의 역할을 예측하고, 두 페트병의 온도 곡선과 지구의 에너지 흐름을 비교해요',
+  url: 'reports/earth-science/atmosphere-ocean/greenhouse-energy-balance/index.html' },
 ```
 
-이 경로에서 지구과학 → 지질 분류가 자동으로 정해진다. 메인의 카드 설명은 유지하되, 같은 문장을 실험 제목바에 다시 넣지 않는다. 공유 글꼴·로고는 활동 폴더마다 복제하지 않고 상대 경로로 참조한다.
+| 항목 | 값 |
+|---|---|
+| `kind` | `'sim'`(시뮬레이션 실험실, `?view=sim`) 또는 `'report'`(실험·활동 보고서, `?view=report`) |
+| `tab` | `'earth'`(지구과학) 또는 `'integrated'`(통합과학·과탐실) |
+| `sub` | 탭 안의 묶음 이름. `index.html`의 `SUBS`에 있는 이름과 똑같이 쓴다 |
+| `id` | 영문 이름. 허브의 ‘탐구’ 배지 기록에 쓰이므로 한 번 정하면 바꾸지 않는다. 허브 `config.js`의 `SIMS`/`LABS`에도 같은 `id`로 넣어야 카드 숫자가 맞는다 |
+| `url` | 실제 파일 위치(`reports/...`) |
+| `soon` | `true`면 ‘준비 중’으로 흐리게 표시하고 열리지 않는다 |
+
+예전의 `REPORTS` 배열(폴더 경로로 탭·분류를 자동 계산하던 방식)은 더 이상 쓰지 않는다. 지금은 `tab`과 `sub`를 직접 적는다.
+
+메인의 카드 설명은 유지하되, 같은 문장을 실험 제목바에 다시 넣지 않는다. 공유 글꼴·로고는 활동 폴더마다 복제하지 않고 상대 경로로 참조한다.
 
 ## 10. 보고서 전용 기능과 푸터
 

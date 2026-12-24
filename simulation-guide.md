@@ -272,8 +272,31 @@ const boundaries = {   // question: 도전 모드에서 빈칸으로 둘 항목
 - [ ] 글꼴이 `SJ Pretendard`로 나오고, 네트워크에서 core 파일만 받는다(extra를 받으면 새 글자가 있다는 뜻).
 - [ ] 로고와 ‘활동 목록’ 버튼이 첫 화면으로 간다.
 - [ ] 머리글·탭·푸터가 다른 실험 페이지와 같은 모양이다.
-- [ ] 메인 `index.html`의 활동 목록에 등록했다(`README.md` 참고).
+- [ ] 첫 화면 `index.html`의 `ITEMS`에 `kind: 'sim'`으로 등록했다(9-1 참고).
 - [ ] 기존 파일을 고쳤다면 줄바꿈 형식(CRLF/LF)을 원래대로 유지했다.
+
+---
+
+### 9-1. 첫 화면 목록에 등록하기
+
+첫 화면 목록은 루트 `index.html`의 `ITEMS` 배열에 한 줄(객체)을 넣어 등록한다. `kind`로 시뮬레이션(`'sim'`)과 보고서(`'report'`)를 나눈다.
+
+```js
+{ kind: 'sim', tab: 'earth', sub: '대기·해양', id: 'greenhouse', emoji: '☀️', name: '온실효과와 지구 열수지',
+  desc: '대기의 역할을 예측하고, 두 페트병의 온도 곡선과 지구의 에너지 흐름을 비교해요',
+  url: 'reports/earth-science/atmosphere-ocean/greenhouse-energy-balance/index.html' },
+```
+
+| 항목 | 값 |
+|---|---|
+| `kind` | `'sim'`(시뮬레이션 실험실, `?view=sim`) 또는 `'report'`(실험·활동 보고서, `?view=report`) |
+| `tab` | `'earth'`(지구과학) 또는 `'integrated'`(통합과학·과탐실) |
+| `sub` | 탭 안의 묶음 이름. `index.html`의 `SUBS`에 있는 이름과 똑같이 쓴다 |
+| `id` | 영문 이름. 허브의 ‘탐구’ 배지 기록에 쓰이므로 한 번 정하면 바꾸지 않는다. 허브 `config.js`의 `SIMS`/`LABS`에도 같은 `id`로 넣어야 카드 숫자가 맞는다 |
+| `url` | 실제 파일 위치(`reports/...`) |
+| `soon` | `true`면 ‘준비 중’으로 흐리게 표시하고 열리지 않는다 |
+
+예전의 `REPORTS` 배열(폴더 경로로 탭·분류를 자동 계산하던 방식)은 더 이상 쓰지 않는다. 지금은 `tab`과 `sub`를 직접 적는다.
 
 ---
 
@@ -289,6 +312,7 @@ greenhouse-energy-balance 폴더의 파일을 참고해서
 - 학생 조작: (클릭/드래그/슬라이더/재생 중)
 - 오른쪽 패널: (무엇을 확인하게 할지)
 - 보고서(PDF): 필요 없음 / 필요함
+- 첫 화면 등록: index.html의 ITEMS에 kind: 'sim'으로 한 줄 추가
 
 머리글·탭·푸터·글꼴·색은 기준 파일과 똑같이 하고,
 범례와 관련 없는 추가 실험은 넣지 마.
