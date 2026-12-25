@@ -236,6 +236,15 @@ dialog .controls{justify-content:flex-end}
 .ox-why{grid-column:1/-1;margin:.1rem 0 0;font-size:.88rem;color:var(--body)}
 .ox-row.incorrect .ox-why{color:#ffc2b9}
 @media(max-width:800px){.anomaly-layout{grid-template-columns:1fr}}
+/* 정리 문제 고르기 */
+.choice{display:inline-flex;gap:3px;margin:.15rem .2rem;padding:3px;border:1.5px solid #3a404b;border-radius:9px;background:var(--paper);vertical-align:middle}
+.choice button{min-height:34px;padding:.1rem .7rem;border:0;border-radius:6px;background:transparent;color:var(--body);font-size:.92rem;font-weight:600}
+.choice button:hover{background:#22262d;color:var(--ink)}
+.choice button[aria-checked="true"]{background:var(--sea);color:#0c0e12}
+.choice.correct{border-color:#4ade80;background:rgba(74,222,128,.1)}
+.choice.incorrect{border-color:var(--coral);background:rgba(224,106,91,.14)}
+.choice.incorrect button[aria-checked="true"]{background:var(--coral)}
+.quiz-table td{white-space:nowrap}
   </style>
 </head>
 <body>
@@ -278,7 +287,7 @@ dialog .controls{justify-content:flex-end}
     </section>
     <section role="tabpanel" id="panel-quiz" aria-labelledby="tab-quiz" hidden>
       <div class="section-intro"><span class="section-count">03 / 03</span><h2>엘니뇨 때 무엇이 달라졌을까?</h2></div>
-      <p class="chapter-lead">빈칸은 초성 힌트에 맞게 채우고, 수능형 보기는 문장마다 옳으면 O, 옳지 않으면 X를 고르세요.</p>
+      <p class="chapter-lead">알맞은 말을 고르고, 수능형 보기는 문장마다 옳으면 O, 옳지 않으면 X를 고르세요.</p>
       <div class="panel">
         <h3>평상시와 엘니뇨 시 비교표</h3>
         <div class="table-scroll" tabindex="0" role="region" aria-label="평상시와 엘니뇨 시 비교표"><table class="quiz-table" id="quiz-table"></table></div>
@@ -287,7 +296,7 @@ dialog .controls{justify-content:flex-end}
         <h3>정리하기</h3>
         <ol class="quiz-sentences" id="quiz-sentences"></ol>
       </div>
-      <div class="controls"><button class="btn solid" id="check-quiz" type="button">빈칸 확인하기</button></div>
+      <div class="controls"><button class="btn solid" id="check-quiz" type="button">고른 답 확인하기</button></div>
       <p class="status" id="quiz-note" role="status"></p>
       <div class="panel ox-panel">
         <h3>수능형 보기 O/X</h3>
@@ -304,7 +313,7 @@ dialog .controls{justify-content:flex-end}
   </main>
   <footer class="site-footer"><div class="site-width"><p>© 교사 이상준. All rights reserved.<br>오류제보/문의: cepheid@kakao.com</p><div><a href="https://www.youtube.com/@science_earth" target="_blank" rel="noopener">유튜브</a><a href="https://linktr.ee/earth_sj" target="_blank" rel="noopener">Linktree</a></div></div></footer>
   <dialog id="answer-dialog" aria-labelledby="answer-title"><h2 id="answer-title"></h2><ul id="answer-lines"></ul><form method="dialog" class="controls"><button class="btn" autofocus>닫기</button></form></dialog>
-  <script id="activity-spec" type="application/json">{"slug": "el-nino-comparison", "title": "평상시와 엘니뇨 비교 시뮬레이션", "laNina": false, "profile": false, "pressureDiff": false, "chapterNames": ["평상시·엘니뇨 비교", "수온·기압 편차", "정리 문제"], "sites": [{"id": "west", "name": "서태평양", "temp": [29.0, 28.0], "pressure": [1008, 1011]}, {"id": "east", "name": "동태평양", "temp": [23.5, 26.5], "pressure": [1014, 1011]}], "quiz": {"columns": ["엘니뇨 시"], "rows": [{"label": "무역풍", "normal": "–", "cells": [{"before": "", "hint": "ㅇㅎㅈ", "answers": ["약해짐", "약해진다", "약해졌다", "약함", "약화", "약화됨"]}]}, {"label": "동태평양 용승", "normal": "활발", "cells": [{"before": "", "hint": "ㅇㅎㅈ", "answers": ["약해짐", "약해진다", "약해졌다", "약함", "약화", "약화됨"]}]}, {"label": "동태평양 표층 수온", "normal": "낮음", "cells": [{"before": "평상시보다 ", "hint": "ㄴㅇ", "answers": ["높음", "높다", "높아짐"]}]}, {"label": "동태평양 기압", "normal": "높음", "cells": [{"before": "평상시보다 ", "hint": "ㄴㅇㅈ", "answers": ["낮아짐", "낮아진다", "낮음"]}]}, {"label": "서태평양 기압", "normal": "낮음", "cells": [{"before": "평상시보다 ", "hint": "ㄴㅇㅈ", "answers": ["높아짐", "높아진다", "높음"]}]}], "sentences": [["엘니뇨 시 동태평양의 표층 수온 편차는 ", {"hint": "ㅇ", "answers": ["양", "양수", "+", "(+)", "플러스"]}, "의 값이고, 서태평양의 표층 수온 편차는 ", {"hint": "ㅇ", "answers": ["음", "음수", "-", "−", "(-)", "(−)", "마이너스"]}, "의 값이다."], ["동태평양에서 용승이 약해지면 표층으로 올라오는 ", {"hint": "ㅇㅇㅇ", "answers": ["영양염", "영양염류"]}, "이 줄어 플랑크톤과 물고기가 줄고, 연안의 어획량이 ", {"hint": "ㄱㅅ", "answers": ["감소", "감소한다", "감소함"]}, "한다."], ["적도 중·동태평양의 표층 수온이 평년보다 높은 상태가 몇 개월 이상 지속되는 현상을 ", {"hint": "ㅇㄴㄴ", "answers": ["엘니뇨"]}, "라고 한다."]]}, "ox": [{"title": "수온과 기압에 대한 설명", "items": [{"text": "동태평양의 표층 수온은 엘니뇨 시기가 평상시보다 높다.", "answer": "O", "why": "동태평양 표층 수온은 23.5℃에서 26.5℃로 높아져요."}, {"text": "(동태평양 해면 기압 / 서태평양 해면 기압)은 엘니뇨 시기가 평상시보다 크다.", "answer": "X", "why": "평상시 1014/1008은 1보다 크고, 엘니뇨 시 1011/1011 = 1이라 작아져요."}, {"text": "(서태평양 표층 수온 − 동태평양 표층 수온)은 엘니뇨 시기가 평상시보다 작다.", "answer": "O", "why": "평상시 5.5℃, 엘니뇨 시 1.5℃로 작아져요."}]}, {"title": "바람과 해수에 대한 설명", "items": [{"text": "적도 부근의 무역풍은 엘니뇨 시기가 평상시보다 강하다.", "answer": "X", "why": "엘니뇨 시기에는 무역풍이 약해져요."}, {"text": "동태평양의 수온 약층은 엘니뇨 시기가 평상시보다 깊은 곳에서 나타난다.", "answer": "O", "why": "따뜻한 해수가 동쪽으로 퍼져 동태평양의 따뜻한 해수층이 두꺼워져요."}, {"text": "동태평양 연안의 용승은 엘니뇨 시기가 평상시보다 약하다.", "answer": "O", "why": "무역풍이 약해져 용승도 약해져요."}]}, {"title": "날씨·생물과 편차에 대한 설명", "items": [{"text": "엘니뇨 시기에 서태평양 연안은 평상시보다 강수량이 많다.", "answer": "X", "why": "상승 기류가 중앙 태평양으로 옮겨 가 서태평양은 강수량이 줄고 가뭄이 들기 쉬워요."}, {"text": "엘니뇨 시기에 동태평양 연안의 어획량은 평상시보다 많다.", "answer": "X", "why": "용승이 약해져 영양염이 줄고 어획량이 감소해요."}, {"text": "엘니뇨 시기에 동태평양의 표층 수온 편차와 서태평양의 해면 기압 편차는 모두 (+) 값이다.", "answer": "O", "why": "동태평양 수온 편차 +3.0℃, 서태평양 기압 편차 +3 hPa이에요."}]}]}</script>
+  <script id="activity-spec" type="application/json">{"slug": "el-nino-comparison", "title": "평상시와 엘니뇨 비교 시뮬레이션", "laNina": false, "profile": false, "pressureDiff": false, "chapterNames": ["평상시·엘니뇨 비교", "수온·기압 편차", "정리 문제"], "sites": [{"id": "west", "name": "서태평양", "temp": [29.0, 28.0], "pressure": [1008, 1011]}, {"id": "east", "name": "동태평양", "temp": [23.5, 26.5], "pressure": [1014, 1011]}], "quiz": {"columns": ["엘니뇨 시"], "rows": [{"label": "무역풍", "normal": "–", "cells": [{"before": "", "options": ["약해짐", "강해짐"], "answer": "약해짐"}]}, {"label": "동태평양 용승", "normal": "활발", "cells": [{"before": "", "options": ["약해짐", "강해짐"], "answer": "약해짐"}]}, {"label": "동태평양 표층 수온", "normal": "낮음", "cells": [{"before": "평상시보다 ", "options": ["높음", "낮음"], "answer": "높음"}]}, {"label": "동태평양 기압", "normal": "높음", "cells": [{"before": "평상시보다 ", "options": ["높아짐", "낮아짐"], "answer": "낮아짐"}]}, {"label": "서태평양 기압", "normal": "낮음", "cells": [{"before": "평상시보다 ", "options": ["높아짐", "낮아짐"], "answer": "높아짐"}]}], "sentences": [["엘니뇨 시 동태평양의 표층 수온 편차는 ", {"options": ["양(+)", "음(−)"], "answer": "양(+)"}, "의 값이고, 서태평양의 표층 수온 편차는 ", {"options": ["양(+)", "음(−)"], "answer": "음(−)"}, "의 값이다."], ["동태평양에서 용승이 약해지면 표층으로 올라오는 ", {"options": ["영양염", "염분"], "answer": "영양염"}, "이 줄어 플랑크톤과 물고기가 줄고, 연안의 어획량이 ", {"options": ["증가", "감소"], "answer": "감소"}, "한다."], ["적도 중·동태평양의 표층 수온이 평년보다 높은 상태가 몇 개월 이상 지속되는 현상을 ", {"options": ["엘니뇨", "라니냐"], "answer": "엘니뇨"}, "라고 한다."]]}, "ox": [{"title": "수온과 기압에 대한 설명", "items": [{"text": "동태평양의 표층 수온은 엘니뇨 시기가 평상시보다 높다.", "answer": "O", "why": "동태평양 표층 수온은 23.5℃에서 26.5℃로 높아져요."}, {"text": "(동태평양 해면 기압 / 서태평양 해면 기압)은 엘니뇨 시기가 평상시보다 크다.", "answer": "X", "why": "평상시 1014/1008은 1보다 크고, 엘니뇨 시 1011/1011 = 1이라 작아져요."}, {"text": "(서태평양 표층 수온 − 동태평양 표층 수온)은 엘니뇨 시기가 평상시보다 작다.", "answer": "O", "why": "평상시 5.5℃, 엘니뇨 시 1.5℃로 작아져요."}]}, {"title": "바람과 해수에 대한 설명", "items": [{"text": "적도 부근의 무역풍은 엘니뇨 시기가 평상시보다 강하다.", "answer": "X", "why": "엘니뇨 시기에는 무역풍이 약해져요."}, {"text": "동태평양의 수온 약층은 엘니뇨 시기가 평상시보다 깊은 곳에서 나타난다.", "answer": "O", "why": "따뜻한 해수가 동쪽으로 퍼져 동태평양의 따뜻한 해수층이 두꺼워져요."}, {"text": "동태평양 연안의 용승은 엘니뇨 시기가 평상시보다 약하다.", "answer": "O", "why": "무역풍이 약해져 용승도 약해져요."}]}, {"title": "날씨·생물과 편차에 대한 설명", "items": [{"text": "엘니뇨 시기에 서태평양 연안은 평상시보다 강수량이 많다.", "answer": "X", "why": "상승 기류가 중앙 태평양으로 옮겨 가 서태평양은 강수량이 줄고 가뭄이 들기 쉬워요."}, {"text": "엘니뇨 시기에 동태평양 연안의 어획량은 평상시보다 많다.", "answer": "X", "why": "용승이 약해져 영양염이 줄고 어획량이 감소해요."}, {"text": "엘니뇨 시기에 동태평양의 표층 수온 편차와 서태평양의 해면 기압 편차는 모두 (+) 값이다.", "answer": "O", "why": "동태평양 수온 편차 +3.0℃, 서태평양 기압 편차 +3 hPa이에요."}]}]}</script>
   <script>
 const spec = JSON.parse(document.getElementById('activity-spec').textContent);
 function renderActivity(container) {
@@ -861,8 +870,33 @@ function renderActivity(container) {
     return input;
   }
 
-  /* 빈칸 문제 그리기 */
+  /* 정리 문제: 빈칸 대신 고르기 (예: 약해짐 / 강해짐) */
   const quizItems = [];
+  const quizNote = byId('quiz-note');
+  const quizState = { passed: false };
+  function choice(item, label) {
+    const group = element('span', '', 'choice');
+    group.setAttribute('role', 'radiogroup');
+    group.setAttribute('aria-label', label);
+    const entry = { group, answer: item.answer, value: '' };
+    for (const option of item.options) {
+      const button = element('button', option);
+      button.type = 'button';
+      button.setAttribute('role', 'radio');
+      button.setAttribute('aria-checked', 'false');
+      button.addEventListener('click', () => {
+        const changed = quizState.passed || group.classList.contains('correct') || group.classList.contains('incorrect');
+        entry.value = option;
+        group.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b === button)));
+        group.classList.remove('correct', 'incorrect');
+        quizState.passed = false;
+        if (changed) showNote(quizNote, '다시 고른 답을 확인해 주세요.');
+      });
+      group.append(button);
+    }
+    quizItems.push(entry);
+    return group;
+  }
   const quizTable = byId('quiz-table');
   const head = quizTable.createTHead().insertRow();
   for (const heading of ['구분', '평상시', ...spec.quiz.columns]) {
@@ -879,10 +913,8 @@ function renderActivity(container) {
     row.cells.forEach((item, column) => {
       const name = spec.quiz.columns[column];
       const cell = element('td', item.before);
-      const input = blankInput(`quiz-${index}-${column}`, item.hint, `${row.label} ${name}`);
-      cell.append(input);
+      cell.append(choice(item, `${row.label} ${name}`));
       tr.append(cell);
-      quizItems.push({ field: input, label: `${row.label} (${name})`, accept: item.answers, display: item.answers[0] });
     });
   });
   byId('quiz-sentences').replaceChildren(...spec.quiz.sentences.map((parts, sentence) => {
@@ -891,9 +923,7 @@ function renderActivity(container) {
     parts.forEach((part, index) => {
       if (typeof part === 'string') { li.append(part); return; }
       blank++;
-      const input = blankInput(`quiz-s${sentence}-${index}`, part.hint, `정리 ${sentence + 1}번 ${blank}번째 빈칸`);
-      li.append(input);
-      quizItems.push({ field: input, label: `정리 ${sentence + 1}번의 ${blank}번째 빈칸`, accept: part.answers, display: part.answers[0] });
+      li.append(choice(part, `정리 ${sentence + 1}번 ${blank}번째 고르기`));
     });
     return li;
   }));
@@ -979,7 +1009,18 @@ function renderActivity(container) {
     items: anomalyItems,
     button: byId('check-anomaly'), note: byId('anomaly-note'), title: '편차 정답', onChange: drawAnomalyChart,
   });
-  makeGrader({ items: quizItems, button: byId('check-quiz'), note: byId('quiz-note'), title: '틀린 빈칸의 정답' });
+  byId('check-quiz').addEventListener('click', () => {
+    if (quizItems.some(item => !item.value)) { showNote(quizNote, '모든 문항을 고른 뒤 확인해 주세요.', 'error'); return; }
+    const wrong = quizItems.filter(item => {
+      const right = item.value === item.answer;
+      item.group.classList.toggle('correct', right);
+      item.group.classList.toggle('incorrect', !right);
+      return !right;
+    });
+    quizState.passed = wrong.length === 0;
+    showNote(quizNote, quizState.passed ? '모두 맞혔습니다.' : `${wrong.length}개가 틀렸어요. 빨간 표시가 된 것을 다시 골라 보세요.`, quizState.passed ? 'success' : 'error');
+    wrong[0]?.group.querySelector('button')?.focus();
+  });
 
   function chart(q) {
     const zero = 96;
